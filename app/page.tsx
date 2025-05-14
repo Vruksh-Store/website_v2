@@ -1631,6 +1631,7 @@ import {
   testimonials,
   contact
 } from "../components/Content/homeContent";
+import {User as UserIcon} from "lucide-react"
 
 export default function Home() {
   return (
@@ -1762,15 +1763,16 @@ export default function Home() {
                       </ul>
                       <Button className="mt-6">Learn More</Button>
                     </div>
-                   <div className="relative rounded-2xl overflow-visible shadow-md">
+                  <div className="relative rounded-2xl overflow-hidden shadow-md h-100 w-full">
   <Image
     src={tab.image.src}
     alt={tab.image.alt}
     width={tab.image.width}
     height={tab.image.height}
-    className="object-cover rounded-2xl"
+    className="object-cover rounded-2xl w-full h-full border-white border-3"
   />
 </div>
+
 
                   </div>
                 </TabsContent>
@@ -1908,13 +1910,9 @@ export default function Home() {
                   <CardContent className="p-6">
                     <div className="flex flex-col items-center mb-4">
                       <div className="relative w-16 h-16 mb-4">
-                        <Image
-                          src={testimonial.image}
-                          alt={testimonial.name}
-                          width={64}
-                          height={64}
-                          className="rounded-full"
-                        />
+                        <div className="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center">
+  <UserIcon className="w-8 h-8 text-gray-900" />
+</div>
                         <div className="absolute -bottom-2 -right-2 bg-teal-100 rounded-full p-1">
                           <svg
                             xmlns="http://www.w3.org/2000/svg"
@@ -1967,7 +1965,7 @@ export default function Home() {
                     <Card key={index}>
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
-                          <div className="rounded-full bg-teal-100 p-3 mt-1">
+                          <div className="rounded-full bg-teal-100 text-black p-3 mt-1">
                             {info.icon}
                           </div>
                           <div>

@@ -26,6 +26,10 @@ import {
 } from "lucide-react";
 
  import HeroImg from "../../images/HeroImage.jpg"
+ import EarlyImg from "../../images/SENSORY-WALK.jpg"
+ import AcademicImg from "../../images/SPEECH-THERAPY.jpg"
+ import VocationalImg from "../../images/OCCUPATIONAL-THERAPY-FOR-ADULTS.jpg"
+ import TheropyImg from "../../images/Physiotheropy.jpg"
 
 // Home Hero Section
 export const hero = {
@@ -90,7 +94,7 @@ export const programs = {
         "Parent guidance and support"
       ],
       image: {
-        src: HeroImg,
+        src: EarlyImg,
         alt: "Teacher working with young children",
         width: 600,
         height: 400
@@ -109,7 +113,7 @@ export const programs = {
         "Vocational readiness"
       ],
       image: {
-        src: HeroImg,
+        src: AcademicImg,
         alt: "Children learning in classroom",
         width: 600,
         height: 400
@@ -126,7 +130,7 @@ export const programs = {
         "Gardening and plant care"
       ],
       image: {
-        src: HeroImg,
+        src: VocationalImg,
         alt: "Vocational training workshop",
         width: 600,
         height: 400
@@ -145,7 +149,7 @@ export const programs = {
         "Sensory Integration"
       ],
       image: {
-        src: HeroImg,
+        src: TheropyImg,
         alt: "Child receiving therapy",
         width: 600,
         height: 400
@@ -232,7 +236,7 @@ export const facilities = {
       title: "Spacious Classrooms",
       description: "Specially designed classrooms with adaptive furniture and learning materials",
       image: {
-        src: "/images/classrooms.jpg",
+        src: HeroImg,
         alt: "Special education classroom",
         width: 500,
         height: 350
@@ -243,7 +247,7 @@ export const facilities = {
       title: "Therapy Rooms",
       description: "Dedicated spaces for various therapeutic interventions",
       image: {
-        src: "/images/therapy-rooms.jpg",
+        src: HeroImg,
         alt: "Therapy room equipment",
         width: 500,
         height: 350
@@ -254,7 +258,7 @@ export const facilities = {
       title: "Sensory Integration Room",
       description: "Multi-sensory environment for sensory processing development",
       image: {
-        src: "/images/sensory-room.jpg",
+        src: HeroImg,
         alt: "Sensory integration equipment",
         width: 500,
         height: 350
@@ -265,7 +269,7 @@ export const facilities = {
       title: "Outdoor Play Area",
       description: "Adaptive playground with safety features for all abilities",
       image: {
-        src: "/images/playground.jpg",
+        src: HeroImg,
         alt: "Children playing outdoors",
         width: 500,
         height: 350
@@ -279,7 +283,7 @@ export const gallery = {
   heading: "Gallery",
   description: "Glimpses of life at Vruksh Special School.",
   images: Array(8).fill().map((_, i) => ({
-    src: `/placeholder.svg?height=300&width=300&text=Gallery+Image+${i+1}`,
+    src: HeroImg,
     alt: `Gallery image ${i+1}`,
     width: 300,
     height: 300
@@ -413,7 +417,7 @@ export const testimonials = {
       role: "Parent of Rohan (8 years)",
       quote: "Vruksh has transformed our lives. Rohan's communication skills have improved remarkably in just one year.",
       image: {
-        src: "/images/parent1.jpg",
+        src: HeroImg,
         alt: "Parent testimonial",
         width: 100,
         height: 100
@@ -452,17 +456,18 @@ export const contact = {
     {
       icon: <MapPin className="h-5 w-5" />,
       title: "Our Location",
-      content: `Vruksh Special School\n123 Green Gardens Lane\nMumbai, Maharashtra 400001`
+      content: `Plot No:12, 3rd Street, Shanthinikethan Colony,
+Madambakkam, Chennai – 600 126.`
     },
     {
       icon: <Phone className="h-5 w-5" />,
       title: "Phone",
-      content: `Main Office: +91 22 1234 5678\nAdmissions: +91 22 8765 4321`
+      content: `Main Office: +91 94444 87829\nAdmissions: +91 22 8765 4321`
     },
     {
       icon: <Mail className="h-5 w-5" />,
       title: "Email",
-      content: `info@vrukshspecialschool.org\nadmissions@vrukshspecialschool.org`
+      content: `info@vrukshspecialschool.org\nvrukshspecialschool@gmail.com`
     },
     {
       icon: <Calendar className="h-5 w-5" />,

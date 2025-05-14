@@ -1,0 +1,108 @@
+// content/galleryContent.js
+export const galleryContent = {
+  metadata: {
+    title: "Gallery",
+    description: "Explore moments from our school activities, events, and the journey of our students.",
+  },
+  header: {
+    heading: "Gallery",
+    subheading: "Explore moments from our school activities, events, and the journey of our students.",
+  },
+  categories: [
+    { id: "all", label: "All" },
+    { id: "classroom", label: "Classroom Activities" },
+    { id: "events", label: "Events & Celebrations" },
+    { id: "therapy", label: "Therapy Sessions" },
+    { id: "outdoor", label: "Outdoor Activities" },
+  ],
+  galleryImages: [
+    {
+      id: 1,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Classroom learning activity",
+      category: "classroom",
+      title: "Interactive Learning Session",
+    },
+    {
+      id: 2,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Annual day celebration",
+      category: "events",
+      title: "Annual Day Celebration",
+    },
+    {
+      id: 3,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Speech therapy session",
+      category: "therapy",
+      title: "Speech Therapy Session",
+    },
+    {
+      id: 4,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Garden activity",
+      category: "outdoor",
+      title: "Garden Exploration",
+    },
+    {
+      id: 5,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Art and craft session",
+      category: "classroom",
+      title: "Art & Craft Session",
+    },
+    {
+      id: 6,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Independence day celebration",
+      category: "events",
+      title: "Independence Day Celebration",
+    },
+    {
+      id: 7,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Occupational therapy session",
+      category: "therapy",
+      title: "Occupational Therapy",
+    },
+    {
+      id: 8,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Sports day",
+      category: "outdoor",
+      title: "Sports Day Activities",
+    },
+    {
+      id: 9,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Music therapy session",
+      category: "therapy",
+      title: "Music Therapy Session",
+    },
+    {
+      id: 10,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Science experiment",
+      category: "classroom",
+      title: "Science Experiment",
+    },
+    {
+      id: 11,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Diwali celebration",
+      category: "events",
+      title: "Diwali Celebration",
+    },
+    {
+      id: 12,
+      src: "/placeholder.svg?height=400&width=600",
+      alt: "Field trip",
+      category: "outdoor",
+      title: "Educational Field Trip",
+    },
+  ],
+  buttons: {
+    loadMore: "Load More Images",
+    close: "Close",
+  },
+};

@@ -77,6 +77,87 @@ export const about = {
 };
 
 // Programs Section
+// export const programs = {
+//   heading: "Our Specialized Programs",
+//   description: "Tailored educational programs designed to meet diverse learning needs",
+//   tabs: [
+//     {
+//       value: "early-intervention",
+//       label: "Early Intervention",
+//       title: "Early Intervention Program",
+//       description: "Our early intervention program focuses on children aged 2-6 years, providing developmental support through play-based learning and specialized therapies.",
+//      points: [
+//         "Sensory integration therapy",
+//         "Communication skills development",
+//         "Social interaction training",
+//         "Pre-academic readiness",
+//         "Parent guidance and support"
+//       ],
+//       image: {
+//         src: EarlyImg,
+//         alt: "Teacher working with young children",
+//         width: 600,
+//         height: 400
+//       }
+//     },
+//     {
+//       value: "academic-program",
+//       label: "Academic Program",
+//       title: "Structured Academic Curriculum (6-14 years)",
+//       description: "Individualized education plans for school-aged children",
+//       points: [
+//         "Functional academics",
+//         "Life skills training",
+//         "Social skills development",
+//         "Therapeutic support",
+//         "Vocational readiness"
+//       ],
+//       image: {
+//         src: AcademicImg,
+//         alt: "Children learning in classroom",
+//         width: 600,
+//         height: 400
+//       }},
+//     {
+//       value: "vocational-training",
+//       label: "Vocational Training",
+//       title: "Vocational Training Program",
+//       description: "Our vocational training program equips older students with practical skills for greater independence and potential employment opportunities.",
+//       points: [
+//         "Crafts and handmade products",
+//         "Basic computer skills",
+//         "Cooking and home management",
+//         "Gardening and plant care"
+//       ],
+//       image: {
+//         src: VocationalImg,
+//         alt: "Vocational training workshop",
+//         width: 600,
+//         height: 400
+//       }
+//     },
+//     {
+//       value: "therapy-services",
+//       label: "Therapy Services",
+//       title: "Therapy Services",
+//       description: "We offer a comprehensive range of therapy services integrated into our educational programs to support holistic development.",
+//       points: [
+//         "Occupational Therapy",
+//         "Speech and Language Therapy",
+//         "Behavior Therapy",
+//         "Physical Therapy",
+//         "Sensory Integration"
+//       ],
+//       image: {
+//         src: TheropyImg,
+//         alt: "Child receiving therapy",
+//         width: 600,
+//         height: 400
+//       }
+//     }
+//   ]
+// };
+
 export const programs = {
   heading: "Our Specialized Programs",
   description: "Tailored educational programs designed to meet diverse learning needs",
@@ -84,15 +165,17 @@ export const programs = {
     {
       value: "early-intervention",
       label: "Early Intervention",
-      title: "Early Intervention Program",
-      description: "Our early intervention program focuses on children aged 2-6 years, providing developmental support through play-based learning and specialized therapies.",
-     points: [
-        "Sensory integration therapy",
-        "Communication skills development",
-        "Social interaction training",
-        "Pre-academic readiness",
-        "Parent guidance and support"
+      title: "Early Intervention Program (2-6 years)",
+      description: "Focuses on children aged 2-6 years, providing developmental support through Specialised Therapies, Activities of Daily Living and play-based learning.",
+      points: [
+        "Activities of Daily Living (ADL): Toilet training, eating, brushing, dressing",
+        "Growth and Development: Gross/fine motor through physiotherapy",
+        "Communication Skill Development: Individualized speech therapy",
+        "Pre Academic Readiness: 'Learning by doing' approach",
+        "Sensory Integration Therapy: Addressing all eight senses",
+        "Parent Guidance & Support: Home programs and counselling"
       ],
+      link: "/programs/early-intervention",
       image: {
         src: EarlyImg,
         alt: "Teacher working with young children",
@@ -104,31 +187,33 @@ export const programs = {
       value: "academic-program",
       label: "Academic Program",
       title: "Structured Academic Curriculum (6-14 years)",
-      description: "Individualized education plans for school-aged children",
+      description: "Individualized Education Program tailored to each child's needs",
       points: [
-        "Functional academics",
-        "Life skills training",
-        "Social skills development",
-        "Therapeutic support",
-        "Vocational readiness"
+        "Functional Academics: Essential life skills",
+        "Social Skill Development: Group activities and outings",
+        "Therapeutic Support: Physio, OT, Speech therapies",
+        "Vocational Readiness: Task management skills"
       ],
+      link: "/programs/primary-education",
       image: {
         src: AcademicImg,
         alt: "Children learning in classroom",
         width: 600,
         height: 400
-      }},
+      }
+    },
     {
       value: "vocational-training",
       label: "Vocational Training",
       title: "Vocational Training Program",
-      description: "Our vocational training program equips older students with practical skills for greater independence and potential employment opportunities.",
+      description: "Practical skills training for independence and employment",
       points: [
-        "Crafts and handmade products",
-        "Basic computer skills",
-        "Cooking and home management",
-        "Gardening and plant care"
+        "VRUKSH STORES: Departmental store operations",
+        "Crafts: Jewellery, flowers, paper products",
+        "Cooking: Weekly menu preparation",
+        "Computer Skills: Data Entry, MS Office"
       ],
+      link: "/programs/vocational-training",
       image: {
         src: VocationalImg,
         alt: "Vocational training workshop",
@@ -140,14 +225,14 @@ export const programs = {
       value: "therapy-services",
       label: "Therapy Services",
       title: "Therapy Services",
-      description: "We offer a comprehensive range of therapy services integrated into our educational programs to support holistic development.",
+      description: "Integrated therapies to support development",
       points: [
         "Occupational Therapy",
         "Speech and Language Therapy",
         "Behavior Therapy",
-        "Physical Therapy",
         "Sensory Integration"
       ],
+       link: "/programs/therapy-services",
       image: {
         src: TheropyImg,
         alt: "Child receiving therapy",

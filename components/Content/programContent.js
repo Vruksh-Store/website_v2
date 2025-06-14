@@ -28,9 +28,10 @@ export const programContent = {
       icon: "BookOpen",
       ageRange: "Ages 6-14",
       features: [
-        "Individualized Education Plans (IEPs)",
-        "Functional academics",
-        "Life skills training"
+       "Functional Academics: Essential life skills",
+        "Social Skill Development: Group activities and outings",
+        "Therapeutic Support: Physio, OT, Speech therapies",
+        "Vocational Readiness: Task management skills"
       ],
       link: "/programs/primary-education",
       image: "/placeholder.svg?height=300&width=600"

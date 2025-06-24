@@ -1,6 +1,6 @@
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 
-export const contactContent = {
+export default contactContent = {
   hero: {
     title: {
       part1: "Get in",

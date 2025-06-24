@@ -21,7 +21,7 @@ import AcademicImg from "../../images/SPEECH-THERAPY.jpg";
 import VocationalImg from "../../images/OCCUPATIONAL-THERAPY-FOR-ADULTS.jpg";
 import TherapyImg from "../../images/Physiotheropy.jpg";
 
-export const homeContent = {
+export default {
   hero: {
     title: {
       part1: "Empowering Every",

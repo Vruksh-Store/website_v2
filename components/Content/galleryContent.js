@@ -1,4 +1,4 @@
-export const galleryContent = {
+export default {
   hero: {
     subtitle:
       "Explore our collection of precious moments capturing the joy, growth, and achievements of our special students through their educational journey.",

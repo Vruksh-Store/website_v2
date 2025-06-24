@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/page-header";
-import { programDetailsContent } from "../../../components/content/otherProgramContent.js";
+import programDetailsContent from "../../../components/content/otherProgramContent";
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const program =

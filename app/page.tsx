@@ -29,7 +29,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { homeContent } from "@/components/content/homeContent.js";
+import homeContent from "@/components/content/homeContent";
 
 export default function HomePage() {
   const containerRef = useRef<HTMLDivElement>(null);

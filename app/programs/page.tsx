@@ -27,7 +27,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { programContent } from "../../components/content/programContent.js";
+import programContent from "../../components/content/programContent";
 
 export default function ProgramsPage() {
   const iconComponents = {

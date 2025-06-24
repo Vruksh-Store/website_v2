@@ -1,17 +1,33 @@
-import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight, Calendar, User, Clock } from "lucide-react"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { PageHeader } from "@/components/page-header"
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Calendar,
+  User,
+  Clock,
+  Search,
+  Filter,
+  TrendingUp,
+  BookOpen,
+  Heart,
+  Lightbulb,
+} from "lucide-react";
 
-export const metadata = {
-  title: "Blog",
-  description: "Insights, stories, and resources from Vruksh Special School.",
-}
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
 
 // Sample blog posts data
 const blogPosts = [
@@ -87,7 +103,7 @@ const blogPosts = [
     readTime: "6 min read",
     slug: "assistive-technology-learning",
   },
-]
+];
 
 // Featured post
 const featuredPost = {
@@ -101,409 +117,387 @@ const featuredPost = {
   category: "Education",
   readTime: "8 min read",
   slug: "inclusive-education-every-child-belongs",
+};
+
+const categories = [
+  {
+    name: "Education",
+    icon: BookOpen,
+    count: 12,
+    gradient: "from-emerald-500 to-teal-600",
+  },
+  {
+    name: "Parenting",
+    icon: Heart,
+    count: 8,
+    gradient: "from-pink-500 to-rose-600",
+  },
+  {
+    name: "Therapy",
+    icon: Lightbulb,
+    count: 10,
+    gradient: "from-yellow-500 to-orange-600",
+  },
+  {
+    name: "Success Stories",
+    icon: TrendingUp,
+    count: 6,
+    gradient: "from-blue-500 to-indigo-600",
+  },
+];
+
+// Blog Card Component
+function BlogCard({ post, index }: { post: any; index: number }) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.8, delay: index * 0.1 }}
+    >
+      <Card className="group overflow-hidden bg-slate-800/80 border-slate-700/50 card-hover h-full">
+        <div className="relative overflow-hidden">
+          <Image
+            src={post.image || "/placeholder.svg"}
+            alt={post.title}
+            width={600}
+            height={400}
+            className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div className="absolute top-4 right-4">
+            <Badge className="bg-slate-800/90 text-emerald-400 border-slate-700/50 backdrop-blur-sm">
+              {post.category}
+            </Badge>
+          </div>
+        </div>
+
+        <CardHeader className="pb-4">
+          <CardTitle className="text-xl font-bold text-white line-clamp-2 group-hover:text-emerald-400 transition-colors duration-300">
+            {post.title}
+          </CardTitle>
+        </CardHeader>
+
+        <CardContent className="pb-4">
+          <CardDescription className="line-clamp-3 text-base leading-relaxed mb-4 text-slate-300">
+            {post.excerpt}
+          </CardDescription>
+
+          <div className="flex items-center gap-4 text-sm text-slate-400">
+            <div className="flex items-center gap-1">
+              <User className="h-4 w-4" />
+              <span>{post.author}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <Clock className="h-4 w-4" />
+              <span>{post.readTime}</span>
+            </div>
+          </div>
+        </CardContent>
+
+        <CardFooter>
+          <Button
+            asChild
+            variant="ghost"
+            className="p-0 h-auto group/btn text-emerald-400 hover:text-emerald-300"
+          >
+            <Link href={`/blog/${post.slug}`} className="flex items-center">
+              Read More
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
+            </Link>
+          </Button>
+        </CardFooter>
+      </Card>
+    </motion.div>
+  );
 }
 
-export default function BlogPage() {
+export default function BlogClientPage() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-subtle">
-        <div className="container px-4 md:px-6">
-          <PageHeader
-            heading="Blog & Resources"
-            subheading="Insights, stories, and resources from Vruksh Special School to support children with special needs and their families."
-            gradient
-          />
+    <div className="flex flex-col min-h-screen bg-slate-900">
+      {/* Hero Section */}
+      <section className="relative w-full py-20 md:py-32 lg:py-40 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(16,185,129,0.1),transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[url('/placeholder.svg?height=800&width=1200')] bg-cover bg-center opacity-5"></div>
 
-          <div className="mt-12">
-            <Card className="overflow-hidden border-2 hover:border-primary/50 transition-all duration-300">
-              <div className="grid md:grid-cols-2 gap-6">
+        <div className="container relative px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            className="flex flex-col items-center text-center space-y-8"
+          >
+            <div className="space-y-6 max-w-5xl">
+              <Badge className="px-4 py-2 text-sm font-medium bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
+                Knowledge & Resources
+              </Badge>
+              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+                <span className="text-white">Insights & Stories</span>
+                <br />
+                <span className="text-gradient">That Inspire</span>
+              </h1>
+              <p className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
+                Discover valuable resources, expert insights, and inspiring
+                stories from our journey in special education and child
+                development.
+              </p>
+            </div>
+
+            {/* Search Bar */}
+            <div className="w-full max-w-2xl">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-400" />
+                <Input
+                  placeholder="Search articles, topics, or authors..."
+                  className="pl-12 pr-4 py-6 text-lg bg-slate-800/80 border-slate-700/50 text-white placeholder:text-slate-400 focus:border-emerald-500 rounded-full backdrop-blur-sm"
+                />
+                <Button
+                  size="sm"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full px-6 btn-primary"
+                >
+                  Search
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Featured Post */}
+      <section className="w-full py-16 md:py-20 bg-slate-800/50">
+        <div className="container px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="mb-8"
+          >
+            <Badge className="px-4 py-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 mb-4">
+              Featured Article
+            </Badge>
+            <h2 className="text-2xl font-bold text-white">Editor's Pick</h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <Card className="overflow-hidden bg-slate-800/80 border-slate-700/50 card-hover">
+              <div className="grid md:grid-cols-2 gap-0">
                 <div className="relative overflow-hidden">
                   <Image
                     src={featuredPost.image || "/placeholder.svg"}
                     alt={featuredPost.title}
                     width={600}
                     height={400}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover min-h-[300px] md:min-h-[400px]"
                   />
-                  <div className="absolute top-4 left-4">
-                    <Badge className="bg-primary hover:bg-primary/90">Featured</Badge>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
                 </div>
-                <div className="p-6 flex flex-col justify-center">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Badge variant="outline">{featuredPost.category}</Badge>
-                    <span className="text-sm text-muted-foreground">{featuredPost.readTime}</span>
+
+                <div className="p-8 md:p-12 flex flex-col justify-center">
+                  <div className="space-y-6">
+                    <div className="flex items-center gap-4">
+                      <Badge className="bg-emerald-500 hover:bg-emerald-600 text-white border-0">
+                        {featuredPost.category}
+                      </Badge>
+                      <span className="text-sm text-slate-400">
+                        {featuredPost.readTime}
+                      </span>
+                    </div>
+
+                    <h3 className="text-2xl md:text-3xl font-bold text-white leading-tight">
+                      {featuredPost.title}
+                    </h3>
+
+                    <p className="text-slate-300 text-lg leading-relaxed">
+                      {featuredPost.excerpt}
+                    </p>
+
+                    <div className="flex items-center gap-4 text-sm text-slate-400">
+                      <div className="flex items-center gap-2">
+                        <User className="h-4 w-4" />
+                        <span>{featuredPost.author}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Calendar className="h-4 w-4" />
+                        <span>{featuredPost.date}</span>
+                      </div>
+                    </div>
+
+                    <Button asChild className="w-fit btn-primary group">
+                      <Link href={`/blog/${featuredPost.slug}`}>
+                        Read Full Article
+                        <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </Button>
                   </div>
-                  <h2 className="text-2xl md:text-3xl font-bold mb-3">{featuredPost.title}</h2>
-                  <p className="text-muted-foreground mb-4">{featuredPost.excerpt}</p>
-                  <div className="flex items-center gap-2 mb-4">
-                    <User className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">{featuredPost.author}</span>
-                    <span className="text-muted-foreground">•</span>
-                    <Calendar className="h-4 w-4 text-muted-foreground" />
-                    <span className="text-sm">{featuredPost.date}</span>
-                  </div>
-                  <Button asChild className="w-fit group">
-                    <Link href={`/blog/${featuredPost.slug}`}>
-                      Read Full Article
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </Button>
                 </div>
               </div>
             </Card>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Categories */}
+      <section className="w-full py-16 bg-gradient-to-br from-slate-900 to-slate-800">
+        <div className="container px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl font-bold text-white mb-4">
+              Explore by Category
+            </h2>
+            <p className="text-slate-300 text-lg">
+              Find articles that match your interests
+            </p>
+          </motion.div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {categories.map((category, index) => {
+              const IconComponent = category.icon;
+              return (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <Link
+                    href={`/blog?category=${category.name.toLowerCase()}`}
+                    className="group"
+                  >
+                    <Card className="h-full bg-slate-800/80 border-slate-700/50 card-hover group-hover:border-emerald-500/50 transition-all duration-300">
+                      <CardContent className="p-8 text-center">
+                        <div
+                          className={`inline-flex p-4 rounded-full bg-gradient-to-r ${category.gradient} mb-4`}
+                        >
+                          <IconComponent className="h-8 w-8 text-white" />
+                        </div>
+                        <h3 className="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+                          {category.name}
+                        </h3>
+                        <p className="text-slate-400">
+                          {category.count} articles
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24">
+      {/* Latest Articles */}
+      <section className="w-full py-16 md:py-20 bg-slate-800/50">
         <div className="container px-4 md:px-6">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
-            <h2 className="text-3xl font-bold">Latest Articles</h2>
-            <div className="flex items-center gap-4">
-              <div className="relative w-full md:w-64">
-                <Input placeholder="Search articles..." className="pl-10" />
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                >
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </div>
-              <select className="p-2 rounded-md border border-input bg-background">
-                <option value="">All Categories</option>
-                <option value="education">Education</option>
-                <option value="parenting">Parenting</option>
-                <option value="therapy">Therapy</option>
-                <option value="success-stories">Success Stories</option>
-                <option value="technology">Technology</option>
-              </select>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12"
+          >
+            <div>
+              <h2 className="text-3xl font-bold text-white mb-2">
+                Latest Articles
+              </h2>
+              <p className="text-slate-300 text-lg">
+                Stay updated with our newest insights
+              </p>
             </div>
-          </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {blogPosts.map((post) => (
-              <Card
-                key={post.id}
-                className="overflow-hidden group border-2 hover:border-primary/50 transition-all duration-300"
+            <div className="flex items-center gap-4">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2 border-slate-700 text-slate-300 hover:bg-slate-800"
               >
-                <div className="relative overflow-hidden">
-                  <Image
-                    src={post.image || "/placeholder.svg"}
-                    alt={post.title}
-                    width={600}
-                    height={400}
-                    className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 right-4">
-                    <Badge variant="outline" className="bg-background/80 backdrop-blur-sm">
-                      {post.category}
-                    </Badge>
-                  </div>
-                </div>
-                <CardHeader className="p-4 pb-0">
-                  <CardTitle className="line-clamp-2">{post.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="p-4 pt-2">
-                  <CardDescription className="line-clamp-3 mb-4">{post.excerpt}</CardDescription>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <User className="h-4 w-4" />
-                    <span>{post.author}</span>
-                    <span>•</span>
-                    <Calendar className="h-4 w-4" />
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <Clock className="h-4 w-4" />
-                    <span>{post.readTime}</span>
-                  </div>
-                </CardContent>
-                <CardFooter className="p-4 pt-0">
-                  <Button asChild variant="ghost" className="p-0 h-auto group">
-                    <Link href={`/blog/${post.slug}`} className="flex items-center">
-                      Read More
-                      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </Button>
-                </CardFooter>
-              </Card>
+                <Filter className="h-4 w-4" />
+                Filter
+              </Button>
+            </div>
+          </motion.div>
+
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {blogPosts.map((post, index) => (
+              <BlogCard key={post.id} post={post} index={index} />
             ))}
           </div>
 
-          <div className="flex justify-center mt-10">
-            <Button variant="outline" size="lg">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mt-12"
+          >
+            <Button
+              variant="outline"
+              size="lg"
+              className="px-8 py-6 border-slate-700 text-slate-300 hover:bg-slate-800"
+            >
               Load More Articles
             </Button>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 bg-muted">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Resource Categories</h2>
-            <p className="text-muted-foreground max-w-3xl">
-              Explore our collection of resources organized by topic to find information relevant to your needs.
-            </p>
-            <div className="mt-4 w-20 h-1 bg-primary"></div>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <Link href="/blog?category=education" className="group">
-              <Card className="overflow-hidden h-full transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-md">
-                <CardHeader className="p-6 pb-2">
-                  <div className="p-2 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-primary"
-                    >
-                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                    </svg>
-                  </div>
-                  <CardTitle>Educational Resources</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-2">
-                  <CardDescription>
-                    Articles, guides, and strategies for supporting learning and development in children with special
-                    needs.
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="p-6 pt-0">
-                  <div className="flex items-center text-primary group-hover:underline">
-                    <span>Explore Resources</span>
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </CardFooter>
-              </Card>
-            </Link>
-
-            <Link href="/blog?category=parenting" className="group">
-              <Card className="overflow-hidden h-full transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-md">
-                <CardHeader className="p-6 pb-2">
-                  <div className="p-2 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-primary"
-                    >
-                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                      <circle cx="9" cy="7" r="4"></circle>
-                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                    </svg>
-                  </div>
-                  <CardTitle>Parenting Tips</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-2">
-                  <CardDescription>
-                    Practical advice and insights for parents raising children with special needs, from daily routines
-                    to advocacy.
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="p-6 pt-0">
-                  <div className="flex items-center text-primary group-hover:underline">
-                    <span>Explore Resources</span>
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </CardFooter>
-              </Card>
-            </Link>
-
-            <Link href="/blog?category=therapy" className="group">
-              <Card className="overflow-hidden h-full transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-md">
-                <CardHeader className="p-6 pb-2">
-                  <div className="p-2 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-primary"
-                    >
-                      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                      <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                    </svg>
-                  </div>
-                  <CardTitle>Therapy Insights</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-2">
-                  <CardDescription>
-                    Information about various therapy approaches, techniques, and activities that can be implemented at
-                    home.
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="p-6 pt-0">
-                  <div className="flex items-center text-primary group-hover:underline">
-                    <span>Explore Resources</span>
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </CardFooter>
-              </Card>
-            </Link>
-
-            <Link href="/blog?category=success-stories" className="group">
-              <Card className="overflow-hidden h-full transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-md">
-                <CardHeader className="p-6 pb-2">
-                  <div className="p-2 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-primary"
-                    >
-                      <path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"></path>
-                      <path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path>
-                    </svg>
-                  </div>
-                  <CardTitle>Success Stories</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-2">
-                  <CardDescription>
-                    Inspiring stories of progress, achievement, and overcoming challenges from our students and
-                    families.
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="p-6 pt-0">
-                  <div className="flex items-center text-primary group-hover:underline">
-                    <span>Explore Resources</span>
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </CardFooter>
-              </Card>
-            </Link>
-
-            <Link href="/blog?category=technology" className="group">
-              <Card className="overflow-hidden h-full transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-md">
-                <CardHeader className="p-6 pb-2">
-                  <div className="p-2 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-primary"
-                    >
-                      <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                      <line x1="8" y1="21" x2="16" y2="21"></line>
-                      <line x1="12" y1="17" x2="12" y2="21"></line>
-                    </svg>
-                  </div>
-                  <CardTitle>Assistive Technology</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-2">
-                  <CardDescription>
-                    Information about tools, apps, and devices that can support communication, learning, and
-                    independence.
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="p-6 pt-0">
-                  <div className="flex items-center text-primary group-hover:underline">
-                    <span>Explore Resources</span>
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </CardFooter>
-              </Card>
-            </Link>
-
-            <Link href="/blog?category=research" className="group">
-              <Card className="overflow-hidden h-full transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-md">
-                <CardHeader className="p-6 pb-2">
-                  <div className="p-2 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-primary"
-                    >
-                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                    </svg>
-                  </div>
-                  <CardTitle>Research & Developments</CardTitle>
-                </CardHeader>
-                <CardContent className="p-6 pt-2">
-                  <CardDescription>
-                    Updates on current research, new approaches, and developments in the field of special education.
-                  </CardDescription>
-                </CardContent>
-                <CardFooter className="p-6 pt-0">
-                  <div className="flex items-center text-primary group-hover:underline">
-                    <span>Explore Resources</span>
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </div>
-                </CardFooter>
-              </Card>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="w-full py-12 md:py-24">
-        <div className="container px-4 md:px-6">
-          <div className="flex flex-col items-center text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">Subscribe to Our Newsletter</h2>
-            <p className="text-muted-foreground max-w-3xl mb-8">
-              Stay updated with the latest articles, resources, and news from Vruksh Special School. Our newsletter is
-              sent monthly and includes valuable information for parents, educators, and caregivers.
-            </p>
-            <div className="w-full max-w-md">
-              <form className="flex flex-col sm:flex-row gap-2">
-                <Input type="email" placeholder="Your email address" className="flex-1" />
-                <Button type="submit">Subscribe</Button>
-              </form>
-              <p className="text-xs text-muted-foreground mt-2">
-                We respect your privacy. You can unsubscribe at any time.
+      {/* Newsletter Section */}
+      <section className="w-full py-16 md:py-20 bg-gradient-to-br from-slate-900 to-slate-800">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_50%,rgba(16,185,129,0.1),transparent_50%)]"></div>
+        <div className="container px-4 md:px-6 relative">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto text-center"
+          >
+            <div className="space-y-6">
+              <Badge className="px-4 py-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
+                Stay Connected
+              </Badge>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-white">
+                Never Miss an Update
+              </h2>
+              <p className="text-lg text-slate-300 leading-relaxed">
+                Subscribe to our newsletter for the latest articles, resources,
+                and insights delivered straight to your inbox every month.
               </p>
+
+              <div className="max-w-md mx-auto">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Input
+                    type="email"
+                    placeholder="Enter your email address"
+                    className="flex-1 py-6 px-4 bg-slate-800/80 border-slate-700/50 text-white placeholder:text-slate-400 focus:border-emerald-500 rounded-full"
+                  />
+                  <Button className="px-8 py-6 btn-primary rounded-full">
+                    Subscribe
+                  </Button>
+                </div>
+                <p className="text-xs text-slate-400 mt-3">
+                  We respect your privacy. Unsubscribe at any time.
+                </p>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>
-  )
+  );
 }

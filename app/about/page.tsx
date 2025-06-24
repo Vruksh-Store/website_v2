@@ -1,632 +1,477 @@
-// import Image from "next/image";
-// import {
-//   Users,
-//   BookOpen,
-//   Heart,
-//   Award,
-//   CheckCircle2,
-//   ArrowRight,
-// } from "lucide-react";
-// import { Button } from "@/components/ui/button";
-// import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-// import { PageHeader } from "@/components/page-header";
+"use client";
 
-// import {
-//   values,
-//   team,
-//   missionHeading,
-//   missionParagraphs,
-//   missionQuote,
-//   missionImage,
-//   coreValuesHeading,
-//   coreValuesDescription,
-//   approachHeading,
-//   approachDescription,
-//   approachCards,
-//   leadershipHeading,
-//   leadershipDescription,
-// } from "../../components/Content/aboutContent";
-
-// export const metadata = {
-//   title: "About Us",
-//   description:
-//     "Learn about our mission, values, and the dedicated team behind Vruksh Special School.",
-// };
-
-
-
-// export default function AboutPage() {
-//   return (
-//     <div className="flex flex-col min-h-screen">
-//       <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-subtle">
-//         <div className="container px-4 md:px-6">
-//           <PageHeader
-//             heading="About Us"
-//             subheading="Learn about our mission, values, and the dedicated team behind Vruksh Special School."
-//             gradient
-//           />
-//         </div>
-//       </section>
-
-//       <section className="w-full py-12 md:py-16">
-//         <div className="container px-4 md:px-6">
-//           <div className="grid gap-12 lg:grid-cols-2 items-center mb-16">
-//             <div>
-//               <h2 className="text-3xl font-bold mb-6 text-gradient">
-//                 {missionHeading}
-//               </h2>
-//               <p className="text-muted-foreground mb-6">
-//                 {missionParagraphs.map((para, index) => (
-//                   <span key={index}>
-//                     {para}
-//                     {index < missionParagraphs.length - 1 && <br />}
-//                   </span>
-//                 ))}
-//               </p>
-//               {/* <p className="text-muted-foreground mb-6">
-//                 {missionParagraphs.map((para, index) => (
-//                   <span key={index}>
-//                     {para}
-//                     {index < missionParagraphs.length - 1 && <br />}
-//                   </span>
-//                 ))}
-//               </p> */}
-//               <div className="border-l-4 border-primary pl-4 italic text-muted-foreground mb-6">
-//                {missionQuote}
-//               </div>
-//               <Button asChild className="group">
-//                 <a href="/programs">
-//                   Learn More About Our Programs
-//                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-//                 </a>
-//               </Button>
-//             </div>
-//             <div className="relative">
-//               <div className="absolute -inset-4 rounded-xl bg-primary/10 animate-pulse-slow -z-10"></div>
-//               <Image
-//                 {...missionImage}
-//                 className="rounded-lg shadow-xl w-full h-auto object-cover"
-//               />
-//             </div>
-//           </div>
-
-//           <div className="mb-16">
-//             <div className="text-center mb-12">
-//               <h2 className="text-3xl font-bold mb-6 text-gradient">
-//                 {coreValuesHeading}
-//               </h2>
-//               <p className="text-muted-foreground max-w-2xl mx-auto">
-//                 {coreValuesDescription}
-//               </p>
-//             </div>
-//             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-//               {values.map((value, index) => (
-//                 <Card
-//                   key={index}
-//                   className="border-2 hover:border-primary/50 transition-all duration-300 h-full"
-//                 >
-//                   <CardHeader>
-//                     <div className="p-2 rounded-full bg-primary/10 w-fit">
-//                       {value.icon}
-//                     </div>
-//                   </CardHeader>
-//                   <CardContent>
-//                     <h3 className="text-xl font-bold mb-2">{value.title}</h3>
-//                     <p className="text-muted-foreground">{value.description}</p>
-//                   </CardContent>
-//                 </Card>
-//               ))}
-//             </div>
-//           </div>
-// <div className="mb-16">
-//   <div className="text-center mb-12">
-//     <h2 className="text-3xl font-bold mb-6 text-gradient">
-//       {approachHeading}
-//     </h2>
-//     <p className="text-muted-foreground max-w-2xl mx-auto">
-//       {approachDescription}
-//     </p>
-//   </div>
-//   <div className="grid gap-6 lg:grid-cols-3">
-//     {approachCards.map((card, idx) => (
-//       <Card
-//         key={idx}
-//         className="border-primary/20 bg-primary/5 hover:border-primary/50 transition-all duration-300"
-//       >
-//         <CardHeader>
-//           <CardTitle className="text-gradient">{card.title}</CardTitle>
-//         </CardHeader>
-//         <CardContent>
-//           <p className="text-muted-foreground mb-4">{card.description}</p>
-//           <ul className="space-y-2">
-//             {card.points.map((point, i) => (
-//               <li className="flex items-start gap-2" key={i}>
-//                 <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-//                 <span>{point}</span>
-//               </li>
-//             ))}
-//           </ul>
-//         </CardContent>
-//       </Card>
-//     ))}
-//   </div>
-// </div>
-
-
-
-//           <div>
-//             <div className="text-center mb-12">
-//               <h2 className="text-3xl font-bold mb-6 text-gradient">
-//                 {leadershipHeading}
-//               </h2>
-//               <p className="text-muted-foreground max-w-2xl mx-auto">
-//                 {leadershipDescription}
-//               </p>
-//             </div>
-//             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-//               {team.map((member, index) => (
-//                 <Card
-//                   key={index}
-//                   className="border-2 hover:border-primary/50 transition-all duration-300 overflow-hidden"
-//                 >
-//                   <div className="relative h-64">
-//                     <Image
-//                       src={member.image}
-//                       alt={member.name}
-//                       fill
-//                       className="object-cover"
-//                     />
-//                   </div>
-//                   <CardHeader>
-//                     <CardTitle>{member.name}</CardTitle>
-//                     <p className="text-primary font-medium">{member.role}</p>
-//                   </CardHeader>
-//                   <CardContent>
-//                     <p className="text-muted-foreground">{member.bio}</p>
-//                   </CardContent>
-//                 </Card>
-//               ))}
-//             </div>
-//           </div>
-//         </div>
-//       </section>
-//     </div>
-//   );
-// }
-
-
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import {
+  CheckCircle2,
+  ArrowRight,
   Users,
   BookOpen,
   Heart,
   Award,
-  CheckCircle2,
-  ArrowRight,
-  School,
-  User,
-  Home,
-  Calendar,
+  Target,
+  Lightbulb,
+  Star,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 
-import {
-  values,
-  team,
-  missionHeading,
-  missionParagraphs,
-  missionQuote,
-  missionImage,
-  coreValuesHeading,
-  coreValuesDescription,
-  approachHeading,
-  approachDescription,
-  approachCards,
-  leadershipHeading,
-  leadershipDescription,
-  intellectualDisability,
-  whySpecialSchool,
-  schoolInfo,
-  benefits,
-  management,
-} from "../../components/Content/aboutContent";
+export default function AboutPageClient() {
+  const missionRef = useRef(null);
+  const valuesRef = useRef(null);
+  const approachRef = useRef(null);
+  const teamRef = useRef(null);
+  const impactRef = useRef(null);
 
-export const metadata = {
-  title: "About Us",
-  description:
-    "Learn about our mission, values, and the dedicated team behind Vruksh Special School.",
-};
+  const isMissionInView = useInView(missionRef, {
+    once: true,
+    margin: "-100px",
+  });
+  const isValuesInView = useInView(valuesRef, { once: true, margin: "-100px" });
+  const isApproachInView = useInView(approachRef, {
+    once: true,
+    margin: "-100px",
+  });
+  const isTeamInView = useInView(teamRef, { once: true, margin: "-100px" });
+  const isImpactInView = useInView(impactRef, { once: true, margin: "-100px" });
 
-export default function AboutPage() {
+  const values = [
+    {
+      icon: <Users className="h-6 w-6" />,
+      title: "Inclusive Environment",
+      description:
+        "Creating a welcoming space where every special child feels valued and accepted in our society.",
+    },
+    {
+      icon: <BookOpen className="h-6 w-6" />,
+      title: "Personalized Learning",
+      description:
+        "Implementing Individualized Educational Plans tailored to each student's unique abilities.",
+    },
+    {
+      icon: <Heart className="h-6 w-6" />,
+      title: "Compassionate Care",
+      description:
+        "Nurturing special children with genuine understanding from personal experience.",
+    },
+    {
+      icon: <Award className="h-6 w-6" />,
+      title: "Self-Reliance Focus",
+      description:
+        "Developing practical skills that enable true independence and self-sufficiency.",
+    },
+  ];
+
+  const approaches = [
+    {
+      icon: <Target className="h-6 w-6" />,
+      title: "Individual Assessment",
+      description:
+        "Comprehensive evaluation of each child's strengths and areas for development.",
+      features: [
+        "Skill-level assessment",
+        "Learning style analysis",
+        "Progress tracking",
+      ],
+    },
+    {
+      icon: <Lightbulb className="h-6 w-6" />,
+      title: "Practical Skills Training",
+      description:
+        "Focus on real-world skills that promote independence and future employment.",
+      features: [
+        "Computer skills",
+        "Vocational training",
+        "Life skills development",
+      ],
+    },
+    {
+      icon: <Users className="h-6 w-6" />,
+      title: "Family Partnership",
+      description:
+        "Collaborative approach involving parents and caregivers in the learning process.",
+      features: [
+        "Parent consultation",
+        "Home reinforcement",
+        "Regular communication",
+      ],
+    },
+  ];
+
+  const team = [
+    {
+      name: "Mrs. Shanthi Ramesh",
+      role: "Founder & Director",
+      image: "/placeholder.svg?height=300&width=300",
+      bio: "A dedicated educator and parent of a special child, bringing deep understanding and compassion to our mission.",
+    },
+    {
+      name: "Our Volunteer Team",
+      role: "Educators & Supporters",
+      image: "/placeholder.svg?height=300&width=300",
+      bio: "Passionate volunteers who contribute their time and skills to uplift special children in our community.",
+    },
+  ];
+
+  const impactStats = [
+    {
+      number: "50+",
+      label: "Students Supported",
+      icon: <Users className="h-6 w-6" />,
+    },
+    {
+      number: "5+",
+      label: "Years of Service",
+      icon: <Star className="h-6 w-6" />,
+    },
+    { number: "20+", label: "Volunteers", icon: <Heart className="h-6 w-6" /> },
+    {
+      number: "100%",
+      label: "Dedication",
+      icon: <Award className="h-6 w-6" />,
+    },
+  ];
+
   return (
-    <div className="flex flex-col min-h-screen">
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-subtle">
-        <div className="container px-4 md:px-6">
-          <PageHeader
-            heading="About Us"
-            subheading="Learn about our mission, values, and the dedicated team behind Vruksh Special School."
-            gradient
-          />
+    <div className="min-h-screen bg-slate-900">
+      {/* Hero Section */}
+      <section className="relative py-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900/20">
+        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
+        <div className="container relative px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <PageHeader
+              heading="About Vruksh Special School"
+              subheading="Empowering special children through quality education, compassionate care, and practical skill development for a self-reliant future."
+              gradient
+            />
+          </motion.div>
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-16">
+      {/* Mission Section */}
+      <section ref={missionRef} className="py-12 md:py-16">
         <div className="container px-4 md:px-6">
-          {/* Mission Section */}
-          <div className="grid gap-12 lg:grid-cols-2 items-center mb-16">
-            <div>
+          <div className="grid gap-12 lg:grid-cols-2 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={isMissionInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8 }}
+            >
               <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {missionHeading}
+                Our Mission
               </h2>
-              <p className="text-muted-foreground mb-6">
-                {missionParagraphs.map((para, index) => (
-                  <span key={index}>
-                    {para}
-                    {index < missionParagraphs.length - 1 && <br />}
-                  </span>
-                ))}
+              <p className="text-slate-300 text-lg leading-relaxed mb-6">
+                To provide viable, quality education to special children that
+                makes them self-reliant and ensures they can earn a livelihood,
+                making their lives on par with other children.
               </p>
-              <div className="border-l-4 border-primary pl-4 italic text-muted-foreground mb-6">
-                {missionQuote}
+              <p className="text-slate-400 leading-relaxed mb-6">
+                In a world where education is increasingly commercialized and
+                focused on typical children, we stand as advocates for those
+                with special needs who are often left behind.
+              </p>
+              <div className="border-l-4 border-emerald-500 pl-6 italic text-slate-400 mb-8 bg-slate-800/30 py-4 rounded-r-lg">
+                "Education is the most powerful weapon which you can use to
+                change the world - especially for special children."
               </div>
-              <Button asChild className="group">
+              <Button asChild className="btn-primary group">
                 <a href="/programs">
-                  Learn More About Our Programs
+                  Explore Our Programs
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
-            </div>
-            <div className="relative">
-              <div className="absolute -inset-4 rounded-xl bg-primary/10 animate-pulse-slow -z-10"></div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={isMissionInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="relative"
+            >
+              <div className="absolute -inset-4 rounded-xl bg-emerald-500/10 animate-pulse -z-10"></div>
               <Image
-                {...missionImage}
+                src="/placeholder.svg?height=500&width=600"
+                alt="Special children learning at our school"
+                width={600}
+                height={500}
+                className="rounded-lg shadow-xl w-full h-auto object-cover"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Impact Stats */}
+      <section ref={impactRef} className="py-12 md:py-16 bg-slate-800/30">
+        <div className="container px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={isImpactInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl font-bold mb-6 text-gradient">
+              Our Impact
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+              Making a meaningful difference in the lives of special children
+              and their families.
+            </p>
+          </motion.div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {impactStats.map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                animate={isImpactInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+              >
+                <Card className="text-center bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300">
+                  <CardContent className="p-6">
+                    <div className="mx-auto p-3 rounded-full bg-emerald-500/20 w-fit mb-4">
+                      <div className="text-emerald-400">{stat.icon}</div>
+                    </div>
+                    <div className="text-3xl font-bold text-gradient mb-2">
+                      {stat.number}
+                    </div>
+                    <div className="text-slate-400">{stat.label}</div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Values Section */}
+      <section ref={valuesRef} className="py-12 md:py-16">
+        <div className="container px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={isValuesInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl font-bold mb-6 text-gradient">
+              Our Core Values
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+              These principles guide our every action in serving special
+              children and creating a more inclusive society.
+            </p>
+          </motion.div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {values.map((value, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                animate={isValuesInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: index * 0.1 }}
+              >
+                <Card className="bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full group">
+                  <CardHeader className="text-center">
+                    <div className="mx-auto p-3 rounded-full bg-emerald-500/20 w-fit group-hover:bg-emerald-500/30 transition-colors">
+                      <div className="text-emerald-400">{value.icon}</div>
+                    </div>
+                    <CardTitle className="text-xl text-white">
+                      {value.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-slate-400">{value.description}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Approach Section */}
+      <section ref={approachRef} className="py-12 md:py-16 bg-slate-800/30">
+        <div className="container px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={isApproachInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl font-bold mb-6 text-gradient">
+              Our Unique Approach
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+              We employ a practical, results-oriented approach focused on
+              developing real-world skills for independent living.
+            </p>
+          </motion.div>
+          <div className="grid gap-8 lg:grid-cols-3">
+            {approaches.map((approach, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                animate={isApproachInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: index * 0.2 }}
+              >
+                <Card className="bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full">
+                  <CardHeader>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 rounded-full bg-emerald-500/20">
+                        <div className="text-emerald-400">{approach.icon}</div>
+                      </div>
+                      <CardTitle className="text-gradient">
+                        {approach.title}
+                      </CardTitle>
+                    </div>
+                    <p className="text-slate-400">{approach.description}</p>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-2">
+                      {approach.features.map((feature, i) => (
+                        <li className="flex items-start gap-2" key={i}>
+                          <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                          <span className="text-slate-300">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Special School Section */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 md:px-6">
+          <div className="grid gap-12 lg:grid-cols-2 items-center">
+            <div className="relative">
+              <div className="absolute -inset-4 rounded-xl bg-emerald-500/10 animate-pulse -z-10"></div>
+              <Image
+                src="/placeholder.svg?height=500&width=600"
+                alt="Vruksh Special School environment"
+                width={600}
+                height={500}
                 className="rounded-lg shadow-xl w-full h-auto object-cover"
               />
             </div>
-          </div>
-
-          {/* Core Values Section */}
-          <div className="mb-16">
-            <div className="text-center mb-12">
+            <div>
               <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {coreValuesHeading}
+                Why Vruksh Special School?
               </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                {coreValuesDescription}
-              </p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {values.map((value, index) => (
-                <Card
-                  key={index}
-                  className="border-2 hover:border-primary/50 transition-all duration-300 h-full"
-                >
-                  <CardHeader>
-                    <div className="p-2 rounded-full bg-primary/10 w-fit">
-                      {value.icon}
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <h3 className="text-xl font-bold mb-2">{value.title}</h3>
-                    <p className="text-muted-foreground">{value.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* Approach Section */}
-          <div className="mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {approachHeading}
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                {approachDescription}
-              </p>
-            </div>
-            <div className="grid gap-6 lg:grid-cols-3">
-              {approachCards.map((card, idx) => (
-                <Card
-                  key={idx}
-                  className="border-primary/20 bg-primary/5 hover:border-primary/50 transition-all duration-300"
-                >
-                  <CardHeader>
-                    <CardTitle className="text-gradient">{card.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-4">{card.description}</p>
-                    <ul className="space-y-2">
-                      {card.points.map((point, i) => (
-                        <li className="flex items-start gap-2" key={i}>
-                          <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* Intellectual Disability Section */}
-          <div className="mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {intellectualDisability.heading}
-              </h2>
-            </div>
-            <div className="grid gap-12 lg:grid-cols-2 items-center">
-              <div>
-                {typeof intellectualDisability.description[0] === "string" && (
-                  <p className="text-muted-foreground mb-6">
-                    {intellectualDisability.description[0]}
-                  </p>
-                )}
-                <div className="space-y-4 mb-6">
-                  {intellectualDisability.description.slice(1).map((item, index) =>
-                    typeof item === "object" && item !== null && "title" in item && "content" in item ? (
-                      <div key={index} className="bg-primary/5 p-4 rounded-lg">
-                        <h3 className="font-semibold mb-2">{item.title}</h3>
-                        <p className="text-muted-foreground">{item.content}</p>
-                      </div>
-                    ) : null
-                  )}
-                </div>
-                <p className="text-muted-foreground mb-6">
-                  {intellectualDisability.additionalInfo}
+              <div className="space-y-4 mb-6">
+                <p className="text-slate-300 leading-relaxed">
+                  In a generation where education commercialization has taken
+                  enormous proportions, typical children get priority while
+                  special children are often left behind.
                 </p>
-                <div className="space-y-4">
-                  {intellectualDisability.process.map((para, index) => (
-                    <p key={index} className="text-muted-foreground">
-                      {para}
+                <p className="text-slate-300 leading-relaxed">
+                  We exist to ensure special children aren't left behind in the
+                  race for success, with uncompromising commitment as our
+                  hallmark.
+                </p>
+              </div>
+              <Card className="bg-slate-800/50 border-slate-700/50">
+                <CardHeader className="flex flex-row items-start gap-4">
+                  <div className="p-2 rounded-full bg-emerald-500/20 w-fit">
+                    <Heart className="h-5 w-5 text-emerald-400" />
+                  </div>
+                  <div>
+                    <CardTitle className="text-gradient">
+                      Our Founding Story
+                    </CardTitle>
+                    <p className="text-slate-400 mt-2">
+                      Our school was born from Mrs. Shanthi Ramesh's personal
+                      experience as a parent of a special child and her desire
+                      to create meaningful change. This gives her unique insight
+                      into both the children's and caregivers' challenges.
                     </p>
-                  ))}
-                </div>
-              </div>
-              <div className="relative">
-                <div className="absolute -inset-4 rounded-xl bg-primary/10 animate-pulse-slow -z-10"></div>
-                <Image
-                  src="/placeholder.svg?height=500&width=600"
-                  alt="Understanding Intellectual Disability"
-                  width={600}
-                  height={500}
-                  className="rounded-lg shadow-xl w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Why Special School Section */}
-          <div className="mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {whySpecialSchool.heading}
-              </h2>
-            </div>
-            <div className="grid gap-12 lg:grid-cols-2 items-center">
-              <div>
-                <div className="space-y-4 mb-6">
-                  {whySpecialSchool.content.map((para, index) => (
-                    <p key={index} className="text-muted-foreground">
-                      {para}
-                    </p>
-                  ))}
-                </div>
-                <Card className="bg-primary/5 border-primary/20">
-                  <CardHeader className="flex flex-row items-start gap-4">
-                    <div className="p-2 rounded-full bg-primary/10 w-fit">
-                      {whySpecialSchool.foundingStory.icon}
-                    </div>
-                    <div>
-                      <CardTitle className="text-gradient">Our Founding Story</CardTitle>
-                      <p className="text-muted-foreground mt-2">
-                        {whySpecialSchool.foundingStory.content}
-                      </p>
-                    </div>
-                  </CardHeader>
-                </Card>
-              </div>
-              <div className="relative">
-                <div className="absolute -inset-4 rounded-xl bg-primary/10 animate-pulse-slow -z-10"></div>
-                <Image
-                  src="/placeholder.svg?height=500&width=600"
-                  alt="Vruksh Special School"
-                  width={600}
-                  height={500}
-                  className="rounded-lg shadow-xl w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* School Information Section */}
-          <div className="mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                About Vruksh Special School
-              </h2>
-            </div>
-            <div className="grid gap-6 lg:grid-cols-3">
-              {schoolInfo.map((info, index) => (
-                <Card
-                  key={index}
-                  className="border-primary/20 bg-primary/5 hover:border-primary/50 transition-all duration-300"
-                >
-                  <CardHeader className="flex flex-row items-center gap-4">
-                    <div className="p-2 rounded-full bg-primary/10 w-fit">
-                      {info.icon}
-                    </div>
-                    <CardTitle className="text-gradient">{info.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{info.content}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* Benefits Section */}
-          <div className="mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {benefits.heading}
-              </h2>
-            </div>
-            <div className="grid gap-6 lg:grid-cols-2">
-              {benefits.programs.map((program, index) => (
-                <Card
-                  key={index}
-                  className="border-primary/20 bg-primary/5 hover:border-primary/50 transition-all duration-300"
-                >
-                  <CardHeader className="flex flex-row items-center gap-4">
-                    <div className="p-2 rounded-full bg-primary/10 w-fit">
-                      {program.icon}
-                    </div>
-                    <CardTitle className="text-gradient">{program.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-2 mb-4">
-                      {program.services.map((service, i) => (
-                        <li className="flex items-start gap-2" key={i}>
-                          <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-                          <span className="text-muted-foreground">{service}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    {program.vocationalTraining && (
-                      <>
-                        <h4 className="font-semibold mb-2">Vocational Training:</h4>
-                        <ul className="space-y-2 mb-4">
-                          {program.vocationalTraining.map((item, i) => (
-                            <li className="flex items-start gap-2" key={i}>
-                              <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-                              <span className="text-muted-foreground">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    )}
-                    {program.lifeSkills && (
-                      <>
-                        <h4 className="font-semibold mb-2">Life Skills Training:</h4>
-                        <ul className="space-y-2">
-                          {program.lifeSkills.map((skill, i) => (
-                            <li className="flex items-start gap-2" key={i}>
-                              <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-                              <span className="text-muted-foreground">{skill}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-            <div className="mt-8">
-              <Card className="border-primary/20 bg-primary/5">
-                <CardHeader>
-                  <CardTitle className="text-gradient">Additional Activities</CardTitle>
+                  </div>
                 </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {benefits.additionalActivities.map((activity, index) => (
-                      <li className="flex items-start gap-2" key={index}>
-                        <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-                        <span className="text-muted-foreground">{activity}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-            <div className="mt-8">
-              <Card className="border-primary/20 bg-primary/5">
-                <CardHeader>
-                  <CardTitle className="text-gradient">Support Services</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 mb-4">
-                    {benefits.supportServices.map((service, index) => (
-                      <li className="flex items-start gap-2" key={index}>
-                        <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-                        <span className="text-muted-foreground">{service}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-muted-foreground">{benefits.financialSupport}</p>
-                </CardContent>
               </Card>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Management Section */}
-          <div className="mb-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {management.heading}
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                {management.content}
-              </p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {management.team.map((member, index) => (
-                <Card
-                  key={index}
-                  className="border-primary/20 bg-primary/5 hover:border-primary/50 transition-all duration-300"
-                >
-                  <CardHeader>
-                    <CardTitle className="text-gradient">{member}</CardTitle>
-                  </CardHeader>
-                </Card>
-              ))}
-            </div>
-            <div className="mt-8 text-center">
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                {management.note}
-              </p>
-            </div>
-          </div>
-
-          {/* Leadership Team Section */}
-          <div>
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                {leadershipHeading}
-              </h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                {leadershipDescription}
-              </p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {team.map((member, index) => (
-                <Card
-                  key={index}
-                  className="border-2 hover:border-primary/50 transition-all duration-300 overflow-hidden"
-                >
+      {/* Team Section */}
+      <section ref={teamRef} className="py-12 md:py-16 bg-slate-800/30">
+        <div className="container px-4 md:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={isTeamInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-3xl font-bold mb-6 text-gradient">
+              Our Dedicated Team
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+              Meet the compassionate individuals committed to making a
+              difference in the lives of special children.
+            </p>
+          </motion.div>
+          <div className="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
+            {team.map((member, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 50 }}
+                animate={isTeamInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: index * 0.2 }}
+              >
+                <Card className="bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 overflow-hidden">
                   <div className="relative h-64">
                     <Image
-                      src={member.image}
+                      src={member.image || "/placeholder.svg"}
                       alt={member.name}
                       fill
                       className="object-cover"
                     />
                   </div>
                   <CardHeader>
-                    <CardTitle>{member.name}</CardTitle>
-                    <p className="text-primary font-medium">{member.role}</p>
+                    <CardTitle className="text-xl text-white">
+                      {member.name}
+                    </CardTitle>
+                    <p className="text-emerald-400 font-medium">
+                      {member.role}
+                    </p>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground">{member.bio}</p>
+                    <p className="text-slate-400">{member.bio}</p>
                   </CardContent>
                 </Card>
-              ))}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-12 md:py-16">
+        <div className="container px-4 md:px-6">
+          <div className="text-center space-y-6">
+            <h2 className="text-3xl font-bold text-gradient">
+              Join Our Mission
+            </h2>
+            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+              Together, we can create educational opportunities that transform
+              lives and promote an equality-based society.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button asChild size="lg" className="btn-primary group">
+                <a href="/donate">
+                  Support Our Cause
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </Button>
+              <Button asChild size="lg" className="btn-secondary">
+                <a href="/contact">Get Involved</a>
+              </Button>
             </div>
           </div>
         </div>

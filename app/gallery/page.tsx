@@ -18,7 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
-import galleryContent from "@/components/content/galleryContent";
+import galleryContent from "../../components/content/galleryContent";
 
 export default function GalleryPage() {
   const [selectedImage, setSelectedImage] = useState<any>(null);

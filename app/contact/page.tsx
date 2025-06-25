@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { contactContent } from "@/components/content/contactContent";
+import { contactContent } from "../../components/content/contactContent";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({

@@ -166,7 +166,7 @@ export default function HomePage() {
       <TestimonialsSection />
 
       {/* News & Events Section */}
-      <NewsEventsSection />
+      {/* <NewsEventsSection /> */}
 
       {/* CTA Section */}
       <CTASection />

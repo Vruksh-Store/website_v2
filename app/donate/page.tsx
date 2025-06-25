@@ -41,11 +41,11 @@ export default function DonatePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen overflow-hidden">
       {/* Hero Section - matching home page theme */}
       <section
         ref={heroRef}
-        className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-900 to-slate-800"
+        className="w-full pt-20 pb-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-900 to-slate-800"
       >
         <div className="container px-4 md:px-6">
           <PageHeader

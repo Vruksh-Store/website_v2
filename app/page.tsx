@@ -42,7 +42,7 @@ export default function HomePage() {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "200%"]);
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="relative overflow-hidden">
       {/* Particle Background */}
       <ParticleBackground />
 

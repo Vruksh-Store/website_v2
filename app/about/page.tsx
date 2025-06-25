@@ -135,9 +135,9 @@ export default function AboutPageClient() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-900">
+    <div className="min-h-screen bg-slate-900 overflow-hidden">
       {/* Hero Section */}
-      <section className="relative py-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900/20">
+      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900/20">
         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
         <div className="container relative px-4 md:px-6">
           <motion.div

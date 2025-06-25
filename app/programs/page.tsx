@@ -27,7 +27,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import programContent from "../../components/content/programContent";
+import { programContent } from "../../components/content/programContent";
 
 export default function ProgramsPage() {
   const iconComponents = {
@@ -37,6 +37,16 @@ export default function ProgramsPage() {
     Brain,
     Users,
     HeartHandshake,
+  };
+
+  // Map program titles to slugs for proper routing
+  const programSlugs: { [key: string]: string } = {
+    "Early Intervention": "early-intervention",
+    "Primary Education": "primary-education",
+    "Vocational Training": "vocational-training",
+    "Therapy Services": "therapy-services",
+    "Parent Training": "parent-training",
+    "Summer Programs": "summer-programs",
   };
 
   return (
@@ -63,9 +73,7 @@ export default function ProgramsPage() {
                 <span className="text-gradient">Child's Journey</span>
               </h1>
               <p className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
-                Discover our comprehensive range of specialized programs
-                designed to nurture growth, build confidence, and unlock
-                potential in every child with special needs.
+                {programContent.header.subheading}
               </p>
             </div>
 
@@ -109,12 +117,17 @@ export default function ProgramsPage() {
             {programContent.programs.map((program, index) => {
               const IconComponent =
                 iconComponents[program.icon as keyof typeof iconComponents];
+              const slug =
+                programSlugs[program.title] ||
+                program.title.toLowerCase().replace(/\s+/g, "-");
+
               return (
                 <ProgramCard
                   key={index}
                   program={program}
                   IconComponent={IconComponent}
                   index={index}
+                  slug={slug}
                 />
               );
             })}
@@ -266,10 +279,12 @@ function ProgramCard({
   program,
   IconComponent,
   index,
+  slug,
 }: {
   program: any;
   IconComponent: any;
   index: number;
+  slug: string;
 }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
@@ -327,7 +342,7 @@ function ProgramCard({
 
         <CardFooter className="pt-6">
           <Button asChild className="w-full btn-primary group/btn">
-            <Link href={program.link}>
+            <Link href={`/programs/${slug}`}>
               Learn More
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
             </Link>

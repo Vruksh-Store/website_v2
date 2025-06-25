@@ -555,12 +555,20 @@ function TestimonialsSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="max-w-6xl mx-auto"
         >
-          <Carousel className="w-full" opts={{ align: "start", loop: true }}>
-            <CarouselContent className="-ml-2 md:-ml-4">
+          <Carousel
+            className="w-full"
+            opts={{
+              align: "start",
+              loop: true,
+              dragFree: true,
+              containScroll: "trimSnaps",
+            }}
+          >
+            <CarouselContent className="-ml-1 md:-ml-4">
               {homeContent.testimonials.items.map((testimonial, index) => (
                 <CarouselItem
                   key={index}
-                  className="pl-2 md:pl-4 md:basis-1/2 lg:basis-1/3"
+                  className="pl-1 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
                 >
                   <Card className="bg-slate-800/80 border-slate-700/50 card-hover group h-full">
                     <CardContent className="p-6 sm:p-8">
@@ -585,7 +593,6 @@ function TestimonialsSection() {
                         </div>
                       </div>
 
-                      {/* Rating */}
                       <div className="flex gap-1 mt-3 sm:mt-4">
                         {[...Array(5)].map((_, i) => (
                           <Star
@@ -599,6 +606,14 @@ function TestimonialsSection() {
                 </CarouselItem>
               ))}
             </CarouselContent>
+
+            {/* Mobile Navigation Buttons */}
+            <div className="sm:hidden flex justify-center gap-4 mt-6">
+              <CarouselPrevious className="relative left-0 transform-none bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
+              <CarouselNext className="relative right-0 transform-none bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
+            </div>
+
+            {/* Desktop Navigation Buttons */}
             <CarouselPrevious className="hidden sm:flex -left-12 bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
             <CarouselNext className="hidden sm:flex -right-12 bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
           </Carousel>

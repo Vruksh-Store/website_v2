@@ -1,11 +1,12 @@
 import Image from "next/image"
 import Link from "next/link"
+import logo from "../images/logo/123.jpg"
 
 export function Logo() {
   return (
     <Link href="/" className="flex items-center space-x-2">
       <Image
-        src="/placeholder.svg?height=40&width=40"
+        src={logo}
         alt="Vruksh Special School Logo"
         width={40}
         height={40}

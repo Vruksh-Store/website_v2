@@ -209,6 +209,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import logo1 from "../images/logo/124.jpg"
 
 export function SiteHeader() {
   const pathname = usePathname();

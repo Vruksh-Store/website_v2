@@ -214,70 +214,163 @@ export const programDetailsContent = {
         },
       ],
     },
+    // "therapy-services": {
+    //   title: "Therapy Services",
+    //   description:
+    //     "Supporting holistic development through specialized therapies",
+    //   longDescription:
+    //     "We offer a comprehensive range of therapy services integrated into our educational programs to support holistic development. Our therapists work collaboratively with teachers to ensure a consistent approach to each child's needs.",
+    //   ageRange: "All Ages",
+    //   icon: "Brain",
+    //   image: "/placeholder.svg?height=600&width=1200",
+    //   keyFeatures: [
+    //     "Speech and language therapy",
+    //     "Occupational therapy",
+    //     "Physical therapy",
+    //     "Behavior therapy",
+    //     "Sensory integration therapy",
+    //     "Individual and group sessions",
+    //   ],
+    //   curriculum: [
+    //     {
+    //       title: "Speech and Language Therapy",
+    //       description:
+    //         "Assessment and intervention for communication disorders, language development, and articulation difficulties.",
+    //     },
+    //     {
+    //       title: "Occupational Therapy",
+    //       description:
+    //         "Support for fine motor skills, sensory processing, and activities of daily living to enhance independence.",
+    //     },
+    //     {
+    //       title: "Physical Therapy",
+    //       description:
+    //         "Interventions to improve gross motor skills, coordination, balance, and mobility for better physical functioning.",
+    //     },
+    //     {
+    //       title: "Behavior Therapy",
+    //       description:
+    //         "Strategies to address challenging behaviors and develop positive behavioral patterns through evidence-based approaches.",
+    //     },
+    //     {
+    //       title: "Sensory Integration",
+    //       description:
+    //         "Techniques to help children process and respond appropriately to sensory information from their environment.",
+    //     },
+    //   ],
+    //   schedule: [
+    //     {
+    //       day: "Monday to Friday",
+    //       time: "By appointment",
+    //       location: "Therapy Wing",
+    //     },
+    //   ],
+    //   testimonials: [
+    //     {
+    //       quote:
+    //         "The integrated therapy approach has been so beneficial. Instead of taking my child to multiple appointments across town, everything is coordinated at school with professionals who communicate with each other.",
+    //       author: "Anjali Desai",
+    //     },
+    //     {
+    //       quote:
+    //         "Our son's speech therapist has been incredible. She's found ways to motivate him that we never thought possible, and now he's communicating more than we ever expected.",
+    //       author: "Rahul Kapoor",
+    //     },
+    //   ],
+    // },
     "therapy-services": {
-      title: "Therapy Services",
+  title: "Comprehensive Therapy Services",
+  description:
+    "Integrated therapeutic interventions for holistic child development",
+  longDescription:
+    "Our multidisciplinary therapy team provides specialized interventions tailored to each child's unique needs. We combine evidence-based therapeutic approaches with educational strategies to create a seamless support system that enhances learning, communication, physical abilities, and emotional regulation. Our therapists collaborate closely with educators and families to ensure consistent progress across all environments.",
+  ageRange: "All Ages (0-18 years)",
+  icon: "Brain",
+  image: "/therapy-services.jpg",
+  keyFeatures: [
+    "Individualized therapy plans with measurable goals",
+    "Speech and language therapy (including AAC support)",
+    "Occupational therapy (sensory integration focus)",
+    "Physical therapy (neurodevelopmental approach)",
+    "Applied Behavior Analysis (ABA) therapy",
+    "Sensory integration therapy rooms",
+    "Parent training and home program development",
+    "Teletherapy options available",
+    "Collaboration with educational team",
+    "Progress tracking and quarterly reviews"
+  ],
+  curriculum: [
+    {
+      title: "Speech and Language Therapy",
       description:
-        "Supporting holistic development through specialized therapies",
-      longDescription:
-        "We offer a comprehensive range of therapy services integrated into our educational programs to support holistic development. Our therapists work collaboratively with teachers to ensure a consistent approach to each child's needs.",
-      ageRange: "All Ages",
-      icon: "Brain",
-      image: "/placeholder.svg?height=600&width=1200",
-      keyFeatures: [
-        "Speech and language therapy",
-        "Occupational therapy",
-        "Physical therapy",
-        "Behavior therapy",
-        "Sensory integration therapy",
-        "Individual and group sessions",
-      ],
-      curriculum: [
-        {
-          title: "Speech and Language Therapy",
-          description:
-            "Assessment and intervention for communication disorders, language development, and articulation difficulties.",
-        },
-        {
-          title: "Occupational Therapy",
-          description:
-            "Support for fine motor skills, sensory processing, and activities of daily living to enhance independence.",
-        },
-        {
-          title: "Physical Therapy",
-          description:
-            "Interventions to improve gross motor skills, coordination, balance, and mobility for better physical functioning.",
-        },
-        {
-          title: "Behavior Therapy",
-          description:
-            "Strategies to address challenging behaviors and develop positive behavioral patterns through evidence-based approaches.",
-        },
-        {
-          title: "Sensory Integration",
-          description:
-            "Techniques to help children process and respond appropriately to sensory information from their environment.",
-        },
-      ],
-      schedule: [
-        {
-          day: "Monday to Friday",
-          time: "By appointment",
-          location: "Therapy Wing",
-        },
-      ],
-      testimonials: [
-        {
-          quote:
-            "The integrated therapy approach has been so beneficial. Instead of taking my child to multiple appointments across town, everything is coordinated at school with professionals who communicate with each other.",
-          author: "Anjali Desai",
-        },
-        {
-          quote:
-            "Our son's speech therapist has been incredible. She's found ways to motivate him that we never thought possible, and now he's communicating more than we ever expected.",
-          author: "Rahul Kapoor",
-        },
-      ],
+        "Comprehensive assessment and intervention for articulation, fluency, voice disorders, language delays, and social communication. Specialized programs for non-verbal children including Picture Exchange Communication System (PECS) and high-tech AAC solutions. Feeding and swallowing therapy available."
     },
+    {
+      title: "Occupational Therapy",
+      description:
+        "Focus on fine motor development, visual-motor integration, sensory processing disorders, self-care skills, and executive functioning. Includes handwriting without tears program, sensory diets, and adaptive equipment recommendations for school and home environments."
+    },
+    {
+      title: "Physical Therapy",
+      description:
+        "Neurodevelopmental treatment approach for gross motor delays, postural control, gait training, and functional mobility. Aquatic therapy available. Orthotic and prosthetic training. Adaptive PE program integration."
+    },
+    {
+      title: "Behavior Therapy",
+      description:
+        "ABA-based interventions including discrete trial training, pivotal response treatment, and verbal behavior approaches. Functional behavior assessments and positive behavior support plans. Social skills groups and self-regulation strategies."
+    },
+    {
+      title: "Sensory Integration Therapy",
+      description:
+        "Therapeutic use of specialized equipment (swings, crash pads, tactile walls) in our sensory gym. Individualized sensory diets. Wilbarger Protocol and Therapeutic Listening programs available. Environmental modifications for classroom and home."
+    },
+    {
+      title: "Psychological Services",
+      description:
+        "Cognitive assessments, counseling services, social-emotional skill building, and family support. Anxiety and emotion regulation programs. Parent coaching and sibling support groups available."
+    }
+  ],
+  schedule: [
+    {
+      day: "Monday to Thursday",
+      time: "8:00 AM - 6:00 PM",
+      location: "Main Therapy Center"
+    },
+    {
+      day: "Friday",
+      time: "8:00 AM - 4:00 PM",
+      location: "Main Therapy Center"
+    },
+    {
+      day: "Saturday",
+      time: "9:00 AM - 1:00 PM",
+      location: "Satellite Location (by appointment)"
+    }
+  ],
+  testimonials: [
+    {
+      quote:
+        "The integrated therapy approach has transformed our daughter's life. In just six months, she went from being non-verbal to using short sentences, thanks to the amazing speech therapist who worked closely with her teachers to reinforce communication strategies throughout her day.",
+      author: "Anjali Desai"
+    },
+    {
+      quote:
+        "Our son's occupational therapist didn't just help with his handwriting - she changed how he experiences the world. The sensory integration work has reduced his meltdowns from daily to maybe once a month. We finally have our happy boy back!",
+      author: "Rahul Kapoor"
+    },
+    {
+      quote:
+        "As a pediatrician, I'm incredibly impressed with the quality and coordination of therapies at this center. The progress reports are detailed and measurable, and I can see the difference in my patients who attend here versus other programs.",
+      author: "Dr. Priya Mehta"
+    },
+    {
+      quote:
+        "The aquatic therapy program has been miraculous for our daughter with cerebral palsy. After years of traditional PT with limited progress, she's gained more strength and mobility in 3 months of water therapy than in the previous 2 years.",
+      author: "Sunil and Maya Patel"
+    }
+  ]
+},
     "parent-training": {
       title: "Parent Training Program",
       description: "Empowering families with knowledge and strategies",

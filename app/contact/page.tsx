@@ -109,7 +109,7 @@ export default function ContactPage() {
                   animate={isHeroInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.7 + index * 0.1 }}
                 >
-                  <Card className="bg-slate-800/60 backdrop-blur-sm border-slate-700/50 card-hover group cursor-pointer">
+                  <Card className="bg-black/90 backdrop-blur-sm border-slate-700/50 card-hover group cursor-pointer hover:border-emerald-500/50 transition-all duration-300">
                     <CardContent className="p-4 sm:p-6 text-center">
                       <div className="w-12 sm:w-16 h-12 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
                         <contact.icon className="w-6 sm:w-8 h-6 sm:h-8 text-emerald-400" />

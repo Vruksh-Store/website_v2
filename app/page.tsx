@@ -146,7 +146,7 @@ function AboutSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.2 }}
             >
-              <Card className="bg-black/90 border-slate-700/50 card-hover group h-full">
+              <Card className="bg-black/90 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
                 <CardContent className="p-6 sm:p-8 text-center">
                   <div className="w-12 sm:w-16 h-12 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
                     <feature.icon className="w-6 sm:w-8 h-6 sm:h-8" />
@@ -305,7 +305,7 @@ function ProgramsSection() {
 // Program Card Component
 function ProgramCard({ program }: { program: any }) {
   return (
-    <Card className="bg-black/80 border-slate-700/50 card-hover group h-full">
+    <Card className="bg-black/80 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
       <div className="relative overflow-hidden rounded-t-lg">
         <Image
           src={program.image.src || "/placeholder.svg"}
@@ -434,7 +434,7 @@ function AchievementsSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.2 }}
             >
-              <Card className="bg-black/80 border-slate-700/50 card-hover group text-center">
+              <Card className="bg-black/80 border-slate-700/50 card-hover group text-center hover:border-emerald-500/50 transition-all duration-300">
                 <CardContent className="p-6 sm:p-8">
                   <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full  flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-blue-500/20">
                     <Award className="w-8 sm:w-10 h-8 sm:h-10 text-emerald-400" />
@@ -504,7 +504,7 @@ function TestimonialsSection() {
                   key={index}
                   className="pl-1 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="bg-black/90 border-slate-700/50 card-hover group h-full">
+                  <Card className="bg-black/90 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
                     <CardContent className="p-6 sm:p-8">
                       <Quote className="w-6 sm:w-8 h-6 sm:h-8 text-emerald-400 mb-4" />
                       <p className="text-slate-300 mb-4 sm:mb-6 leading-relaxed italic text-sm sm:text-base">

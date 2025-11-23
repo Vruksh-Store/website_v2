@@ -157,7 +157,7 @@ export default function ProgramsPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    className="flex items-start gap-3 p-4 rounded-lg bg-slate-800/50 border border-slate-700/50"
+                    className="flex items-start gap-3 p-4 rounded-lg bg-slate-800/50 border border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300"
                   >
                     <div className="p-2 rounded-full bg-emerald-500/20">
                       <Star className="h-4 w-4 text-emerald-400" />
@@ -226,7 +226,7 @@ export default function ProgramsPage() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 bg-black/70 border-slate-700/50 card-hover group h-full">
+                <Card className="p-6 bg-black/70 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
                   <h3 className="text-lg font-semibold mb-3 text-emerald-400">
                     {faq.question}
                   </h3>
@@ -281,7 +281,7 @@ function ProgramCard({
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, delay: index * 0.2 }}
     >
-      <Card className="group overflow-hidden bg-black/90 card-hover h-full">
+      <Card className="group overflow-hidden bg-black/90 card-hover h-full hover:border-emerald-500/50 transition-all duration-300">
         <div className="relative overflow-hidden">
           <Image
             src={program.image || "/placeholder.svg"}

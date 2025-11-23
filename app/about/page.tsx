@@ -175,7 +175,7 @@ export default function AboutPageClient() {
                 focused on typical children, we stand as advocates for those
                 with special needs who are often left behind.
               </p>
-              <div className="border-l-4 border-emerald-500 pl-6 italic text-slate-400 mb-8 bg-slate-800/30 py-4 rounded-r-lg">
+              <div className="border-l-4 border-emerald-500 pl-6 italic text-slate-400 mb-8 bg-black/90 py-4 rounded-r-lg">
                 "Education is the most powerful weapon which you can use to
                 change the world - especially for special children."
               </div>
@@ -230,7 +230,7 @@ export default function AboutPageClient() {
                 animate={isImpactInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
               >
-                <Card className="text-center bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300">
+                <Card className="text-center bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300">
                   <CardContent className="p-6">
                     <div className="mx-auto p-3 rounded-full bg-emerald-500/20 w-fit mb-4">
                       <div className="text-emerald-400">{stat.icon}</div>
@@ -272,7 +272,7 @@ export default function AboutPageClient() {
                 animate={isValuesInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full group">
+                <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full group">
                   <CardHeader className="text-center">
                     <div className="mx-auto p-3 rounded-full bg-emerald-500/20 w-fit group-hover:bg-emerald-500/30 transition-colors">
                       <div className="text-emerald-400">{value.icon}</div>
@@ -316,7 +316,7 @@ export default function AboutPageClient() {
                 animate={isApproachInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full">
+                <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full">
                   <CardHeader>
                     <div className="flex items-center gap-3 mb-4">
                       <div className="p-2 rounded-full bg-emerald-500/20">
@@ -375,7 +375,7 @@ export default function AboutPageClient() {
                   hallmark.
                 </p>
               </div>
-              <Card className="bg-slate-800/50 border-slate-700/50">
+              <Card className="bg-black/90 hover:border-emerald-500/50 transition-all duration-300 border-slate-700/50">
                 <CardHeader className="flex flex-row items-start gap-4">
                   <div className="p-2 rounded-full bg-emerald-500/20 w-fit">
                     <Heart className="h-5 w-5 text-emerald-400" />
@@ -423,7 +423,7 @@ export default function AboutPageClient() {
                 animate={isTeamInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
-                <Card className="bg-slate-800/50 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 overflow-hidden">
+                <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 overflow-hidden">
                   <div className="relative h-64">
                     <Image
                       src={member.image || "/placeholder.svg"}

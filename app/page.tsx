@@ -48,9 +48,9 @@ export default function HomePage() {
       {/* Hero Section with Parallax */}
       <section className="relative min-h-screen flex items-center justify-center bg-black pt-20">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 col-gap-12 items-center">
+          <div className="flex  flex-col md:flex-row items-center">
             {/* LEFT SIDE CONTENT */}
-            <div>
+            <div className="flex-1">
               <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight mb-6 text-center ">
                 {homeContent.hero.title.part1}
                 <br />
@@ -78,9 +78,10 @@ export default function HomePage() {
                 </Button>
               </div>
             </div>
-
-            {/* RIGHT SIDE - 5 IMAGE CAROUSEL */}
-            <Carousal />
+            <div className="flex-1  w-full  ">
+              {/* RIGHT SIDE - 5 IMAGE CAROUSEL */}
+              <Carousal />
+            </div>
           </div>
         </div>
       </section>

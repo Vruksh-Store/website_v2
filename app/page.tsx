@@ -30,6 +30,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import homeContent from "@/components/content/homeContent";
+import Carousal from "@/components/carousal";
+import SpecialImage from "../images/DSC06050.jpg";
 
 export default function HomePage() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -43,108 +45,44 @@ export default function HomePage() {
 
   return (
     <div ref={containerRef} className="relative overflow-hidden">
-      {/* Particle Background */}
-      <ParticleBackground />
-
       {/* Hero Section with Parallax */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background Image with Parallax */}
-        <motion.div style={{ y: backgroundY }} className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-800/80 to-slate-900/90 z-10" />
-          <Image
-            src={homeContent.hero.backgroundImage.src || "/placeholder.svg"}
-            alt={homeContent.hero.backgroundImage.alt}
-            fill
-            className="object-cover"
-            priority
-          />
-        </motion.div>
+      <section className="relative min-h-screen flex items-center justify-center bg-black pt-20">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 col-gap-12 items-center">
+            {/* LEFT SIDE CONTENT */}
+            <div>
+              <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight mb-6 text-center ">
+                {homeContent.hero.title.part1}
+                <br />
+                <span className="bg-gradient-to-r from-primary to-teal-400 bg-clip-text text-transparent text-center">
+                  {homeContent.hero.title.part2}
+                </span>
+              </h1>
 
-        {/* Hero Content */}
-        <motion.div
-          style={{ y: textY }}
-          className="relative z-20 container mx-auto px-4 text-center"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="max-w-5xl mx-auto"
-          >
-            <motion.h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold mb-6 leading-tight"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.4 }}
-            >
-              <span className="text-white">{homeContent.hero.title.part1}</span>
-              <br />
-              <span className="text-gradient">
-                {homeContent.hero.title.part2}
-              </span>
-            </motion.h1>
+              <p className="text-xl text-slate-300 mb-8 max-w-xl mx-auto text-center">
+                {homeContent.hero.subtitle}
+              </p>
 
-            <motion.p
-              className="text-lg sm:text-xl md:text-2xl text-slate-300 mb-8 max-w-4xl mx-auto leading-relaxed px-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.6 }}
-            >
-              {homeContent.hero.subtitle}
-            </motion.p>
+              <div className="flex flex-col sm:flex-row gap-4 mb-12 justify-center">
+                <Button className="btn-primary text-lg px-8 py-4 group">
+                  {homeContent.hero.primaryButton.text}
+                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
 
-            <motion.div
-              className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center mb-12 px-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.8 }}
-            >
-              <Button className="btn-primary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 group w-full sm:w-auto">
-                <Sparkles className="w-4 sm:w-5 h-4 sm:h-5 mr-2 group-hover:rotate-12 transition-transform" />
-                {homeContent.hero.primaryButton.text}
-                <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
+                <Button
+                  variant="outline"
+                  className="btn-secondary text-lg px-8 py-4 group"
+                >
+                  <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                  {homeContent.hero.secondaryButton.text}
+                </Button>
+              </div>
+            </div>
 
-              <Button
-                variant="outline"
-                className="btn-secondary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 group w-full sm:w-auto"
-              >
-                <Play className="w-4 sm:w-5 h-4 sm:h-5 mr-2 group-hover:scale-110 transition-transform" />
-                {homeContent.hero.secondaryButton.text}
-              </Button>
-            </motion.div>
-
-            {/* Stats */}
-            <motion.div
-              className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto px-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 1 }}
-            >
-              {homeContent.hero.stats.map((stat, index) => (
-                <div key={index} className="text-center">
-                  <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-gradient mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="text-slate-400 text-xs sm:text-sm">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-        >
-          <div className="w-6 h-10 border-2 border-emerald-400 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-emerald-400 rounded-full mt-2 animate-pulse" />
+            {/* RIGHT SIDE - 5 IMAGE CAROUSEL */}
+            <Carousal />
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* About Section */}
@@ -182,10 +120,8 @@ function AboutSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/50 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 to-blue-500/5" />
-
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -209,7 +145,7 @@ function AboutSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.2 }}
             >
-              <Card className="bg-slate-800/80 border-slate-700/50 card-hover group h-full">
+              <Card className="bg-black/90 border-slate-700/50 card-hover group h-full">
                 <CardContent className="p-6 sm:p-8 text-center">
                   <div className="w-12 sm:w-16 h-12 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
                     <feature.icon className="w-6 sm:w-8 h-6 sm:h-8" />
@@ -238,7 +174,7 @@ function FeaturesSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24 bg-slate-800/30 relative overflow-hidden"
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -265,7 +201,7 @@ function FeaturesSection() {
           >
             {homeContent.features.map((feature, index) => (
               <div key={index} className="flex gap-4 sm:gap-6">
-                <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-2xl bg-black/90 flex items-center justify-center text-emerald-400 flex-shrink-0">
                   <feature.icon className="w-6 sm:w-8 h-6 sm:h-8" />
                 </div>
                 <div>
@@ -289,7 +225,7 @@ function FeaturesSection() {
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-blue-500/20 rounded-3xl blur-xl"></div>
             <div className="relative rounded-3xl overflow-hidden border border-slate-700/50">
               <Image
-                src="/placeholder.svg?height=500&width=600"
+                src={SpecialImage}
                 alt="Special education features"
                 width={600}
                 height={500}
@@ -311,7 +247,7 @@ function ProgramsSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/50 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -368,7 +304,7 @@ function ProgramsSection() {
 // Program Card Component
 function ProgramCard({ program }: { program: any }) {
   return (
-    <Card className="bg-slate-800/80 border-slate-700/50 card-hover group h-full">
+    <Card className="bg-black/80 border-slate-700/50 card-hover group h-full">
       <div className="relative overflow-hidden rounded-t-lg">
         <Image
           src={program.image.src || "/placeholder.svg"}
@@ -377,7 +313,6 @@ function ProgramCard({ program }: { program: any }) {
           height={200}
           className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" />
         <div className="absolute top-4 right-4">
           <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-gradient-to-br from-emerald-500 to-blue-500 flex items-center justify-center">
             <program.icon className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
@@ -422,10 +357,8 @@ function ImpactSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24 bg-slate-30 relative overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(16,185,129,0.1),transparent_50%)]" />
-
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -450,7 +383,7 @@ function ImpactSection() {
               transition={{ duration: 0.8, delay: index * 0.1 }}
               className="text-center"
             >
-              <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center">
+              <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-blue-500/20">
                 <metric.icon className="w-8 sm:w-10 h-8 sm:h-10 text-emerald-400" />
               </div>
               <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-gradient mb-2">
@@ -475,7 +408,7 @@ function AchievementsSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/50 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -500,10 +433,10 @@ function AchievementsSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.2 }}
             >
-              <Card className="bg-slate-800/80 border-slate-700/50 card-hover group text-center">
+              <Card className="bg-black/80 border-slate-700/50 card-hover group text-center">
                 <CardContent className="p-6 sm:p-8">
-                  <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full bg-gradient-to-br from-yellow-500/20 to-orange-500/20 flex items-center justify-center">
-                    <Award className="w-8 sm:w-10 h-8 sm:h-10 text-yellow-400" />
+                  <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full  flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-blue-500/20">
+                    <Award className="w-8 sm:w-10 h-8 sm:h-10 text-emerald-400" />
                   </div>
                   <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">
                     {achievement.title}
@@ -532,7 +465,7 @@ function TestimonialsSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24 bg-slate-800/30 relative overflow-hidden"
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -570,7 +503,7 @@ function TestimonialsSection() {
                   key={index}
                   className="pl-1 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="bg-slate-800/80 border-slate-700/50 card-hover group h-full">
+                  <Card className="bg-black/90 border-slate-700/50 card-hover group h-full">
                     <CardContent className="p-6 sm:p-8">
                       <Quote className="w-6 sm:w-8 h-6 sm:h-8 text-emerald-400 mb-4" />
                       <p className="text-slate-300 mb-4 sm:mb-6 leading-relaxed italic text-sm sm:text-base">
@@ -711,10 +644,8 @@ function CTASection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
     >
-      <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10" />
-
       <div className="container mx-auto px-4 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -731,7 +662,6 @@ function CTASection() {
 
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center px-4">
             <Button className="btn-primary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 group w-full sm:w-auto">
-              <Heart className="w-4 sm:w-5 h-4 sm:h-5 mr-2 group-hover:scale-110 transition-transform" />
               {homeContent.cta.primaryButton.text}
               <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
@@ -750,7 +680,7 @@ function CTASection() {
 }
 
 // Particle Background Component
-function ParticleBackground() {
+export function ParticleBackground() {
   const [particles, setParticles] = useState<
     Array<{ id: number; left: string; delay: string }>
   >([]);

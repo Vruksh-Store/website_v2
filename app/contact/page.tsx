@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { contactContent } from "../../components/content/contactContent";
+import { PageHeader } from "@/components/page-header";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -73,19 +74,12 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
+    <div className="min-h-screen bg-slate-800/10 overflow-hidden">
       {/* Enhanced Hero Section */}
       <section
         ref={heroRef}
         className="relative pt-20 sm:pt-32 pb-16 sm:pb-20 overflow-hidden"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 via-blue-500/10 to-purple-500/20" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(16,185,129,0.15),transparent_50%)]" />
-
-        {/* Animated background elements */}
-        <div className="absolute top-20 left-10 w-20 h-20 bg-emerald-500/10 rounded-full blur-xl animate-pulse" />
-        <div className="absolute bottom-20 right-10 w-32 h-32 bg-blue-500/10 rounded-full blur-xl animate-pulse delay-1000" />
-
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -93,37 +87,13 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="text-center max-w-5xl mx-auto"
           >
-            <motion.div
-              className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 mb-6"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isHeroInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.8, delay: 0.1 }}
-            >
-              <MessageSquare className="w-4 h-4 text-emerald-400" />
-              <span className="text-emerald-400 text-sm font-medium">
-                Let's Connect
-              </span>
-            </motion.div>
-
-            <motion.h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isHeroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <span className="text-white">Ready to</span>
-              <br />
-              <span className="text-gradient">Start the Journey?</span>
-            </motion.h1>
-
-            <motion.p
-              className="text-lg sm:text-xl md:text-2xl text-slate-300 mb-8 sm:mb-12 leading-relaxed max-w-4xl mx-auto px-4"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isHeroInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              {contactContent.hero.subtitle}
-            </motion.p>
+            <div className="container px-4 md:px-6">
+              <PageHeader
+                heading="Ready to Connect with Vruksh Special School?"
+                subheading={contactContent.hero.subtitle}
+                gradient
+              />
+            </div>
 
             {/* Enhanced Quick Contact Cards */}
             <motion.div
@@ -160,7 +130,10 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Form & Info Section */}
-      <section ref={formRef} className="py-16 sm:py-20 lg:py-24 relative">
+      <section
+        ref={formRef}
+        className="py-16 sm:py-20 lg:py-24 relative bg-slate-800/20"
+      >
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* Contact Form */}
@@ -169,12 +142,9 @@ export default function ContactPage() {
               animate={isFormInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
             >
-              <Card className="bg-slate-800/80 border-slate-700/50 backdrop-blur-sm">
+              <Card className="bg-black/90 border-slate-700/50 backdrop-blur-sm hover:border-primary/50 transition-all duration-300">
                 <CardHeader className="pb-6">
-                  <CardTitle className="flex items-center gap-3 text-xl sm:text-2xl text-white">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center">
-                      <MessageSquare className="h-5 w-5 text-emerald-400" />
-                    </div>
+                  <CardTitle className="flex  items-center gap-3 text-xl sm:text-2xl text-white">
                     {contactContent.form.title}
                   </CardTitle>
                   <p className="text-slate-300 text-sm sm:text-base">
@@ -285,7 +255,7 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full btn-primary group h-12"
+                      className="w-full group h-12"
                     >
                       {isSubmitting ? (
                         <>
@@ -294,7 +264,6 @@ export default function ContactPage() {
                         </>
                       ) : (
                         <>
-                          <Send className="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform" />
                           Send Message
                           <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                         </>
@@ -313,12 +282,9 @@ export default function ContactPage() {
               className="space-y-6 sm:space-y-8"
             >
               {/* Contact Details */}
-              <Card className="bg-slate-800/80 border-slate-700/50 backdrop-blur-sm">
+              <Card className="bg-black/90 border-slate-700/50 backdrop-blur-sm hover:border-primary/50 transition-all duration-300">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3 text-lg sm:text-xl text-white">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center">
-                      <MapPin className="h-5 w-5 text-emerald-400" />
-                    </div>
                     Contact Information
                   </CardTitle>
                 </CardHeader>
@@ -353,7 +319,7 @@ export default function ContactPage() {
               </Card>
 
               {/* Schedule Visit */}
-              <Card className="bg-gradient-to-br from-emerald-500/10 to-blue-500/10 border-emerald-500/20 backdrop-blur-sm">
+              <Card className="bg-black/90 border-emerald-500/20 backdrop-blur-sm hover:border-primary/50 transition-all duration-300">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3 text-lg sm:text-xl text-white">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center">
@@ -368,8 +334,7 @@ export default function ContactPage() {
                     team. We welcome you to visit our school and see how we can
                     support your child's journey.
                   </p>
-                  <Button className="w-full btn-primary group">
-                    <Calendar className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                  <Button className="w-full group">
                     Book a Visit
                     <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                   </Button>
@@ -377,7 +342,7 @@ export default function ContactPage() {
               </Card>
 
               {/* Why Contact Us */}
-              <Card className="bg-slate-800/80 border-slate-700/50 backdrop-blur-sm">
+              <Card className="bg-black/90 border-slate-700/50 backdrop-blur-sm hover:border-primary/50 transition-all duration-300">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-3 text-lg sm:text-xl text-white">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center">
@@ -405,7 +370,7 @@ export default function ContactPage() {
       </section>
 
       {/* Map Section */}
-      <section ref={mapRef} className="py-16 sm:py-20 lg:py-24 bg-slate-800/50">
+      <section ref={mapRef} className="py-16 sm:py-20 lg:py-24 bg-slate-800/30">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -440,19 +405,6 @@ export default function ContactPage() {
               title="Vruksh Special School Location"
               className="w-full"
             />
-          </motion.div>
-
-          {/* Directions */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={isMapInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-8 text-center"
-          >
-            <Button variant="outline" className="btn-secondary">
-              <MapPin className="w-5 h-5 mr-2" />
-              Get Directions
-            </Button>
           </motion.div>
         </div>
       </section>

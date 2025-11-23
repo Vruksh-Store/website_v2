@@ -135,10 +135,9 @@ export default function AboutPageClient() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-900 overflow-hidden">
+    <div className="min-h-screen overflow-hidden">
       {/* Hero Section */}
-      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900/20">
-        <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]" />
+      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10">
         <div className="container relative px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -155,7 +154,7 @@ export default function AboutPageClient() {
       </section>
 
       {/* Mission Section */}
-      <section ref={missionRef} className="py-12 md:py-16">
+      <section ref={missionRef} className="py-12 md:py-16 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <motion.div
@@ -180,7 +179,7 @@ export default function AboutPageClient() {
                 "Education is the most powerful weapon which you can use to
                 change the world - especially for special children."
               </div>
-              <Button asChild className="btn-primary group">
+              <Button asChild className="group">
                 <a href="/programs">
                   Explore Our Programs
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -249,7 +248,7 @@ export default function AboutPageClient() {
       </section>
 
       {/* Values Section */}
-      <section ref={valuesRef} className="py-12 md:py-16">
+      <section ref={valuesRef} className="py-12 md:py-16 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -347,7 +346,7 @@ export default function AboutPageClient() {
       </section>
 
       {/* Why Special School Section */}
-      <section className="py-12 md:py-16">
+      <section className="py-12 md:py-16 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <div className="relative">
@@ -452,7 +451,7 @@ export default function AboutPageClient() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 md:py-16">
+      <section className="py-12 md:py-16 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-6">
             <h2 className="text-3xl font-bold text-gradient">

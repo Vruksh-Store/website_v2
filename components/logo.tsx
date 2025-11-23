@@ -1,6 +1,6 @@
-import Image from "next/image"
-import Link from "next/link"
-import logo from "../images/logo/123.jpg"
+import Image from "next/image";
+import Link from "next/link";
+import logo from "../images/logo/logo.png";
 
 export function Logo() {
   return (
@@ -13,5 +13,5 @@ export function Logo() {
         className="rounded-md"
       />
     </Link>
-  )
+  );
 }

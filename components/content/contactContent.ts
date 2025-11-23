@@ -7,7 +7,7 @@ export const contactContent = {
       part2: "Touch",
     },
     subtitle:
-      "Ready to start your child's transformative journey? We're here to answer your questions, schedule visits, and provide all the support you need.",
+      "Start your child's transformative journey. We're here to answer your questions, schedule visits, and provide all the support you need.",
     quickContact: [
       {
         icon: Phone,

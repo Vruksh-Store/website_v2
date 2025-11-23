@@ -45,7 +45,7 @@ export default function DonatePage() {
       {/* Hero Section - matching home page theme */}
       <section
         ref={heroRef}
-        className="w-full pt-20 pb-12 md:py-24 lg:py-32 bg-gradient-to-br from-slate-900 to-slate-800"
+        className="w-full pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10"
       >
         <div className="container px-4 md:px-6">
           <PageHeader
@@ -57,7 +57,7 @@ export default function DonatePage() {
       </section>
 
       {/* Main Content */}
-      <section className="w-full py-12 md:py-16 bg-slate-800/50">
+      <section className="w-full py-12 md:py-16 bg-slate-800/20 relative">
         <div className="container px-4 md:px-6">
           <div className="grid gap-12 lg:grid-cols-2 items-start">
             {/* Left Column - Information */}
@@ -212,7 +212,6 @@ export default function DonatePage() {
                     </div>
 
                     <Button type="submit" className="w-full h-12 group">
-                      <Send className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
                       Send Inquiry
                       <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
@@ -225,7 +224,7 @@ export default function DonatePage() {
       </section>
 
       {/* Simple CTA Section */}
-      <section className="w-full py-12 md:py-16 bg-slate-800/50">
+      <section className="w-full py-12 md:py-16 bg-slate-800/30">
         <div className="container px-4 md:px-6">
           <div className="text-center space-y-6">
             <h2 className="text-3xl font-bold text-gradient">

@@ -28,6 +28,8 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { programContent } from "../../components/content/programContent";
+import { PageHeader } from "@/components/page-header";
+import Image1 from "../../images/SENSORY-WALK.jpg";
 
 export default function ProgramsPage() {
   const iconComponents = {
@@ -50,12 +52,9 @@ export default function ProgramsPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-900 overflow-hidden">
+    <div className="flex flex-col min-h-screen overflow-hidden">
       {/* Hero Section */}
-      <section className="relative w-full py-20 md:py-32 lg:py-40 overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(16,185,129,0.1),transparent_50%)]"></div>
-        <div className="absolute inset-0 bg-[url('/placeholder.svg?height=800&width=1200')] bg-cover bg-center opacity-5"></div>
-
+      <section className="relative w-full py-20 md:py-32 lg:py-40 overflow-hidden bg-slate-800/10">
         <div className="container relative px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -63,23 +62,16 @@ export default function ProgramsPage() {
             transition={{ duration: 1 }}
             className="flex flex-col items-center text-center space-y-8"
           >
-            <div className="space-y-6 max-w-5xl">
-              <Badge className="px-4 py-2 text-sm font-medium bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
-                Specialized Education Programs
-              </Badge>
-              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-                <span className="text-white">Empowering Every</span>
-                <br />
-                <span className="text-gradient">Child's Journey</span>
-              </h1>
-              <p className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
-                {programContent.header.subheading}
-              </p>
+            <div className="container px-4 md:px-6">
+              <PageHeader
+                heading="Empowering Every Child's Journey"
+                subheading={programContent.header.subheading}
+                gradient
+              />
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button className="btn-primary text-lg px-8 py-6 group">
-                <Sparkles className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
                 Explore Programs
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
@@ -95,7 +87,7 @@ export default function ProgramsPage() {
       </section>
 
       {/* Programs Grid */}
-      <section className="w-full py-20 md:py-24 bg-slate-800/50">
+      <section className="w-full py-20 md:py-24 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -136,7 +128,7 @@ export default function ProgramsPage() {
       </section>
 
       {/* Approach Section */}
-      <section className="w-full py-20 md:py-24 bg-gradient-to-br from-slate-900 to-slate-800">
+      <section className="w-full py-20 md:py-24 bg-slate-800/30">
         <div className="container px-4 md:px-6">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <motion.div
@@ -147,9 +139,6 @@ export default function ProgramsPage() {
               className="space-y-8"
             >
               <div className="space-y-6">
-                <Badge className="px-4 py-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
-                  Our Philosophy
-                </Badge>
                 <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl text-white">
                   <span className="text-gradient">Holistic Approach</span>
                   <br />
@@ -195,13 +184,12 @@ export default function ProgramsPage() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/20 to-blue-500/20 rounded-3xl blur-xl"></div>
               <div className="relative rounded-3xl overflow-hidden border border-slate-700/50">
                 <Image
-                  src={programContent.approach.image.src || "/placeholder.svg"}
+                  src={Image1 || "/placeholder.svg"}
                   alt={programContent.approach.image.alt}
                   width={800}
-                  height={600}
+                  height={900}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -211,7 +199,7 @@ export default function ProgramsPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="w-full py-20 md:py-24 bg-slate-800/50">
+      <section className="w-full py-20 md:py-24 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -220,9 +208,6 @@ export default function ProgramsPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <Badge className="px-4 py-2 bg-emerald-500/10 text-emerald-400 border-emerald-500/20 mb-4">
-              Common Questions
-            </Badge>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-white mb-4">
               {programContent.faqs.title}
             </h2>
@@ -241,7 +226,7 @@ export default function ProgramsPage() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 bg-slate-800/80 border-slate-700/50 card-hover group h-full">
+                <Card className="p-6 bg-black/70 border-slate-700/50 card-hover group h-full">
                   <h3 className="text-lg font-semibold mb-3 text-emerald-400">
                     {faq.question}
                   </h3>
@@ -296,7 +281,7 @@ function ProgramCard({
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, delay: index * 0.2 }}
     >
-      <Card className="group overflow-hidden bg-slate-800/80 border-slate-700/50 card-hover h-full">
+      <Card className="group overflow-hidden bg-black/90 card-hover h-full">
         <div className="relative overflow-hidden">
           <Image
             src={program.image || "/placeholder.svg"}

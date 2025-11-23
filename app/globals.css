@@ -37,11 +37,11 @@
 }
 
 /* Custom Scrollbar */
-::-webkit-scrollbar {
+/* ::-webkit-scrollbar {
   width: 8px;
-}
+} */
 
-::-webkit-scrollbar-track {
+/* ::-webkit-scrollbar-track {
   @apply bg-slate-900;
 }
 
@@ -51,7 +51,7 @@
 
 ::-webkit-scrollbar-thumb:hover {
   @apply from-emerald-400 to-blue-400;
-}
+} */
 
 /* Smooth Scrolling */
 html {
@@ -199,11 +199,11 @@ html {
 
 /* Custom Button Styles */
 .btn-primary {
-  @apply bg-gradient-to-r from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg;
+  @apply bg-gradient-to-r cursor-pointer from-emerald-500 to-blue-500 hover:from-emerald-600 hover:to-blue-600 text-white font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg;
 }
 
 .btn-secondary {
-  @apply bg-transparent border-2 border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white font-semibold py-3 px-8 rounded-full transition-all duration-300;
+  @apply bg-transparent cursor-pointer border-2 border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white font-semibold py-3 px-8 rounded-full transition-all duration-300;
 }
 
 /* Reveal Animation */

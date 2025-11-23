@@ -25,7 +25,7 @@ export function MobileBottomNav() {
         animate={{ y: 0 }}
         className="fixed bottom-0 left-0 right-0 z-40 lg:hidden"
       >
-        <div className="bg-slate-900/95 backdrop-blur-md border-t border-slate-800/50 px-4 py-2">
+        <div className="bg-black/90 border-t border-slate-800/50 px-4 py-2">
           <div className="flex items-center justify-around max-w-md mx-auto">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -87,8 +87,8 @@ export function MobileBottomNav() {
             />
 
             {/* Button */}
-            <div className="relative bg-gradient-to-r from-emerald-500 to-teal-500 p-4 rounded-full shadow-lg">
-              <Heart className="h-6 w-6 text-white" />
+            <div className="relative bg-gradient-to-r from-emerald-500 to-teal-500 p-2 rounded-full shadow-lg">
+              <Heart className="h-3 w-3 text-white" />
 
               {/* Pulse Animation */}
               <motion.div

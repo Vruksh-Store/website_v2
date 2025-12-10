@@ -11,6 +11,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 
+import { Banknote, CreditCard, Info, UserCheck } from "lucide-react";
+
 export default function DonatePage() {
   const [formData, setFormData] = useState({
     name: "",
@@ -116,10 +118,56 @@ export default function DonatePage() {
                     </span>
                   </div>
                 </div>
+                <h3 className="text-xl font-semibold text-gradient">
+    Donation Details
+  </h3>
+
+  <div className="space-y-4">
+
+    <div className="flex items-start gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <Banknote className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground leading-relaxed">
+        <strong>ANANDHA CHARITABLE TRUST</strong><br />
+        Indian Overseas Bank, Madambakkam Branch, Chennai – 600 126
+      </span>
+    </div>
+
+    <div className="flex items-start gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <CreditCard className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground leading-relaxed">
+        <strong>SB Account No:</strong> 285201000003858<br />
+        <strong>IFSC:</strong> IOBA0002852<br />
+        <strong>MICR Code:</strong> 600020202
+      </span>
+    </div>
+
+    <div className="flex items-start gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <Info className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground leading-relaxed">
+        Right now we accept only Indian Accounts and contributions in Indian Rupees (INR) only.
+      </span>
+    </div>
+
+    <div className="flex items-start gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <UserCheck className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground leading-relaxed">
+        For donors, please provide your <strong>Name, PAN Number & Address</strong> for proper accounting and receipt generation.
+      </span>
+    </div>
+
+  </div>
               </div>
 
               {/* Image */}
-              <div className="relative">
+              {/* <div className="relative">
                 <div className="absolute -inset-4 rounded-xl bg-primary/10 animate-pulse-slow -z-10"></div>
                 <Image
                   src="/placeholder.svg?height=400&width=500"
@@ -128,7 +176,7 @@ export default function DonatePage() {
                   height={400}
                   className="rounded-lg shadow-xl w-full h-auto object-cover"
                 />
-              </div>
+              </div> */}
             </motion.div>
 
             {/* Right Column - Inquiry Form */}
@@ -138,7 +186,7 @@ export default function DonatePage() {
               animate={isFormInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
             >
-              <Card className="border-2 hover:border-primary/50 transition-all duration-300">
+              <Card className="border-2 hover:border-primary/50 transition-all duration-300 mt-15 ">
                 <CardHeader>
                   <CardTitle className="text-2xl text-gradient">
                     Send Us an Inquiry

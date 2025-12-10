@@ -533,7 +533,31 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
+          {/* <nav className="hidden lg:flex items-center gap-1">
+            
+
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group",
+                  isActive(item.href) ? "text-emerald-400" : "text-slate-300 hover:text-emerald-400",
+                )}
+              >
+                {item.label}
+                {isActive(item.href) && (
+                  <motion.div
+                    layoutId="activeTab"
+                    className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-lg border border-emerald-500/20"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+                
+                <div className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-emerald-500 to-blue-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+              </Link>
+            ))}
+
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
@@ -564,28 +588,97 @@ export function SiteHeader() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+          </nav> */}
 
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group",
-                  isActive(item.href) ? "text-emerald-400" : "text-slate-300 hover:text-emerald-400",
-                )}
-              >
-                {item.label}
-                {isActive(item.href) && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-lg border border-emerald-500/20"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
-                <div className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-emerald-500 to-blue-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-              </Link>
-            ))}
-          </nav>
+          <nav className="hidden lg:flex items-center gap-1">
+
+  {/* Home */}
+  <Link
+    href="/"
+    className={cn(
+      "relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group",
+      isActive("/") ? "text-emerald-400" : "text-slate-300 hover:text-emerald-400",
+    )}
+  >
+    Home
+    {isActive("/") && (
+      <motion.div
+        layoutId="activeTab"
+        className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-lg border border-emerald-500/20"
+        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+      />
+    )}
+    <div className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-emerald-500 to-blue-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+  </Link>
+
+  {/* ABOUT — NOW PLACED AFTER HOME */}
+  <DropdownMenu>
+    <DropdownMenuTrigger asChild>
+      <button
+        className={cn(
+          "relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group flex items-center gap-1",
+          isAboutActive ? "text-emerald-400" : "text-slate-300 hover:text-emerald-400",
+        )}
+      >
+        About
+        <ChevronDown className="h-4 w-4" />
+        {isAboutActive && (
+          <motion.div
+            layoutId="activeTab"
+            className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-lg border border-emerald-500/20"
+            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+          />
+        )}
+        <div className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-emerald-500 to-blue-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+      </button>
+    </DropdownMenuTrigger>
+
+    <DropdownMenuContent align="start" className="min-w-[14rem] 
+             rounded-xl 
+             border border-white/10 
+             bg-white/5 
+             backdrop-blur-xl 
+             shadow-2xl 
+             p-2 
+             text-slate-200
+             animate-in fade-in-0 zoom-in-95">
+      {aboutDropdownItems.map((item) => (
+        <DropdownMenuItem key={item.href} asChild>
+          <Link href={item.href} className="text-slate-300 hover:text-emerald-400 cursor-pointer">
+            {item.label}
+          </Link>
+        </DropdownMenuItem>
+      ))}
+    </DropdownMenuContent>
+  </DropdownMenu>
+
+  {/* Remaining navItems except Home */}
+  {navItems
+    .filter((item) => item.href !== "/") // removes Home
+    .map((item) => (
+      <Link
+        key={item.href}
+        href={item.href}
+        className={cn(
+          "relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg group",
+          isActive(item.href) ? "text-emerald-400" : "text-slate-300 hover:text-emerald-400",
+        )}
+      >
+        {item.label}
+
+        {isActive(item.href) && (
+          <motion.div
+            layoutId="activeTab"
+            className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 rounded-lg border border-emerald-500/20"
+            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+          />
+        )}
+
+        <div className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-emerald-500 to-blue-500 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+      </Link>
+    ))}
+</nav>
+
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-4">

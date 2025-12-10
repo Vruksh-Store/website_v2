@@ -3,10 +3,11 @@
 import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import Image from "next/image"
-import { ArrowRight, Target, Heart, Users, Sparkles, BookOpen } from "lucide-react"
+import { ArrowRight, Target, Heart, Users, Sparkles, BookOpen,ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { PageHeader } from "@/components/page-header"
+import Link from "next/link"
 
 export default function VisionClient() {
   const visionRef = useRef(null)
@@ -68,9 +69,41 @@ export default function VisionClient() {
 
   return (
     <div className="min-h-screen overflow-hidden">
+      
       {/* Hero Section */}
       <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10">
+       
         <div className="container relative px-4 md:px-6">
+          <motion.div
+  initial={{ opacity: 0, y: 10 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.6, ease: "easeOut" }}
+  className="flex justify-center mb-8"
+>
+  <Link
+    href="/about"
+    className="
+      group flex items-center gap-2 
+      px-4 py-2 rounded-full 
+      bg-white/5 backdrop-blur-md 
+      border border-white/10 
+      text-emerald-400 
+      hover:text-emerald-300 
+      transition-all duration-300
+      hover:bg-white/10 hover:scale-[1.03]
+    "
+  >
+    <ArrowLeft
+      className="
+        h-4 w-4 
+        transition-transform duration-300 
+        group-hover:-translate-x-1
+      "
+    />
+    <span className="font-medium">Back to About</span>
+  </Link>
+</motion.div>
+
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <PageHeader
               heading="Our Vision"

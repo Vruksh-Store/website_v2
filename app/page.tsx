@@ -69,13 +69,14 @@ export default function HomePage() {
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
 
-                <Button
-                  variant="outline"
-                  className="btn-secondary text-lg px-8 py-4 group"
-                >
-                  <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-                  {homeContent.hero.secondaryButton.text}
-                </Button>
+            <Button
+  variant="outline"
+  className="btn-secondary text-lg px-8 py-4 group"
+  onClick={() => window.open("https://www.youtube.com/@vrukshspecialschool", "_blank", "noopener,noreferrer")}
+>
+  <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+  {homeContent.hero.secondaryButton.text}
+</Button>
               </div>
             </div>
             <div className="flex-1  w-full  ">

@@ -13,6 +13,11 @@ import {
   Target,
   Lightbulb,
   Star,
+  Youtube,
+  Globe,
+  Mail,
+  Phone,
+  MapPin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -207,6 +212,137 @@ export default function AboutPageClient() {
         </div>
       </section> */}
 
+{/* About Vruksh - Basic Info Section */}
+<section className="py-12 md:py-16 bg-slate-800/20">
+  <div className="container px-4 md:px-6">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      className="space-y-8"
+    >
+      <div className="text-center mb-10">
+        <h2 className="text-3xl font-bold mb-4 text-gradient">About Vruksh Special School</h2>
+        <p className="text-slate-400 max-w-3xl mx-auto">
+          A beacon of hope and support for people with special needs since 2011
+        </p>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-2">
+        {/* Left Column: About and Trust Info */}
+        <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-full bg-emerald-500/20">
+                <BookOpen className="h-5 w-5 text-emerald-400" />
+              </div>
+              <CardTitle className="text-gradient">Our Foundation</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-slate-300 leading-relaxed">
+              VRUKSH A SCHOOL FOR SPECIAL CHILDREN is functioning under Anandha Charitable Trust. Vruksh is a Special School rendering services successfully since 2011 to the people with special needs in various aspects.
+            </p>
+            
+            <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+              <div className="flex items-center gap-2 mb-2">
+                <Award className="h-5 w-5 text-emerald-400" />
+                <h4 className="font-medium text-emerald-300">Certifications</h4>
+              </div>
+              <p className="text-slate-300 text-sm">
+                Anandha Charitable Trust is an 80G and CSR certified institution
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Right Column: Contact Information */}
+        <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300">
+          <CardHeader>
+            <div className="flex items-center gap-3 mb-2">
+              <div className="p-2 rounded-full bg-emerald-500/20">
+                <MapPin className="h-5 w-5 text-emerald-400" />
+              </div>
+              <CardTitle className="text-gradient">Contact & Location</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-3">
+              <div className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 mt-0.5 text-emerald-400 flex-shrink-0" />
+                <span className="text-slate-400 text-sm">
+                  Plot No.12, 3rd Street, Shanthinikethan Colony,
+                  <br />
+                  Madambakkam, Chennai – 600126
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="h-5 w-5 text-emerald-400" />
+                <span className="text-slate-400 text-sm">9444487829 / 9445326187</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="h-5 w-5 text-emerald-400" />
+                <span className="text-slate-400 text-sm">
+                  vrukshspecialschool@gmail.com / shannesh@gmail.com
+                </span>
+              </div>
+            </div>
+            
+            <div className="pt-4 border-t border-slate-800/50 space-y-3">
+              <div className="flex items-center gap-3">
+                <Globe className="h-5 w-5 text-emerald-400" />
+                <a 
+                  href="https://vrukshspecialschool.org" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-slate-400 text-sm hover:text-emerald-400 transition-colors"
+                >
+                  vrukshspecialschool.org
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Youtube className="h-5 w-5 text-emerald-400" />
+                <a 
+                  href="https://www.youtube.com/@vrukshspecialschool" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-slate-400 text-sm hover:text-emerald-400 transition-colors"
+                >
+                  youtube.com/@vrukshspecialschool
+                </a>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Quick Stats Bar */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.2 }}
+        className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6"
+      >
+        <div className="text-center p-4 rounded-lg bg-slate-800/30">
+          <div className="text-2xl font-bold text-emerald-400">2011</div>
+          <div className="text-sm text-slate-400 mt-1">Year Founded</div>
+        </div>
+        <div className="text-center p-4 rounded-lg bg-slate-800/30">
+          <div className="text-2xl font-bold text-emerald-400">80G</div>
+          <div className="text-sm text-slate-400 mt-1">Certified Trust</div>
+        </div>
+        <div className="text-center p-4 rounded-lg bg-slate-800/30">
+          <div className="text-2xl font-bold text-emerald-400">CSR</div>
+          <div className="text-sm text-slate-400 mt-1">Approved</div>
+        </div>
+        <div className="text-center p-4 rounded-lg bg-slate-800/30">
+          <div className="text-2xl font-bold text-emerald-400">13+</div>
+          <div className="text-sm text-slate-400 mt-1">Years of Service</div>
+        </div>
+      </motion.div>
+    </motion.div>
+  </div>
+</section>
       {/* Mission Section */}
 <section ref={missionRef} className="py-12 md:py-16 bg-slate-800/20">
   <div className="container px-4 md:px-6">

@@ -88,36 +88,57 @@ export default function DonatePage() {
               </div>
 
               {/* Contact Information */}
-              <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-gradient">
-                  Get in Touch
-                </h3>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-full bg-primary/10">
-                      <Phone className="h-4 w-4 text-primary" />
-                    </div>
-                    <span className="text-muted-foreground">
-                      +91 98765 43210
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-full bg-primary/10">
-                      <Mail className="h-4 w-4 text-primary" />
-                    </div>
-                    <span className="text-muted-foreground">
-                      info@vrukshspecialschool.org
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-full bg-primary/10">
-                      <MapPin className="h-4 w-4 text-primary" />
-                    </div>
-                    <span className="text-muted-foreground">
-                      Shantiniketan Colony, Madambakkam, Chennai
-                    </span>
-                  </div>
-                </div>
+              {/* Contact Information */}
+<div className="space-y-6">
+  <h3 className="text-xl font-semibold text-gradient">
+    Get in Touch
+  </h3>
+
+  <div className="space-y-4">
+    {/* Phone */}
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <Phone className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground">
+        9444487829 / 9445326187
+      </span>
+    </div>
+
+    {/* Email */}
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <Mail className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground">
+        vrukshspecialschool@gmail.com / shannesh@gmail.com
+      </span>
+    </div>
+
+    {/* Address */}
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <MapPin className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground">
+        Plot No.12, 3rd Street, Shanthinikethan Colony,<br />
+        Madambakkam, Chennai – 600126
+      </span>
+    </div>
+
+    {/* Website */}
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-primary/10">
+        <Send className="h-4 w-4 text-primary" />
+      </div>
+      <span className="text-muted-foreground">
+        vrukshspecialschool.org
+      </span>
+    </div>
+  </div>
+
+
+
                 <h3 className="text-xl font-semibold text-gradient">
     Donation Details
   </h3>

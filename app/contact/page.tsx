@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import type React from "react";
@@ -80,10 +78,7 @@ const contactContent = {
       {
         icon: Mail,
         title: "Email Addresses",
-        content: [
-          "vrukshspecialschool@gmail.com",
-          "shannesh@gmail.com",
-        ],
+        content: ["vrukshspecialschool@gmail.com", "shannesh@gmail.com"],
       },
       {
         icon: Send,
@@ -101,9 +96,8 @@ const contactContent = {
   ],
 
   map: {
-embedUrl:
-  "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7774.325127934843!2d80.14293!3d12.98766!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52f596cf93715f%3A0x6a3f70831cf8ed52!2sPlot%20No.12%2C%203rd%20Street%2C%20Shanthinikethan%20Colony%2C%20Madambakkam%2C%20Chennai%20600126!5e0!3m2!1sen!2sin!4v1733900300000!5m2!1sen!2sin"
-
+    embedUrl:
+      "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7774.325127934843!2d80.14293!3d12.98766!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52f596cf93715f%3A0x6a3f70831cf8ed52!2sPlot%20No.12%2C%203rd%20Street%2C%20Shanthinikethan%20Colony%2C%20Madambakkam%2C%20Chennai%20600126!5e0!3m2!1sen!2sin!4v1733900300000!5m2!1sen!2sin",
   },
 };
 
@@ -126,7 +120,9 @@ export default function ContactPage() {
   const isMapInView = useInView(mapRef, { once: true, margin: "-100px" });
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -152,7 +148,10 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-slate-800/10 overflow-hidden">
       {/* HERO SECTION */}
-      <section ref={heroRef} className="relative pt-20 sm:pt-32 pb-16 sm:pb-20 overflow-hidden">
+      <section
+        ref={heroRef}
+        className="relative pt-20 sm:pt-32 pb-16 sm:pb-20 overflow-hidden"
+      >
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -200,7 +199,10 @@ export default function ContactPage() {
       </section>
 
       {/* FORM + INFO SECTION */}
-      <section ref={formRef} className="py-16 sm:py-20 lg:py-24 relative bg-slate-800/20">
+      <section
+        ref={formRef}
+        className="py-16 sm:py-20 lg:py-24 relative bg-slate-800/20"
+      >
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* CONTACT FORM */}
@@ -223,7 +225,10 @@ export default function ContactPage() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
                       <div className="space-y-2">
-                        <label htmlFor="name" className="text-sm font-medium text-slate-300">
+                        <label
+                          htmlFor="name"
+                          className="text-sm font-medium text-slate-300"
+                        >
                           Full Name *
                         </label>
                         <Input
@@ -238,7 +243,10 @@ export default function ContactPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="email" className="text-sm font-medium text-slate-300">
+                        <label
+                          htmlFor="email"
+                          className="text-sm font-medium text-slate-300"
+                        >
                           Email Address *
                         </label>
                         <Input
@@ -255,7 +263,10 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="phone" className="text-sm font-medium text-slate-300">
+                      <label
+                        htmlFor="phone"
+                        className="text-sm font-medium text-slate-300"
+                      >
                         Phone Number
                       </label>
                       <Input
@@ -270,7 +281,10 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="subject" className="text-sm font-medium text-slate-300">
+                      <label
+                        htmlFor="subject"
+                        className="text-sm font-medium text-slate-300"
+                      >
                         Subject *
                       </label>
                       <select
@@ -291,7 +305,10 @@ export default function ContactPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="message" className="text-sm font-medium text-slate-300">
+                      <label
+                        htmlFor="message"
+                        className="text-sm font-medium text-slate-300"
+                      >
                         Message *
                       </label>
                       <Textarea
@@ -306,7 +323,11 @@ export default function ContactPage() {
                       />
                     </div>
 
-                    <Button type="submit" disabled={isSubmitting} className="w-full group h-12">
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full group h-12"
+                    >
                       {isSubmitting ? (
                         <>
                           <div className="w-5 h-5 mr-2 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -352,12 +373,17 @@ export default function ContactPage() {
 
                         {Array.isArray(item.content) ? (
                           item.content.map((line, i) => (
-                            <p key={i} className="text-slate-300 text-xs sm:text-sm">
+                            <p
+                              key={i}
+                              className="text-slate-300 text-xs sm:text-sm"
+                            >
                               {line}
                             </p>
                           ))
                         ) : (
-                          <p className="text-slate-300 text-xs sm:text-sm">{item.content}</p>
+                          <p className="text-slate-300 text-xs sm:text-sm">
+                            {item.content}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -406,7 +432,9 @@ export default function ContactPage() {
                     {contactContent.whyContact.map((reason, index) => (
                       <li key={index} className="flex items-start gap-3">
                         <CheckCircle className="h-4 w-4 text-emerald-400 mt-0.5 flex-shrink-0" />
-                        <span className="text-slate-300 text-xs sm:text-sm">{reason}</span>
+                        <span className="text-slate-300 text-xs sm:text-sm">
+                          {reason}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -426,10 +454,13 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="text-center mb-8 sm:mb-12"
           >
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Find Us Here</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+              Find Us Here
+            </h2>
             <p className="text-slate-300 max-w-3xl mx-auto text-sm sm:text-base px-4">
               Located in the heart of Chennai, our school is easily accessible
-              and provides a safe, nurturing environment for learning and growth.
+              and provides a safe, nurturing environment for learning and
+              growth.
             </p>
           </motion.div>
 
@@ -456,7 +487,6 @@ export default function ContactPage() {
     </div>
   );
 }
-
 
 // "use client";
 

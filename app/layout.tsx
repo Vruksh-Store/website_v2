@@ -26,6 +26,13 @@ export const metadata = {
     "education",
     "therapy",
     "inclusive education",
+    "disability support",
+    "learning differences",
+    "child development",
+    "specialized programs",
+    "individualized education",
+    "support services",
+    "Vruksh Special School",
   ],
   authors: [
     {
@@ -34,7 +41,9 @@ export const metadata = {
     },
   ],
   creator: "Vruksh Special School",
-  generator: "v0.dev",
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export default function RootLayout({

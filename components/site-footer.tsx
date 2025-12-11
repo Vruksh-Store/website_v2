@@ -80,9 +80,9 @@ export function SiteFooter() {
                 <Logo className="h-12 w-12" />
                 <div className="absolute inset-0 bg-gradient-to-r from-emerald-500 to-blue-500 rounded-full opacity-20 blur-xl" />
               </div>
-              <span className="text-xl font-bold text-gradient">
+              {/* <span className="text-xl font-bold text-gradient">
                 Vruksh Special School
-              </span>
+              </span> */}
             </div>
 
             <p className="text-slate-400 leading-relaxed">
@@ -93,33 +93,32 @@ export function SiteFooter() {
 
             {/* Contact Info */}
             <div className="space-y-3">
-  <div className="flex items-start gap-3">
-    <MapPin className="h-5 w-5 mt-0.5 text-emerald-400 flex-shrink-0" />
-    <span className="text-slate-400 text-sm">
-      Plot No.12, 3rd Street, Shanthinikethan Colony,
-      <br />
-      Madambakkam, Chennai – 600126
-    </span>
-  </div>
-  <div className="flex items-center gap-3">
-    <Phone className="h-5 w-5 text-emerald-400" />
-    <span className="text-slate-400 text-sm">
-      9444487829 / 9445326187
-    </span>
-  </div>
-  <div className="flex items-center gap-3">
-    <Mail className="h-5 w-5 text-emerald-400" />
-    <span className="text-slate-400 text-sm">
-      vrukshspecialschool@gmail.com / shannesh@gmail.com
-    </span>
-  </div>
-  <div className="flex items-center gap-3">
-    <Globe className="h-5 w-5 text-emerald-400" />
-    <span className="text-slate-400 text-sm">
-      vrukshspecialschool.org
-    </span>
-  </div>
-</div>
+              <div className="flex items-start gap-3">
+                <MapPin className="h-5 w-5 mt-0.5 text-emerald-400 flex-shrink-0" />
+                <span className="text-slate-400 text-sm">
+                  Plot No.12, 3rd Street, Shanthinikethan Colony,
+                  {/* <br /> */} Madambakkam, Chennai – 600126
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="h-5 w-5 text-emerald-400" />
+                <span className="text-slate-400 text-sm">
+                  9444487829 / 9445326187
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="h-5 w-5 text-emerald-400" />
+                <span className="text-slate-400 text-sm">
+                  vrukshspecialschool@gmail.com / shannesh@gmail.com
+                </span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Globe className="h-5 w-5 text-emerald-400" />
+                <span className="text-slate-400 text-sm">
+                  vrukshspecialschool.org
+                </span>
+              </div>
+            </div>
 
             {/* Social Links */}
             <div className="flex gap-3">

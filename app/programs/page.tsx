@@ -52,7 +52,7 @@ export default function ProgramsPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden">
+    <div className="flex flex-col min-h-screen overflow-hidden pt-10 md:pt-0">
       {/* Hero Section */}
       <section className="relative w-full py-20 md:py-32 lg:py-40 overflow-hidden bg-slate-800/10">
         <div className="container relative px-4 md:px-6">

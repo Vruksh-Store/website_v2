@@ -35,7 +35,7 @@ export default function GalleryPage() {
   });
 
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-hidden pt-10 md:pt-0 ">
       {/* Enhanced Hero Section */}
       <section
         ref={heroRef}

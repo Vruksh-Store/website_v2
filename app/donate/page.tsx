@@ -43,7 +43,7 @@ export default function DonatePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden">
+    <div className="flex flex-col min-h-screen overflow-hidden pt-10 md:pt-0">
       {/* Hero Section - matching home page theme */}
       <section
         ref={heroRef}
@@ -89,102 +89,106 @@ export default function DonatePage() {
 
               {/* Contact Information */}
               {/* Contact Information */}
-<div className="space-y-6">
-  <h3 className="text-xl font-semibold text-gradient">
-    Get in Touch
-  </h3>
+              <div className="space-y-6">
+                <h3 className="text-xl font-semibold text-gradient">
+                  Get in Touch
+                </h3>
 
-  <div className="space-y-4">
-    {/* Phone */}
-    <div className="flex items-center gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <Phone className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground">
-        9444487829 / 9445326187
-      </span>
-    </div>
+                <div className="space-y-4">
+                  {/* Phone */}
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <Phone className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground">
+                      9444487829 / 9445326187
+                    </span>
+                  </div>
 
-    {/* Email */}
-    <div className="flex items-center gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <Mail className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground">
-        vrukshspecialschool@gmail.com / shannesh@gmail.com
-      </span>
-    </div>
+                  {/* Email */}
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <Mail className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground">
+                      vrukshspecialschool@gmail.com / shannesh@gmail.com
+                    </span>
+                  </div>
 
-    {/* Address */}
-    <div className="flex items-center gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <MapPin className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground">
-        Plot No.12, 3rd Street, Shanthinikethan Colony,<br />
-        Madambakkam, Chennai – 600126
-      </span>
-    </div>
+                  {/* Address */}
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <MapPin className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground">
+                      Plot No.12, 3rd Street, Shanthinikethan Colony,
+                      <br />
+                      Madambakkam, Chennai – 600126
+                    </span>
+                  </div>
 
-    {/* Website */}
-    <div className="flex items-center gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <Send className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground">
-        vrukshspecialschool.org
-      </span>
-    </div>
-  </div>
-
-
+                  {/* Website */}
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <Send className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground">
+                      vrukshspecialschool.org
+                    </span>
+                  </div>
+                </div>
 
                 <h3 className="text-xl font-semibold text-gradient">
-    Donation Details
-  </h3>
+                  Donation Details
+                </h3>
 
-  <div className="space-y-4">
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <Banknote className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground leading-relaxed">
+                      <strong>ANANDHA CHARITABLE TRUST</strong>
+                      <br />
+                      Indian Overseas Bank, Madambakkam Branch, Chennai – 600
+                      126
+                    </span>
+                  </div>
 
-    <div className="flex items-start gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <Banknote className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground leading-relaxed">
-        <strong>ANANDHA CHARITABLE TRUST</strong><br />
-        Indian Overseas Bank, Madambakkam Branch, Chennai – 600 126
-      </span>
-    </div>
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <CreditCard className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground leading-relaxed">
+                      <strong>SB Account No:</strong> 285201000003858
+                      <br />
+                      <strong>IFSC:</strong> IOBA0002852
+                      <br />
+                      <strong>MICR Code:</strong> 600020202
+                    </span>
+                  </div>
 
-    <div className="flex items-start gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <CreditCard className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground leading-relaxed">
-        <strong>SB Account No:</strong> 285201000003858<br />
-        <strong>IFSC:</strong> IOBA0002852<br />
-        <strong>MICR Code:</strong> 600020202
-      </span>
-    </div>
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <Info className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground leading-relaxed">
+                      Right now we accept only Indian Accounts and contributions
+                      in Indian Rupees (INR) only.
+                    </span>
+                  </div>
 
-    <div className="flex items-start gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <Info className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground leading-relaxed">
-        Right now we accept only Indian Accounts and contributions in Indian Rupees (INR) only.
-      </span>
-    </div>
-
-    <div className="flex items-start gap-3">
-      <div className="p-2 rounded-full bg-primary/10">
-        <UserCheck className="h-4 w-4 text-primary" />
-      </div>
-      <span className="text-muted-foreground leading-relaxed">
-        For donors, please provide your <strong>Name, PAN Number & Address</strong> for proper accounting and receipt generation.
-      </span>
-    </div>
-
-  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="p-2 rounded-full bg-primary/10">
+                      <UserCheck className="h-4 w-4 text-primary" />
+                    </div>
+                    <span className="text-muted-foreground leading-relaxed">
+                      For donors, please provide your{" "}
+                      <strong>Name, PAN Number & Address</strong> for proper
+                      accounting and receipt generation.
+                    </span>
+                  </div>
+                </div>
               </div>
 
               {/* Image */}

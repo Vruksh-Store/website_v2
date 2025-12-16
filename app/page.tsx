@@ -44,7 +44,7 @@ export default function HomePage() {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "200%"]);
 
   return (
-    <div ref={containerRef} className="relative overflow-hidden">
+    <div ref={containerRef} className="relative overflow-hidden pt-10 md:pt-0">
       {/* Hero Section with Parallax */}
       <section className="relative min-h-screen flex items-center justify-center bg-black pt-20">
         <div className="container mx-auto px-4">
@@ -69,14 +69,20 @@ export default function HomePage() {
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
 
-            <Button
-  variant="outline"
-  className="btn-secondary text-lg px-8 py-4 group"
-  onClick={() => window.open("https://www.youtube.com/@vrukshspecialschool", "_blank", "noopener,noreferrer")}
->
-  <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
-  {homeContent.hero.secondaryButton.text}
-</Button>
+                <Button
+                  variant="outline"
+                  className="btn-secondary text-lg px-8 py-4 group"
+                  onClick={() =>
+                    window.open(
+                      "https://www.youtube.com/@vrukshspecialschool",
+                      "_blank",
+                      "noopener,noreferrer"
+                    )
+                  }
+                >
+                  <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
+                  {homeContent.hero.secondaryButton.text}
+                </Button>
               </div>
             </div>
             <div className="flex-1  w-full  ">

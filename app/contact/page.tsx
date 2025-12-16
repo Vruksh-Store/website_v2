@@ -146,7 +146,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-800/10 overflow-hidden">
+    <div className="min-h-screen bg-slate-800/10 overflow-hidden pt-10 md:pt-0">
       {/* HERO SECTION */}
       <section
         ref={heroRef}

@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import { useRef, useState, useEffect } from "react";
@@ -41,7 +39,7 @@ import Img1 from "../../images/ChildrenDay/DSC_4134.jpg";
 import Img2 from "../../images/DSC06051.jpg";
 import Img3 from "../../images/DSC06052.jpg";
 
-import Skills from "../skills/page"
+import Skills from "../skills/page";
 
 export default function MissionClient() {
   const missionIconRef = useRef(null);
@@ -49,10 +47,22 @@ export default function MissionClient() {
   const section2Ref = useRef(null);
   const section3Ref = useRef(null);
 
-  const isMissionIconInView = useInView(missionIconRef, { once: true, margin: "-100px" });
-  const isSection1InView = useInView(section1Ref, { once: true, margin: "-100px" });
-  const isSection2InView = useInView(section2Ref, { once: true, margin: "-100px" });
-  const isSection3InView = useInView(section3Ref, { once: true, margin: "-100px" });
+  const isMissionIconInView = useInView(missionIconRef, {
+    once: true,
+    margin: "-100px",
+  });
+  const isSection1InView = useInView(section1Ref, {
+    once: true,
+    margin: "-100px",
+  });
+  const isSection2InView = useInView(section2Ref, {
+    once: true,
+    margin: "-100px",
+  });
+  const isSection3InView = useInView(section3Ref, {
+    once: true,
+    margin: "-100px",
+  });
 
   // Image Carousel State
   const [currentImage, setCurrentImage] = useState(0);
@@ -72,30 +82,33 @@ export default function MissionClient() {
       id: 1,
       title: "Our Mission Statement",
       icon: <TargetIcon className="h-8 w-8" />,
-      content: "Educating people with Special needs of different types of physical and mental challenges",
-      color: "emerald"
+      content:
+        "Educating people with Special needs of different types of physical and mental challenges",
+      color: "emerald",
     },
     {
       id: 2,
       title: "Providing Early Intervention",
       icon: <Brain className="h-8 w-8" />,
-      content: "Providing Early Intervention to the kids below 5 years of age to bring them out from Autism Spectrum Disorder ( ASD ) & strive to merge all individuals with special needs (including those with intellectual challenges) into our society. [integrating them into the community.] ",
-      color: "blue"
+      content:
+        "Providing Early Intervention to the kids below 5 years of age to bring them out from Autism Spectrum Disorder ( ASD ) & strive to merge all individuals with special needs (including those with intellectual challenges) into our society. [integrating them into the community.] ",
+      color: "blue",
     },
     {
       id: 3,
       title: "Therapy Provision",
       icon: <Heart className="h-8 w-8" />,
       content: "Satisfying the therapy needs of various age groups.",
-      color: "purple"
+      color: "purple",
     },
     {
       id: 4,
       title: "Vocational Development",
       icon: <GraduationCap className="h-8 w-8" />,
-      content: "Making them independent / self-reliant by developing them vocationally. [their vocational skills]",
-      color: "amber"
-    }
+      content:
+        "Making them independent / self-reliant by developing them vocationally. [their vocational skills]",
+      color: "amber",
+    },
   ];
 
   const additionalMissionPoints = [
@@ -103,30 +116,34 @@ export default function MissionClient() {
       id: 5,
       title: "Employment Rehabilitation",
       icon: <Briefcase className="h-8 w-8" />,
-      content: "Rehabilitating them as a Self – sustained human being by providing them employment opportunities.",
-      color: "rose"
+      content:
+        "Rehabilitating them as a Self – sustained human being by providing them employment opportunities.",
+      color: "rose",
     },
     {
       id: 6,
       title: "Government Rights Guidance",
       icon: <Shield className="h-8 w-8" />,
-      content: "Guiding them to get the benefits the Government and making them to realize their rights in different aspects.",
-      color: "cyan"
+      content:
+        "Guiding them to get the benefits the Government and making them to realize their rights in different aspects.",
+      color: "cyan",
     },
     {
       id: 7,
       title: "Parental Support",
       icon: <Users className="h-8 w-8" />,
-      content: "Guiding the Parents psychologically, emotionally to bring change in their well-being.",
-      color: "emerald"
+      content:
+        "Guiding the Parents psychologically, emotionally to bring change in their well-being.",
+      color: "emerald",
     },
     {
       id: 8,
       title: "Inclusive Facility",
       icon: <School className="h-8 w-8" />,
-      content: "Providing facility to all age group of special needs people, irrespective of their degree of physical disability and intellectual level.",
-      color: "blue"
-    }
+      content:
+        "Providing facility to all age group of special needs people, irrespective of their degree of physical disability and intellectual level.",
+      color: "blue",
+    },
   ];
 
   const earlyInterventionPoints = [
@@ -134,9 +151,10 @@ export default function MissionClient() {
       id: 9,
       title: "For children below 3 years",
       icon: <Zap className="h-8 w-8" />,
-      content: "Early intervention program will be given. It consists of Assessment of the Intellectual level, Assessment of the therapy needs.",
-      color: "purple"
-    }
+      content:
+        "Early intervention program will be given. It consists of Assessment of the Intellectual level, Assessment of the therapy needs.",
+      color: "purple",
+    },
   ];
 
   const intellectualAssessmentPoints = [
@@ -144,9 +162,10 @@ export default function MissionClient() {
       id: 10,
       title: "Assessment of Intellectual level",
       icon: <ClipboardCheck className="h-8 w-8" />,
-      content: "It is done in various phases like Gross Motor, Fine Motor, Cognition, Self-help, Speech & Communication, Social skills.",
-      color: "amber"
-    }
+      content:
+        "It is done in various phases like Gross Motor, Fine Motor, Cognition, Self-help, Speech & Communication, Social skills.",
+      color: "amber",
+    },
   ];
 
   const therapyAssessmentPoints = [
@@ -154,9 +173,10 @@ export default function MissionClient() {
       id: 11,
       title: "Assessment of Therapy needs",
       icon: <Activity className="h-8 w-8" />,
-      content: "Assessment of Therapy needs includes Physical therapy, Occupational therapy, Speech therapy, Play therapy, Sensory integration.",
-      color: "rose"
-    }
+      content:
+        "Assessment of Therapy needs includes Physical therapy, Occupational therapy, Speech therapy, Play therapy, Sensory integration.",
+      color: "rose",
+    },
   ];
 
   // const ageAppropriateTherapy = [
@@ -199,22 +219,20 @@ export default function MissionClient() {
   //   }
   // ];
 
- const ageBasedTherapyProgram = [
-  {
-    id: 12,
-    title: "Age Appropriate Therapy",
-    icon: <Star className="h-8 w-8" />,
-    color: "cyan",
-    points: [
-      "Need based therapy will be provided which will be appropriate to the age of the individual.",
-      "Early intervention group children will be provided therapy based on their assessment findings to carry out activities of daily living through Occupational Therapy. To improve their social skills, Play Therapy and Speech Therapy will be provided. Physiotherapy will be given to improve their mobility.",
-      "The above mentioned therapies will be provided by experienced professionals from a multidisciplinary team consisting of a Special Educator, Physiotherapist, Occupational Therapist, and Speech Language Pathologist.",
-      "For adults, to maintain their fitness, reduce obesity, and reduce problem behavior, physical exertion will be provided through heavy physical exercises and by using Treadmill, Static Cycle, Elliptical Trainer, and Twister, etc."
-    ]
-  }
-];
-
-
+  const ageBasedTherapyProgram = [
+    {
+      id: 12,
+      title: "Age Appropriate Therapy",
+      icon: <Star className="h-8 w-8" />,
+      color: "cyan",
+      points: [
+        "Need based therapy will be provided which will be appropriate to the age of the individual.",
+        "Early intervention group children will be provided therapy based on their assessment findings to carry out activities of daily living through Occupational Therapy. To improve their social skills, Play Therapy and Speech Therapy will be provided. Physiotherapy will be given to improve their mobility.",
+        "The above mentioned therapies will be provided by experienced professionals from a multidisciplinary team consisting of a Special Educator, Physiotherapist, Occupational Therapist, and Speech Language Pathologist.",
+        "For adults, to maintain their fitness, reduce obesity, and reduce problem behavior, physical exertion will be provided through heavy physical exercises and by using Treadmill, Static Cycle, Elliptical Trainer, and Twister, etc.",
+      ],
+    },
+  ];
 
   // Therapy types for grid display
   const therapyTypes = [
@@ -222,7 +240,7 @@ export default function MissionClient() {
     "Occupational therapy",
     "Speech therapy",
     "Play therapy",
-    "Sensory integration"
+    "Sensory integration",
   ];
 
   // Intellectual assessment areas
@@ -232,13 +250,13 @@ export default function MissionClient() {
     "Cognition",
     "Self-help",
     "Speech & Communication",
-    "Social skills"
+    "Social skills",
   ];
 
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-hidden pt-10 md:pt-0">
       {/* Hero Section */}
-      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10">
+      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-black">
         <div className="container relative px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -285,7 +303,7 @@ export default function MissionClient() {
       </section>
 
       {/* Image Carousel */}
-      <section className="py-8 bg-slate-800/20">
+      <section className="py-8 bg-black/10">
         <div className="container px-4 md:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -356,7 +374,7 @@ export default function MissionClient() {
       </section> */}
 
       {/* Section 1: Left Image + Right Content */}
-      <section ref={section1Ref} className="py-12 md:py-16 bg-slate-800/30">
+      <section ref={section1Ref} className="py-12 md:py-16 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Left Column - Tall Image */}
@@ -394,24 +412,24 @@ export default function MissionClient() {
                 let borderColor = "";
                 let bgColor = "";
                 let iconBgColor = "";
-                
-                switch(item.color) {
-                  case 'emerald':
+
+                switch (item.color) {
+                  case "emerald":
                     borderColor = "border-emerald-500/30";
                     bgColor = "bg-emerald-500/5";
                     iconBgColor = "bg-emerald-500/20";
                     break;
-                  case 'blue':
+                  case "blue":
                     borderColor = "border-blue-500/30";
                     bgColor = "bg-blue-500/5";
                     iconBgColor = "bg-blue-500/20";
                     break;
-                  case 'purple':
+                  case "purple":
                     borderColor = "border-purple-500/30";
                     bgColor = "bg-purple-500/5";
                     iconBgColor = "bg-purple-500/20";
                     break;
-                  case 'amber':
+                  case "amber":
                     borderColor = "border-amber-500/30";
                     bgColor = "bg-amber-500/5";
                     iconBgColor = "bg-amber-500/20";
@@ -424,19 +442,19 @@ export default function MissionClient() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={isSection1InView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6, delay: index * 0.2 }}
-                    className={`p-6 rounded-2xl border ${borderColor} ${bgColor} backdrop-blur-sm`}
+                    className={`p-6 rounded-2xl border bg-black/90 border-slate-700/50 hover:border-emerald-500/50 backdrop-blur-sm`}
                   >
                     <div className="flex items-start gap-6">
-                      <div className={`p-4 rounded-xl ${iconBgColor} flex-shrink-0`}>
-                        <div className={`text-${item.color}-400`}>
-                          {item.icon}
-                        </div>
+                      <div
+                        className={`p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex-shrink-0`}
+                      >
+                        <div className={`text-emerald-400`}>{item.icon}</div>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold text-white mb-3">
+                        <h3 className="text-lg font-bold text-white mb-3">
                           {item.title}
                         </h3>
-                        <p className="text-slate-300 text-lg leading-relaxed">
+                        <p className="text-slate-300 text-md leading-relaxed">
                           {item.content}
                         </p>
                       </div>
@@ -450,7 +468,7 @@ export default function MissionClient() {
       </section>
 
       {/* Section 2: Left Content + Right Image */}
-      <section ref={section2Ref} className="py-12 md:py-16 bg-slate-800/20">
+      <section ref={section2Ref} className="py-12 md:py-16 bg-slate-800/30">
         <div className="container px-4 md:px-6">
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Left Column - 4 Additional Mission Points */}
@@ -459,24 +477,24 @@ export default function MissionClient() {
                 let borderColor = "";
                 let bgColor = "";
                 let iconBgColor = "";
-                
-                switch(item.color) {
-                  case 'rose':
+
+                switch (item.color) {
+                  case "rose":
                     borderColor = "border-rose-500/30";
                     bgColor = "bg-rose-500/5";
                     iconBgColor = "bg-rose-500/20";
                     break;
-                  case 'cyan':
+                  case "cyan":
                     borderColor = "border-cyan-500/30";
                     bgColor = "bg-cyan-500/5";
                     iconBgColor = "bg-cyan-500/20";
                     break;
-                  case 'emerald':
+                  case "emerald":
                     borderColor = "border-emerald-500/30";
                     bgColor = "bg-emerald-500/5";
                     iconBgColor = "bg-emerald-500/20";
                     break;
-                  case 'blue':
+                  case "blue":
                     borderColor = "border-blue-500/30";
                     bgColor = "bg-blue-500/5";
                     iconBgColor = "bg-blue-500/20";
@@ -489,19 +507,19 @@ export default function MissionClient() {
                     initial={{ opacity: 0, y: 30 }}
                     animate={isSection2InView ? { opacity: 1, y: 0 } : {}}
                     transition={{ duration: 0.6, delay: index * 0.2 }}
-                    className={`p-6 rounded-2xl border ${borderColor} ${bgColor} backdrop-blur-sm`}
+                    className={`p-6 rounded-2xl border bg-black/90 border-slate-700/50 hover:border-emerald-500/50 backdrop-blur-sm`}
                   >
                     <div className="flex items-start gap-6">
-                      <div className={`p-4 rounded-xl ${iconBgColor} flex-shrink-0`}>
-                        <div className={`text-${item.color}-400`}>
-                          {item.icon}
-                        </div>
+                      <div
+                        className={`p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex-shrink-0`}
+                      >
+                        <div className={`text-emerald-400`}>{item.icon}</div>
                       </div>
                       <div>
-                        <h3 className="text-2xl font-bold text-white mb-3">
+                        <h3 className="text-lg font-bold text-white mb-3">
                           {item.title}
                         </h3>
-                        <p className="text-slate-300 text-lg leading-relaxed">
+                        <p className="text-slate-300 text-md leading-relaxed">
                           {item.content}
                         </p>
                       </div>
@@ -544,7 +562,7 @@ export default function MissionClient() {
       </section>
 
       {/* Early Intervention Section */}
-      <section className="py-12 md:py-16 bg-slate-800/30">
+      <section className="py-12 md:py-16 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <div className="max-w-4xl mx-auto">
             {/* Early Intervention Program */}
@@ -558,19 +576,14 @@ export default function MissionClient() {
               {earlyInterventionPoints.map((item) => (
                 <div
                   key={item.id}
-                  className={`p-8 rounded-2xl border border-${item.color}-500/30 bg-${item.color}-500/5 backdrop-blur-sm`}
+                  className={`p-8 rounded-2xl border border-slate-700/50 hover:border-emerald-500/50 bg-black/90 backdrop-blur-sm`}
                 >
-                  <div className="flex items-center gap-6 mb-6">
-                    <div className={`p-4 rounded-xl bg-${item.color}-500/20`}>
-                      <div className={`text-${item.color}-400`}>
-                        {item.icon}
-                      </div>
-                    </div>
-                    <h3 className="text-3xl font-bold text-white">
+                  <div className="text-center mb-6">
+                    <h3 className="text-xl font-bold text-white">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="text-slate-300 text-xl leading-relaxed">
+                  <p className="text-slate-300 text-md leading-relaxed text-center">
                     {item.content}
                   </p>
                 </div>
@@ -578,28 +591,26 @@ export default function MissionClient() {
             </motion.div>
 
             {/* Assessment Grids */}
-            <div className="grid gap-8 md:grid-cols-2 mb-12">
+            <div className="grid gap-8 md:grid-cols-2">
               {/* Intellectual Assessment */}
               <motion.div
                 initial={{ opacity: 0, x: -50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
-                className="p-6 rounded-2xl border border-amber-500/30 bg-amber-500/5 backdrop-blur-sm"
+                className="p-6 rounded-2xl border border-slate-700/50 hover:border-emerald-500/50 bg-black/90 backdrop-blur-sm"
               >
                 {intellectualAssessmentPoints.map((item) => (
                   <div key={item.id}>
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="p-3 rounded-xl bg-amber-500/20">
-                        <div className="text-amber-400">
-                          {item.icon}
-                        </div>
-                      </div>
-                      <h4 className="text-2xl font-bold text-white">
+                      {/* <div className="p-3 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20">
+                        <div className="text-emerald-400">{item.icon}</div>
+                      </div> */}
+                      <h4 className="text-xl font-bold text-white">
                         {item.title}
                       </h4>
                     </div>
-                    <p className="text-slate-300 text-lg mb-6">
+                    <p className="text-slate-300 text-md mb-6">
                       {item.content}
                     </p>
                     <div className="grid grid-cols-2 gap-3">
@@ -623,21 +634,19 @@ export default function MissionClient() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
-                className="p-6 rounded-2xl border border-rose-500/30 bg-rose-500/5 backdrop-blur-sm"
+                className="p-6 rounded-2xl border border-slate-700/50 hover:border-emerald-500/50 bg-black/90 backdrop-blur-sm"
               >
                 {therapyAssessmentPoints.map((item) => (
                   <div key={item.id}>
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="p-3 rounded-xl bg-rose-500/20">
-                        <div className="text-rose-400">
-                          {item.icon}
-                        </div>
-                      </div>
-                      <h4 className="text-2xl font-bold text-white">
+                      {/* <div className="p-3 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20">
+                        <div className="text-emerald-400">{item.icon}</div>
+                      </div> */}
+                      <h4 className="text-xl font-bold text-white">
                         {item.title}
                       </h4>
                     </div>
-                    <p className="text-slate-300 text-lg mb-6">
+                    <p className="text-slate-300 text-md mb-6">
                       {item.content}
                     </p>
                     <div className="grid grid-cols-2 gap-3">
@@ -647,7 +656,9 @@ export default function MissionClient() {
                           className="flex items-center gap-2 p-3 rounded-lg bg-black/30 border border-rose-500/20"
                         >
                           <CheckCircle2 className="h-4 w-4 text-rose-400" />
-                          <span className="text-sm text-slate-300">{therapy}</span>
+                          <span className="text-sm text-slate-300">
+                            {therapy}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -657,57 +668,56 @@ export default function MissionClient() {
             </div>
 
             {/* Age Appropriate Therapy */}
-            
 
             {/* Therapy Implementation & Professional Team */}
-            
           </div>
         </div>
       </section>
 
       {/* Final Section - Adult Program */}
-      <section ref={section3Ref} className="py-12 md:py-16 bg-slate-800/20">
+      <section ref={section3Ref} className="py-12 md:py-6 bg-slate-800/20">
         <div className="container px-4 md:px-6">
           <div className="max-w-4xl mx-auto">
             {/* Adult Fitness Program */}
             {/* Age Based Therapy Program */}
-<motion.div
-  initial={{ opacity: 0, y: 30 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6 }}
-  viewport={{ once: true }}
->
-  {ageBasedTherapyProgram.map((item) => (
-    <div
-      key={item.id}
-      className={`p-8 rounded-2xl border border-${item.color}-500/30 bg-${item.color}-500/5 backdrop-blur-sm`}
-    >
-      {/* Card Header */}
-      <div className="flex items-center gap-6 mb-6">
-        <div className={`p-4 rounded-xl bg-${item.color}-500/20`}>
-          <div className={`text-${item.color}-400`}>
-            {item.icon}
-          </div>
-        </div>
-        <h3 className="text-3xl font-bold text-white">
-          {item.title}
-        </h3>
-      </div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              {ageBasedTherapyProgram.map((item) => (
+                <div
+                  key={item.id}
+                  className={`p-8 rounded-2xl border border-slate-700/50 hover:border-emerald-500/50 bg-black/90 backdrop-blur-sm`}
+                >
+                  {/* Card Header */}
+                  <div className="text-center gap-6 mb-6">
+                    {/* <div
+                      className={`p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20`}
+                    >
+                      <div className={`text-emerald-400`}>{item.icon}</div>
+                    </div> */}
+                    <h3 className="text-xl font-bold text-white">
+                      {item.title}
+                    </h3>
+                  </div>
 
-      {/* Four Points */}
-      <ul className="space-y-4">
-        {item.points.map((point, index) => (
-          <li key={index} className="flex gap-4 text-slate-300 text-lg leading-relaxed">
-            <CheckCircle2 className="h-5 w-5 text-cyan-400 mt-1 flex-shrink-0" />
-            <span>{point}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ))}
-</motion.div>
-
-
+                  {/* Four Points */}
+                  <ul className="space-y-4">
+                    {item.points.map((point, index) => (
+                      <li
+                        key={index}
+                        className="flex gap-4 text-slate-300 text-md leading-relaxed"
+                      >
+                        <CheckCircle2 className="h-5 w-5 text-cyan-400 mt-1 flex-shrink-0" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </motion.div>
 
             {/* Equipment Grid */}
             <motion.div
@@ -717,18 +727,25 @@ export default function MissionClient() {
               viewport={{ once: true }}
               className="mb-12 mt-8"
             >
-              <div className="p-6 rounded-2xl border border-purple-500/30 bg-purple-500/5 backdrop-blur-sm">
-                <h3 className="text-2xl font-bold text-white mb-6 text-center">
+              <div className="p-6 rounded-2xl border border-slate-700/50 hover:border-emerald-500/50 bg-black/90 backdrop-blur-sm">
+                <h3 className="text-xl font-bold text-white mb-6 text-center">
                   Fitness Equipment
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {["Treadmill", "Static cycle", "Elliptical trainer", "Twister"].map((equipment, index) => (
+                  {[
+                    "Treadmill",
+                    "Static cycle",
+                    "Elliptical trainer",
+                    "Twister",
+                  ].map((equipment, index) => (
                     <div
                       key={equipment}
                       className="flex flex-col items-center justify-center p-4 rounded-xl bg-black/30 border border-purple-500/20 hover:border-purple-500/40 transition-colors"
                     >
                       <Activity className="h-8 w-8 text-purple-400 mb-2" />
-                      <span className="text-slate-300 text-center">{equipment}</span>
+                      <span className="text-slate-300 text-center text-sm">
+                        {equipment}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -736,24 +753,24 @@ export default function MissionClient() {
             </motion.div>
 
             {/* Skill Development Button */}
-<motion.div
-  initial={{ opacity: 0, y: 30 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, delay: 0.4 }}
-  viewport={{ once: true }}
-  className="text-center mb-8"
->
-  <Button
-    asChild
-    size="lg"
-    className="text-white group bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700"
-  >
-    <Link href="/skills">
-      View Skill Development Programs
-      <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-    </Link>
-  </Button>
-</motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="text-center mb-8"
+            >
+              <Button
+                asChild
+                size="lg"
+                className="text-white group bg-gradient-to-r from-transparent to-transparent hover:from-transparent hover:to-transparent border-2 border-slate-700/50 hover:border-emerald-500/50 px-8 py-6 text-lg"
+              >
+                <Link href="/skills">
+                  View Skill Development Programs
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </motion.div>
 
             {/* Certification & CTA */}
             <div className="space-y-8">
@@ -762,17 +779,20 @@ export default function MissionClient() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
                 viewport={{ once: true }}
-                className="p-8 rounded-2xl bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-blue-500/30 backdrop-blur-sm"
+                className="p-8 rounded-2xl border border-slate-700/50 hover:border-emerald-500/50 bg-black/90 backdrop-blur-sm"
               >
                 <div className="text-center space-y-6">
                   <div className="flex items-center justify-center gap-4 mb-4">
                     <Award className="h-10 w-10 text-blue-400" />
-                    <h3 className="text-3xl font-bold text-white">
+                    <h3 className="text-xl font-bold text-white">
                       Certified Institution
                     </h3>
                   </div>
-                  <p className="text-lg text-slate-300">
-                    Vruksh is a charitable trust certified under 80G and eligible for CSR (Corporate Social Responsibility) funding, ensuring transparency and credibility in all our initiatives.
+                  <p className="text-md text-slate-300">
+                    Vruksh is a charitable trust certified under 80G and
+                    eligible for CSR (Corporate Social Responsibility) funding,
+                    ensuring transparency and credibility in all our
+                    initiatives.
                   </p>
                 </div>
               </motion.div>
@@ -787,7 +807,7 @@ export default function MissionClient() {
                 <Button
                   asChild
                   size="lg"
-                  className="text-white group bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-6 text-lg"
+                  className="text-white group btn-primary px-8 py-6 text-lg mb-10"
                 >
                   <a href="/donate">
                     Support Our Mission
@@ -811,4 +831,3 @@ export default function MissionClient() {
     </div>
   );
 }
-

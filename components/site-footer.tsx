@@ -217,7 +217,7 @@ export function SiteFooter() {
                   className="pl-10 bg-slate-800/50 border-slate-700 text-white placeholder-slate-400 focus:border-emerald-500"
                 />
               </div>
-              <Button className="w-full">Subscribe</Button>
+              <Button className="w-full btn-primary">Subscribe</Button>
             </form>
 
             {/* Support Links */}

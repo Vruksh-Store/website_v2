@@ -1,10 +1,8 @@
+"use client";
 
-
-"use client"
-
-import { useRef, useState, useEffect } from "react"
-import { motion, useInView, AnimatePresence } from "framer-motion"
-import Link from "next/link"
+import { useRef, useState, useEffect } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import {
   ArrowLeft,
   Package,
@@ -23,15 +21,21 @@ import {
   TrendingUp,
   Heart,
   Building,
-} from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { PageHeader } from "@/components/page-header"
+} from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageHeader } from "@/components/page-header";
 import Image1 from "../../images/DSC06050.jpg";
 import Image2 from "../../images/DSC06051.jpg";
 import Image3 from "../../images/DSC06052.jpg";
 
 /* --------------------------- FULLSCREEN MODAL --------------------------- */
-function ImageModal({ src, onClose }: { src: string | null; onClose: () => void }) {
+function ImageModal({
+  src,
+  onClose,
+}: {
+  src: string | null;
+  onClose: () => void;
+}) {
   return (
     <AnimatePresence>
       {src && (
@@ -52,7 +56,7 @@ function ImageModal({ src, onClose }: { src: string | null; onClose: () => void 
         </motion.div>
       )}
     </AnimatePresence>
-  )
+  );
 }
 
 /* -------------------------------- CAROUSEL -------------------------------- */
@@ -61,25 +65,25 @@ function ImageCarousel({
   onImageClick,
   isModalOpen = false,
 }: {
-  images: string[]
-  onImageClick: (src: string) => void
-  isModalOpen?: boolean
+  images: string[];
+  onImageClick: (src: string) => void;
+  isModalOpen?: boolean;
 }) {
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(0);
 
-  const next = () => setIndex((i) => (i + 1) % images.length)
-  const prev = () => setIndex((i) => (i - 1 + images.length) % images.length)
+  const next = () => setIndex((i) => (i + 1) % images.length);
+  const prev = () => setIndex((i) => (i - 1 + images.length) % images.length);
 
   // 🔥 AUTOPLAY — switches every 3 seconds
   useEffect(() => {
-    if (isModalOpen) return // pause autoplay when modal open
+    if (isModalOpen) return; // pause autoplay when modal open
 
     const timer = setInterval(() => {
-      next()
-    }, 3000)
+      next();
+    }, 3000);
 
-    return () => clearInterval(timer)
-  }, [index, isModalOpen])
+    return () => clearInterval(timer);
+  }, [index, isModalOpen]);
 
   return (
     <div className="relative w-full h-[350px] md:h-[420px] overflow-hidden rounded-3xl">
@@ -112,62 +116,77 @@ function ImageCarousel({
         ›
       </button>
     </div>
-  )
+  );
 }
 
 /* ----------------------------- MAIN COMPONENT ----------------------------- */
 export default function OnJobTrainingClient() {
-  const dreamProjectRef = useRef<HTMLDivElement>(null)
-  const trainingPointsRef = useRef<HTMLDivElement>(null)
-  const successRef = useRef<HTMLDivElement>(null)
-  const visionRef = useRef<HTMLDivElement>(null)
+  const dreamProjectRef = useRef<HTMLDivElement>(null);
+  const trainingPointsRef = useRef<HTMLDivElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
+  const visionRef = useRef<HTMLDivElement>(null);
 
-  const imageSectionRef = useRef<HTMLDivElement>(null)
-  const [modalImage, setModalImage] = useState<string | null>(null)
+  const imageSectionRef = useRef<HTMLDivElement>(null);
+  const [modalImage, setModalImage] = useState<string | null>(null);
 
-  const isDreamProjectInView = useInView(dreamProjectRef, { once: true, margin: "-100px" })
-  const isTrainingPointsInView = useInView(trainingPointsRef, { once: true, margin: "-100px" })
-  const isSuccessInView = useInView(successRef, { once: true, margin: "-100px" })
-  const isVisionInView = useInView(visionRef, { once: true, margin: "-100px" })
+  const isDreamProjectInView = useInView(dreamProjectRef, {
+    once: true,
+    margin: "-100px",
+  });
+  const isTrainingPointsInView = useInView(trainingPointsRef, {
+    once: true,
+    margin: "-100px",
+  });
+  const isSuccessInView = useInView(successRef, {
+    once: true,
+    margin: "-100px",
+  });
+  const isVisionInView = useInView(visionRef, { once: true, margin: "-100px" });
 
   const trainingPoints = [
     {
       icon: <Package className="h-6 w-6" />,
       title: "Weighing & Packing",
-      description: "Pre-vocational students are trained to do weighing and packing of groceries (Example – Rice, Toor dhal, Urad Dhal) in Retail packs (1Kg pack).",
-      color: "emerald"
+      description:
+        "Pre-vocational students are trained to do weighing and packing of groceries (Example – Rice, Toor dhal, Urad Dhal) in Retail packs (1Kg pack).",
+      color: "emerald",
     },
     {
       icon: <Layers className="h-6 w-6" />,
       title: "Brand Identification",
-      description: "Students are trained to identify the different brands of products.",
-      color: "blue"
+      description:
+        "Students are trained to identify the different brands of products.",
+      color: "blue",
     },
     {
       icon: <ShoppingCart className="h-6 w-6" />,
       title: "Shelf Management",
-      description: "Students are trained to pick the groceries off the shelf when a list is given.",
-      color: "purple"
+      description:
+        "Students are trained to pick the groceries off the shelf when a list is given.",
+      color: "purple",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
       title: "Data Entry & Pricing",
-      description: "Students are trained to enter the list in Excel along with their MRPs to find the total value.",
-      color: "amber"
+      description:
+        "Students are trained to enter the list in Excel along with their MRPs to find the total value.",
+      color: "amber",
     },
     {
       icon: <DollarSign className="h-6 w-6" />,
       title: "Money Skills",
-      description: "Students are trained to know the value of money to improve their knowledge in money skills.",
-      color: "cyan"
+      description:
+        "Students are trained to know the value of money to improve their knowledge in money skills.",
+      color: "cyan",
     },
     {
       icon: <MessageSquare className="h-6 w-6" />,
       title: "Communication Skills",
-      description: "Students are trained to role play to improve their communication ability.",
-      color: "rose"
-    }
-  ]
+      description:
+        "Students are trained to role play to improve their communication ability.",
+      color: "rose",
+    },
+  ];
 
   const successPoints = [
     {
@@ -175,31 +194,35 @@ export default function OnJobTrainingClient() {
       title: "Students Employed",
       value: "3",
       description: "Students were employed in this project",
-      color: "emerald"
+      color: "emerald",
     },
     {
       icon: <Award className="h-6 w-6" />,
       title: "Training Efficiency",
       value: "90%",
       description: "Completed training program with 90% efficiency",
-      color: "blue"
+      color: "blue",
     },
     {
       icon: <DollarSign className="h-6 w-6" />,
       title: "Monthly Remuneration",
       value: "100%",
-      description: "Happy to share that they are receiving monthly remuneration",
-      color: "amber"
-    }
-  ]
+      description:
+        "Happy to share that they are receiving monthly remuneration",
+      color: "amber",
+    },
+  ];
 
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-hidden pt-10 md:pt-0">
       {/* HERO SECTION */}
-      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10">
+      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-black">
         <div className="container relative px-4 md:px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
             {/* BACK BUTTON */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -233,11 +256,7 @@ export default function OnJobTrainingClient() {
                 <Card className="overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
                   <CardContent className="p-0">
                     <ImageCarousel
-                      images={[
-                        Image1.src,
-                        Image2.src,
-                        Image3.src,
-                      ]}
+                      images={[Image1.src, Image2.src, Image3.src]}
                       onImageClick={(src) => setModalImage(src)}
                     />
                   </CardContent>
@@ -251,7 +270,7 @@ export default function OnJobTrainingClient() {
       </section>
 
       {/* Dream Project Section */}
-      <section ref={dreamProjectRef} className="py-12 md:py-16 bg-slate-800/20">
+      {/* <section ref={dreamProjectRef} className="pb-12 md:py-16 bg-black/90">
         <div className="container px-4 md:px-6">
           <div className="max-w-6xl mx-auto">
             <motion.div
@@ -272,11 +291,12 @@ export default function OnJobTrainingClient() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <p className="text-slate-300 text-lg leading-relaxed text-center">
-                    This is our dream project. We have kept our first step by inaugurating a small training room. 
-                    But we still have a long way to go to achieve our whole dream to come true.
-                  </p>
-                  
-                  {/* <div className="p-6 rounded-xl bg-black/30 border border-emerald-500/20">
+                    This is our dream project. We have kept our first step by
+                    inaugurating a small training room. But we still have a long
+                    way to go to achieve our whole dream to come true.
+                  </p> */}
+
+      {/* <div className="p-6 rounded-xl bg-black/30 border border-emerald-500/20">
                     <div className="flex items-center gap-3 mb-4">
                       <GraduationCap className="h-6 w-6 text-emerald-400" />
                       <h3 className="text-xl font-bold text-white">Concept of the Project</h3>
@@ -285,103 +305,108 @@ export default function OnJobTrainingClient() {
                       Empowering pre-vocational students with practical skills for retail operations and financial independence.
                     </p>
                   </div> */}
-                </CardContent>
+      {/* </CardContent>
               </Card>
             </motion.div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Training Points Section */}
-<section
-  ref={trainingPointsRef}
-  className="py-14 md:py-20 bg-slate-800/30"
->
-  <div className="container px-4 md:px-6">
-    <div className="max-w-6xl mx-auto">
-
-      {/* OVERALL CARD */}
-      <Card className="bg-black/70 border border-slate-700/40 backdrop-blur-xl rounded-3xl shadow-2xl">
-        <CardContent className="p-8 md:p-12">
-
-          {/* Section Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={isTrainingPointsInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
-              Concept of the Project
-            </h2>
-          </motion.div>
-
-          {/* STACK */}
-          <div className="space-y-14">
-            {trainingPoints.map((point, index) => {
-              const isLeft = index % 2 === 0
-              const step = String(index + 1).padStart(2, "0")
-
-              return (
+      <section
+        ref={trainingPointsRef}
+        className="py-14 md:py-20 bg-slate-800/20"
+      >
+        <div className="container px-4 md:px-6">
+          <div className="max-w-6xl mx-auto">
+            {/* OVERALL CARD */}
+            <Card className="bg-black/90 border border-slate-700/40 backdrop-blur-xl rounded-3xl shadow-2xl">
+              <CardContent className="p-8 md:p-12">
+                {/* Section Heading */}
                 <motion.div
-                  key={index}
                   initial={{ opacity: 0, y: 40 }}
                   animate={isTrainingPointsInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.6, delay: index * 0.08 }}
-                  className={`relative flex ${
-                    isLeft ? "justify-start" : "justify-end"
-                  }`}
+                  transition={{ duration: 0.8 }}
+                  className="text-center mb-16 space-y-6"
                 >
-                  {/* STEP NUMBER OUTSIDE */}
-                  <div
-                    className={`absolute top-1/2 -translate-y-1/2 ${
-                      isLeft ? "-left-6 md:-left-10" : "-right-6 md:-right-10"
-                    }`}
-                  >
-                    <div
-                      className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center
+                  <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
+                    Our Dream Project
+                  </h1>
+                  <p className="text-slate-300 text-md leading-relaxed text-center">
+                    This is our dream project. We have kept our first step by
+                    inaugurating a small training room. But we still have a long
+                    way to go to achieve our whole dream to come true.
+                  </p>
+                  {/* <h2 className="text-3xl font-bold ">
+                    Concept of the Project
+                  </h2> */}
+                </motion.div>
+
+                {/* STACK */}
+                <div className="space-y-14">
+                  {trainingPoints.map((point, index) => {
+                    const isLeft = index % 2 === 0;
+                    const step = String(index + 1).padStart(2, "0");
+
+                    return (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, y: 40 }}
+                        animate={
+                          isTrainingPointsInView ? { opacity: 1, y: 0 } : {}
+                        }
+                        transition={{ duration: 0.6, delay: index * 0.08 }}
+                        className={`relative flex ${
+                          isLeft ? "justify-start" : "justify-end"
+                        }`}
+                      >
+                        {/* STEP NUMBER OUTSIDE */}
+                        <div
+                          className={`absolute top-1/2 -translate-y-1/2 ${
+                            isLeft
+                              ? "-left-6 md:-left-10"
+                              : "-right-6 md:-right-10"
+                          }`}
+                        >
+                          <div
+                            className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center
                       bg-${point.color}-500/20 border border-${point.color}-500/40
                       text-${point.color}-400 text-lg md:text-xl font-bold shadow-lg`}
-                    >
-                      {step}
-                    </div>
-                  </div>
+                          >
+                            {step}
+                          </div>
+                        </div>
 
-                  {/* INNER CARD */}
-                  <Card
-                    className={`w-full md:w-[85%] bg-black/90 border border-${point.color}-500/30 hover:border-${point.color}-500/50 transition-all duration-300 backdrop-blur-md`}
-                  >
-                    <CardContent className="p-8 md:p-10 flex items-center gap-8">
+                        {/* INNER CARD */}
+                        <Card
+                          className={`w-full md:w-[85%] bg-black/90 border border-${point.color}-500/30 hover:border-${point.color}-500/50 transition-all duration-300 backdrop-blur-md`}
+                        >
+                          <CardContent className="p-8 md:p-10 flex items-center gap-8">
+                            {/* ICON */}
+                            <div
+                              className={`shrink-0 p-5 rounded-full bg-${point.color}-500/20 text-${point.color}-400`}
+                            >
+                              {point.icon}
+                            </div>
 
-                      {/* ICON */}
-                      <div
-                        className={`shrink-0 p-5 rounded-full bg-${point.color}-500/20 text-${point.color}-400`}
-                      >
-                        {point.icon}
-                      </div>
-
-                      {/* TEXT */}
-                      <p className="text-slate-200 text-lg md:text-xl leading-relaxed">
-                        {point.description}
-                      </p>
-
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              )
-            })}
+                            {/* TEXT */}
+                            <p className="text-slate-200 text-md leading-relaxed">
+                              {point.description}
+                            </p>
+                          </CardContent>
+                        </Card>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </CardContent>
+            </Card>
           </div>
-
-        </CardContent>
-      </Card>
-    </div>
-  </div>
-</section>
-
-
+        </div>
+      </section>
 
       {/* Current Success Section */}
-      <section ref={successRef} className="py-12 md:py-16 bg-slate-800/20">
+      <section ref={successRef} className="py-12 md:py-16 bg-slate-800/30">
         <div className="container px-4 md:px-6">
           <div className="max-w-6xl mx-auto">
             <motion.div
@@ -390,7 +415,7 @@ export default function OnJobTrainingClient() {
               transition={{ duration: 0.8 }}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl font-bold mb-4 bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
+              <h2 className="text-4xl font-bold mb-4">
                 Current Success Stories
               </h2>
               <p className="text-slate-400 max-w-3xl mx-auto text-lg">
@@ -404,18 +429,24 @@ export default function OnJobTrainingClient() {
               transition={{ duration: 0.8 }}
               className="mb-8"
             >
-              <Card className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border-amber-500/30">
+              <Card className="bg-black/90 border border-slate-700/40 backdrop-blur-xl rounded-3xl shadow-2xl">
                 <CardContent className="p-8">
                   <p className="text-slate-300 text-lg leading-relaxed text-center mb-8">
-                    As on date 3 students were employed in this project who have completed their training program with 90% efficiency. 
-                    Happy to share that they are receiving monthly remuneration.
+                    As on date 3 students were employed in this project who have
+                    completed their training program with 90% efficiency. Happy
+                    to share that they are receiving monthly remuneration.
                   </p>
 
                   <div className="grid gap-6 md:grid-cols-3">
                     {successPoints.map((point, index) => (
-                      <Card key={index} className={`bg-black/50 border-${point.color}-500/30`}>
+                      <Card
+                        key={index}
+                        className={`bg-black/50 border-${point.color}-500/30`}
+                      >
                         <CardContent className="p-6 text-center">
-                          <div className={`inline-flex p-4 rounded-full bg-${point.color}-500/20 mb-4`}>
+                          <div
+                            className={`inline-flex p-4 rounded-full bg-${point.color}-500/20 mb-4`}
+                          >
                             <div className={`text-${point.color}-400`}>
                               {point.icon}
                             </div>
@@ -433,6 +464,15 @@ export default function OnJobTrainingClient() {
                       </Card>
                     ))}
                   </div>
+                  <CardTitle className="text-3xl font-bold text-white text-center mt-10">
+                    Our Vision for Expansion
+                  </CardTitle>
+                  <CardContent className="mt-3">
+                    <p className="text-slate-300 text-lg leading-relaxed text-center">
+                      We desire to employ more students in the same project and
+                      have a broad vision to expand it in a big way.
+                    </p>
+                  </CardContent>
                 </CardContent>
               </Card>
             </motion.div>
@@ -441,7 +481,7 @@ export default function OnJobTrainingClient() {
       </section>
 
       {/* Future Vision Section */}
-      <section ref={visionRef} className="py-12 md:py-16 bg-slate-800/30">
+      {/* <section ref={visionRef} className="py-12 md:py-16 bg-slate-800/30">
         <div className="container px-4 md:px-6">
           <div className="max-w-6xl mx-auto">
             <motion.div
@@ -462,19 +502,15 @@ export default function OnJobTrainingClient() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <p className="text-slate-300 text-lg leading-relaxed text-center">
-                    We desire to employ more students in the same project and have a broad vision to expand it in a big way.
+                    We desire to employ more students in the same project and
+                    have a broad vision to expand it in a big way.
                   </p>
-                  
-               
-
-                 
-                 
                 </CardContent>
               </Card>
             </motion.div>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
-  )
+  );
 }

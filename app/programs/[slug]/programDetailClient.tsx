@@ -132,7 +132,7 @@ export default function ProgramDetailClient({
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-800/10 overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-slate-800/10 overflow-hidden pt-10 md:pt-0">
       {/* Hero Section */}
       <section className="relative w-full py-20 md:py-32 overflow-hidden bg-slate-800/10">
         <div className="container px-4 md:px-6">

@@ -51,7 +51,6 @@
 //   color: "emerald"
 // };
 
-
 //   const housekeepingSkills = [
 //     { icon: <Shirt className="h-6 w-6" />, skill: "Cloth folding" },
 //     { icon: <Utensils className="h-6 w-6" />, skill: "Dishwashing" },
@@ -107,10 +106,9 @@
 //   }
 // ];
 
-
 //   const vocationalSkills = [
 //     "Counting",
-//     "Sorting", 
+//     "Sorting",
 //     "Cutting and Pasting",
 //     "Stacking",
 //     "Filing",
@@ -133,20 +131,20 @@
 //             <Link
 //               href="/mission"
 //               className="
-//                 group flex items-center gap-2 
-//                 px-4 py-2 rounded-full 
-//                 bg-white/5 backdrop-blur-md 
-//                 border border-white/10 
-//                 text-emerald-400 
-//                 hover:text-emerald-300 
+//                 group flex items-center gap-2
+//                 px-4 py-2 rounded-full
+//                 bg-white/5 backdrop-blur-md
+//                 border border-white/10
+//                 text-emerald-400
+//                 hover:text-emerald-300
 //                 transition-all duration-300
 //                 hover:bg-white/10 hover:scale-[1.03]
 //               "
 //             >
 //               <ArrowLeft
 //                 className="
-//                   h-4 w-4 
-//                   transition-transform duration-300 
+//                   h-4 w-4
+//                   transition-transform duration-300
 //                   group-hover:-translate-x-1
 //                 "
 //               />
@@ -494,8 +492,6 @@
 //   </div>
 // </section>
 
-                  
-
 //       {/* CTA Section */}
 //       <section className="py-12 md:py-16 bg-slate-800/30">
 //         <div className="container px-4 md:px-6">
@@ -587,33 +583,48 @@ export default function SkillDevelopmentPage() {
   const section4Ref = useRef(null);
 
   const isIconInView = useInView(iconRef, { once: true, margin: "-100px" });
-  const isSection1InView = useInView(section1Ref, { once: true, margin: "-100px" });
-  const isSection2InView = useInView(section2Ref, { once: true, margin: "-100px" });
-  const isSection3InView = useInView(section3Ref, { once: true, margin: "-100px" });
-  const isSection4InView = useInView(section4Ref, { once: true, margin: "-100px" });
+  const isSection1InView = useInView(section1Ref, {
+    once: true,
+    margin: "-100px",
+  });
+  const isSection2InView = useInView(section2Ref, {
+    once: true,
+    margin: "-100px",
+  });
+  const isSection3InView = useInView(section3Ref, {
+    once: true,
+    margin: "-100px",
+  });
+  const isSection4InView = useInView(section4Ref, {
+    once: true,
+    margin: "-100px",
+  });
 
   const mainPoints = [
     {
       icon: <GraduationCap className="h-8 w-8" />,
       title: "Skill Development Training",
       content: "For Pre-Vocational Group",
-      description: "Individuals above 16 years of age are trained in various skills for holistic development",
-      color: "emerald"
+      description:
+        "Individuals above 16 years of age are trained in various skills for holistic development",
+      color: "emerald",
     },
     {
       icon: <Briefcase className="h-8 w-8" />,
       title: "Vocational Preparation",
       content: "Essential Prerequisites",
-      description: "Developing core skills to prepare individuals for vocational opportunities",
-      color: "blue"
+      description:
+        "Developing core skills to prepare individuals for vocational opportunities",
+      color: "blue",
     },
     {
       icon: <Heart className="h-8 w-8" />,
       title: "Life Skills Training",
       content: "Daily Living Activities",
-      description: "Comprehensive training in essential life skills for independent living",
-      color: "rose"
-    }
+      description:
+        "Comprehensive training in essential life skills for independent living",
+      color: "rose",
+    },
   ];
 
   const housekeepingSkills = [
@@ -622,22 +633,28 @@ export default function SkillDevelopmentPage() {
     { icon: <Home className="h-6 w-6" />, skill: "Wiping" },
     { icon: <Home className="h-6 w-6" />, skill: "Moping" },
     { icon: <Shirt className="h-6 w-6" />, skill: "Drying clothes" },
-    { icon: <Box className="h-6 w-6" />, skill: "Arranging things in right place" },
+    {
+      icon: <Box className="h-6 w-6" />,
+      skill: "Arranging things in right place",
+    },
     { icon: <Shirt className="h-6 w-6" />, skill: "Ironing clothes" },
     { icon: <Home className="h-6 w-6" />, skill: "Putting pillow covers" },
-    { icon: <Home className="h-6 w-6" />, skill: "Spreading bed cover on the bed" },
+    {
+      icon: <Home className="h-6 w-6" />,
+      skill: "Spreading bed cover on the bed",
+    },
     { icon: <Home className="h-6 w-6" />, skill: "Rolling mats" },
   ];
 
   const vocationalSkills = [
     "Counting",
-    "Sorting", 
+    "Sorting",
     "Cutting and Pasting",
     "Stacking",
     "Filing",
     "Packing",
     "Shifting things from one place to other",
-    "Arranging things in shelves"
+    "Arranging things in shelves",
   ];
 
   // Income Generating Skills Section
@@ -646,8 +663,14 @@ export default function SkillDevelopmentPage() {
     { icon: <ChefHat className="h-6 w-6" />, skill: "Peeling" },
     { icon: <ChefHat className="h-6 w-6" />, skill: "Chopping" },
     { icon: <Coffee className="h-6 w-6" />, skill: "Tea making" },
-    { icon: <ChefHat className="h-6 w-6" />, skill: "Vazhapoo aydhal (Extracting weed)" },
-    { icon: <ChefHat className="h-6 w-6" />, skill: "Peas/Kidney beans peeling" },
+    {
+      icon: <ChefHat className="h-6 w-6" />,
+      skill: "Vazhapoo aydhal (Extracting weed)",
+    },
+    {
+      icon: <ChefHat className="h-6 w-6" />,
+      skill: "Peas/Kidney beans peeling",
+    },
     { icon: <ChefHat className="h-6 w-6" />, skill: "Keerai aydhal" },
     { icon: <ChefHat className="h-6 w-6" />, skill: "Sprout making" },
   ];
@@ -657,39 +680,37 @@ export default function SkillDevelopmentPage() {
     { day: "Tuesday", items: ["Cucumber salad", "Fruit salad", "Sundal"] },
     { day: "Wednesday", items: ["Salem Thattai Set"] },
     { day: "Thursday", items: ["Chapathi & Thakkali Thokku making"] },
-    { day: "Friday", items: ["Vegetable Sandwich making"] }
+    { day: "Friday", items: ["Vegetable Sandwich making"] },
   ];
-const otherActivitiesPoints = [
-  {
-    icon: <Flower2 className="h-5 w-5" />,
-    text: "Beyond all activities mentioned above, handmade flowers using cloth and Thamboolam flowers are made by the students with the assistance of our staff members.",
-    color: "rose"
-  },
-  {
-    icon: <Gem className="h-5 w-5" />,
-    text: "Jewellery making is done with the guidance of our staff members. Students are trained to make Necklaces, Anklets, Bracelets, and other jewellery items.",
-    color: "amber"
-  },
-  {
-    icon: <Package className="h-5 w-5" />,
-    text: "Using newspaper, students are trained to make trash covers and packing covers of different sizes.",
-    color: "cyan"
-  },
-  {
-    icon: <TrendingUp className="h-5 w-5" />,
-    text: "The income generated through the above mentioned activities is distributed as stipend to the students of the Vocational group once in six months.",
-    color: "emerald"
-  }
-];
-
+  const otherActivitiesPoints = [
+    {
+      icon: <Flower2 className="h-5 w-5" />,
+      text: "Beyond all activities mentioned above, handmade flowers using cloth and Thamboolam flowers are made by the students with the assistance of our staff members.",
+      color: "rose",
+    },
+    {
+      icon: <Gem className="h-5 w-5" />,
+      text: "Jewellery making is done with the guidance of our staff members. Students are trained to make Necklaces, Anklets, Bracelets, and other jewellery items.",
+      color: "amber",
+    },
+    {
+      icon: <Package className="h-5 w-5" />,
+      text: "Using newspaper, students are trained to make trash covers and packing covers of different sizes.",
+      color: "cyan",
+    },
+    {
+      icon: <TrendingUp className="h-5 w-5" />,
+      text: "The income generated through the above mentioned activities is distributed as stipend to the students of the Vocational group once in six months.",
+      color: "emerald",
+    },
+  ];
 
   return (
-    <div className="min-h-screen overflow-hidden">
+    <div className="min-h-screen overflow-hidden pt-10 md:pt-0">
       {/* Hero Section */}
       <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10">
         <div className="container relative px-4 md:px-6">
-
-            <motion.div
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
@@ -738,20 +759,18 @@ const otherActivitiesPoints = [
               Transforming adults with special needs into self-reliant individuals through comprehensive skill development
             </p> */}
           </motion.div>
-        
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-           <PageHeader
-  heading="Skill development training program to the Pre – Vocational Group"
-  subheading="Individuals above 16 years of age are trained in various skills which are as follows"
-  gradient
-  className="mb-6 text-2xl md:text-2xl text-center max-w-4xl mx-auto"
-/>
-
+            <PageHeader
+              heading="Skill development training program to the Pre – Vocational Group"
+              subheading="Individuals above 16 years of age are trained in various skills which are as follows"
+              gradient
+              className="mb-6 text-2xl md:text-2xl text-center max-w-4xl mx-auto"
+            />
           </motion.div>
         </div>
       </section>
@@ -856,61 +875,63 @@ const otherActivitiesPoints = [
             </motion.div>
 
             {/* Life Skills Grid */}
-            
-{/* Life Skills Grid */}
-<motion.div
-  initial={{ opacity: 0, y: 30 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6 }}
-  viewport={{ once: true }}
->
-  <Card className="bg-black/80 border border-slate-700/40 backdrop-blur-md">
-    <CardHeader>
-      <h2 className="text-4xl font-bold text-white text-center">
-        Life Skills
-      </h2>
-    </CardHeader>
 
-    <CardContent>
-      {/* Housekeeping Skills in 3 columns */}
-      <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <Card className="bg-black/90 border-blue-500/30">
-          <CardHeader>
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="p-3 rounded-full bg-blue-500/20">
-                <Home className="h-6 w-6 text-blue-400" />
-              </div>
-              <CardTitle className="text-blue-400 text-center">
-                Housekeeping Skills
-              </CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            {/* Grid with 3 columns for desktop, 1 column for mobile */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {housekeepingSkills.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/30 border border-blue-500/20 hover:border-blue-500/40 transition-colors"
-                >
-                  <div className="text-blue-400 flex-shrink-0">{item.icon}</div>
-                  <span className="text-slate-300 text-sm md:text-base">
-                    {item.skill}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    </CardContent>
-  </Card>
-</motion.div>
+            {/* Life Skills Grid */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+            >
+              <Card className="bg-black/80 border border-slate-700/40 backdrop-blur-md">
+                <CardHeader>
+                  <h2 className="text-4xl font-bold text-white text-center">
+                    Life Skills
+                  </h2>
+                </CardHeader>
+
+                <CardContent>
+                  {/* Housekeeping Skills in 3 columns */}
+                  <motion.div
+                    initial={{ opacity: 0, x: -50 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    viewport={{ once: true }}
+                  >
+                    <Card className="bg-black/90 border-blue-500/30">
+                      <CardHeader>
+                        <div className="flex items-center justify-center gap-4 mb-4">
+                          <div className="p-3 rounded-full bg-blue-500/20">
+                            <Home className="h-6 w-6 text-blue-400" />
+                          </div>
+                          <CardTitle className="text-blue-400 text-center">
+                            Housekeeping Skills
+                          </CardTitle>
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        {/* Grid with 3 columns for desktop, 1 column for mobile */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                          {housekeepingSkills.map((item, index) => (
+                            <div
+                              key={index}
+                              className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/30 border border-blue-500/20 hover:border-blue-500/40 transition-colors"
+                            >
+                              <div className="text-blue-400 flex-shrink-0">
+                                {item.icon}
+                              </div>
+                              <span className="text-slate-300 text-sm md:text-base">
+                                {item.skill}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -964,7 +985,9 @@ const otherActivitiesPoints = [
                   <div className="grid md:grid-cols-2 gap-8">
                     {/* Cookery Skills List */}
                     <div>
-                      <h3 className="text-lg font-semibold text-white mb-4">Core Cooking Skills</h3>
+                      <h3 className="text-lg font-semibold text-white mb-4">
+                        Core Cooking Skills
+                      </h3>
                       <div className="space-y-3">
                         {incomeGeneratingSkills.map((item, index) => (
                           <div
@@ -976,15 +999,18 @@ const otherActivitiesPoints = [
                           </div>
                         ))}
                       </div>
-                      
+
                       {/* Daily Tea Making */}
                       <div className="mt-6 p-4 rounded-lg bg-amber-500/10 border border-amber-500/20">
                         <div className="flex items-center gap-3">
                           <Coffee className="h-5 w-5 text-amber-400" />
                           <div>
-                            <p className="text-amber-300 font-medium">Daily Activity</p>
+                            <p className="text-amber-300 font-medium">
+                              Daily Activity
+                            </p>
                             <p className="text-slate-300 text-sm mt-1">
-                              Everyday 3 students are made to involve in Tea making activity for all the staff members.
+                              Everyday 3 students are made to involve in Tea
+                              making activity for all the staff members.
                             </p>
                           </div>
                         </div>
@@ -993,8 +1019,13 @@ const otherActivitiesPoints = [
 
                     {/* Weekly Schedule */}
                     <div>
-                      <h3 className="text-lg font-semibold text-white mb-4">Weekly Cookery Schedule</h3>
-                      <p className="text-slate-400 mb-4">To encourage them, every day a dish is made as following:</p>
+                      <h3 className="text-lg font-semibold text-white mb-4">
+                        Weekly Cookery Schedule
+                      </h3>
+                      <p className="text-slate-400 mb-4">
+                        To encourage them, every day a dish is made as
+                        following:
+                      </p>
                       <div className="space-y-4">
                         {weeklyCookery.map((day, index) => (
                           <motion.div
@@ -1006,7 +1037,9 @@ const otherActivitiesPoints = [
                             className="p-4 rounded-lg bg-slate-800/30 border border-amber-500/20"
                           >
                             <div className="flex items-center justify-between mb-3">
-                              <h4 className="text-lg font-semibold text-white">{day.day}</h4>
+                              <h4 className="text-lg font-semibold text-white">
+                                {day.day}
+                              </h4>
                               <span className="text-sm text-amber-300 font-medium px-3 py-1 rounded-full bg-amber-500/20">
                                 Daily Dish
                               </span>
@@ -1029,67 +1062,63 @@ const otherActivitiesPoints = [
                 </CardContent>
               </Card>
             </motion.div>
- </div>
+          </div>
         </div>
       </section>
 
-           <section ref={section3Ref} className="py-12 md:py-16 bg-slate-800/20">
-  <div className="container px-4 md:px-6">
-    <div className="max-w-4xl mx-auto">
-      {/* Heading */}
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        animate={isSection3InView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.8 }}
-        className="mb-12 text-center"
-      >
-        <h2 className="text-3xl font-bold mb-6 text-gradient">
-          Other Creative Activities
-        </h2>
-        {/* <p className="text-slate-400 max-w-3xl mx-auto text-lg">
+      <section ref={section3Ref} className="py-12 md:py-16 bg-slate-800/20">
+        <div className="container px-4 md:px-6">
+          <div className="max-w-4xl mx-auto">
+            {/* Heading */}
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={isSection3InView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8 }}
+              className="mb-12 text-center"
+            >
+              <h2 className="text-3xl font-bold mb-6 text-gradient">
+                Other Creative Activities
+              </h2>
+              {/* <p className="text-slate-400 max-w-3xl mx-auto text-lg">
           Beyond all activities mentioned above
         </p> */}
-      </motion.div>
+            </motion.div>
 
-      {/* SINGLE OVERALL CARD */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={isSection3InView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6 }}
-      >
-        <Card className="bg-black/90 border-emerald-500/30 backdrop-blur-sm">
-          <CardContent className="p-8 space-y-6">
-            {otherActivitiesPoints.map((item, index) => (
-              <div
-                key={index}
-                className={`flex gap-4 p-4 rounded-xl bg-slate-800/30 border border-${item.color}-500/20`}
-              >
-                <div className={`text-${item.color}-400 mt-1`}>
-                  {item.icon}
-                </div>
-                <p className="text-slate-300 text-lg leading-relaxed">
-                  {item.text}
-                </p>
-              </div>
-            ))}
+            {/* SINGLE OVERALL CARD */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={isSection3InView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6 }}
+            >
+              <Card className="bg-black/90 border-emerald-500/30 backdrop-blur-sm">
+                <CardContent className="p-8 space-y-6">
+                  {otherActivitiesPoints.map((item, index) => (
+                    <div
+                      key={index}
+                      className={`flex gap-4 p-4 rounded-xl bg-slate-800/30 border border-${item.color}-500/20`}
+                    >
+                      <div className={`text-${item.color}-400 mt-1`}>
+                        {item.icon}
+                      </div>
+                      <p className="text-slate-300 text-lg leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
+                  ))}
 
-            {/* Footer line */}
-            {/* <div className="flex items-center justify-center gap-3 pt-4">
+                  {/* Footer line */}
+                  {/* <div className="flex items-center justify-center gap-3 pt-4">
               <Heart className="h-5 w-5 text-emerald-400" />
               <span className="text-emerald-300 font-medium text-center">
                 Promoting creativity, dignity, and financial independence
               </span>
             </div> */}
-          </CardContent>
-        </Card>
-      </motion.div>
-    </div>
-  </div>
-</section>
-
-         
-
-      
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
       {/* CTA Section */}
       <section className="py-12 md:py-16 bg-slate-800/30">
@@ -1099,7 +1128,8 @@ const otherActivitiesPoints = [
               Support Skill Development
             </h2>
             <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-              Help us provide more training materials and expand our skill development programs
+              Help us provide more training materials and expand our skill
+              development programs
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button

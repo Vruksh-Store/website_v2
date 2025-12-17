@@ -392,7 +392,7 @@ export default function MissionClient() {
                     alt="Mission in action - Education and therapy"
                     width={600}
                     height={800}
-                    className="w-full h-[800px] object-cover"
+                    className="w-full h-[650px] object-cover"
                   />
                   <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
                     <h3 className="text-2xl font-bold text-white mb-2">
@@ -444,16 +444,16 @@ export default function MissionClient() {
                     transition={{ duration: 0.6, delay: index * 0.2 }}
                     className={`p-6 rounded-2xl border bg-black/90 border-slate-700/50 hover:border-emerald-500/50 backdrop-blur-sm`}
                   >
-                    <div className="flex items-start gap-6">
+                    <div className="flex items-center gap-6">
                       <div
                         className={`p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex-shrink-0`}
                       >
                         <div className={`text-emerald-400`}>{item.icon}</div>
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-white mb-3">
+                        {/* <h3 className="text-lg font-bold text-white mb-3">
                           {item.title}
-                        </h3>
+                        </h3> */}
                         <p className="text-slate-300 text-md leading-relaxed">
                           {item.content}
                         </p>
@@ -509,16 +509,16 @@ export default function MissionClient() {
                     transition={{ duration: 0.6, delay: index * 0.2 }}
                     className={`p-6 rounded-2xl border bg-black/90 border-slate-700/50 hover:border-emerald-500/50 backdrop-blur-sm`}
                   >
-                    <div className="flex items-start gap-6">
+                    <div className="flex items-center gap-6">
                       <div
                         className={`p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex-shrink-0`}
                       >
                         <div className={`text-emerald-400`}>{item.icon}</div>
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-white mb-3">
+                        {/* <h3 className="text-lg font-bold text-white mb-3">
                           {item.title}
-                        </h3>
+                        </h3> */}
                         <p className="text-slate-300 text-md leading-relaxed">
                           {item.content}
                         </p>
@@ -544,7 +544,7 @@ export default function MissionClient() {
                     alt="Professional therapy sessions"
                     width={600}
                     height={800}
-                    className="w-full h-[800px] object-cover"
+                    className="w-full h-[600px] object-cover"
                   />
                   <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
                     <h3 className="text-2xl font-bold text-white mb-2">

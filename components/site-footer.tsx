@@ -1,7 +1,4 @@
-//new
-
 "use client";
-
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -21,6 +18,7 @@ import {
   Home,
   Camera,
   Gift,
+  Store,
 } from "lucide-react";
 
 import { Logo } from "@/components/logo";
@@ -56,6 +54,12 @@ export function SiteFooter() {
       { href: "/donate", label: "Donate Now", icon: Gift, external: false },
       { href: "/contact", label: "Contact Us", icon: Mail, external: false },
       {
+        href: "/on-job-training",
+        label: "On Job Training",
+        icon: Calendar,
+        external: false,
+      },
+      {
         href: "https://vrukshspecialschooldatahub.vercel.app",
         label: "Student Login",
         icon: Users,
@@ -63,8 +67,8 @@ export function SiteFooter() {
       },
       {
         href: "https://onthejobtraining.vrukshspecialschool.org",
-        label: "On The Job Training",
-        icon: Calendar,
+        label: "Vruksh Store",
+        icon: Store,
         external: true,
       },
     ],
@@ -104,11 +108,7 @@ export function SiteFooter() {
             >
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <Logo className="h-12 w-12" />
-                  {/* <div
-                    className="absolute inset-0 rounded-full opacity-20 blur-xl"
-                    style={{ backgroundColor: COLORS.leafGreen }}
-                  /> */}
+                  <Logo />
                 </div>
               </div>
 
@@ -348,6 +348,15 @@ export function SiteFooter() {
               </span>
             </div>
 
+            {/* Made with Love */}
+            <div className="flex items-center gap-2 text-sm">
+              <span style={{ color: COLORS.softWhite }}>Made with</span>
+              <Heart className="h-4 w-4 text-red-400 fill-current" />
+              <span style={{ color: COLORS.softWhite }}>
+                by <b style={{ color: COLORS.softWhite }}>WebGI</b>
+              </span>
+            </div>
+
             {/* Policies */}
             <div className="flex items-center gap-4 text-sm">
               <Link
@@ -369,15 +378,6 @@ export function SiteFooter() {
                 Terms of Service
               </Link>
             </div>
-
-            {/* Made with Love */}
-            <div className="flex items-center gap-2 text-sm">
-              <span style={{ color: COLORS.softWhite }}>Made with</span>
-              <Heart className="h-4 w-4 text-red-400 fill-current" />
-              <span style={{ color: COLORS.softWhite }}>
-                by <b style={{ color: COLORS.softWhite }}>WebGI</b>
-              </span>
-            </div>
           </div>
         </div>
       </div>
@@ -394,7 +394,7 @@ export function SiteFooter() {
             size="lg"
             className="rounded-full shadow-xl group hover:scale-105 transition-transform"
             style={{
-              backgroundColor: COLORS.leafGreen,
+              backgroundColor: COLORS.earthBlue,
               color: COLORS.pureWhite,
             }}
           >

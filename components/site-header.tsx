@@ -1,5 +1,4 @@
 //new
-
 "use client";
 
 import * as React from "react";
@@ -96,12 +95,6 @@ export function SiteHeader() {
                 style={{ backgroundColor: COLORS.leafGreen }}
               />
             </div>
-            {/* <span
-              className="text-xl font-bold hidden sm:block"
-              style={{ color: COLORS.deepLeafGreen }}
-            >
-              Vruksh Special School
-            </span> */}
           </Link>
 
           {/* Desktop Navigation */}

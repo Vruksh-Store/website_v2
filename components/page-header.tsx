@@ -31,11 +31,7 @@ export function PageHeader({
       >
         {heading}
       </h1>
-      {subheading && (
-        <p className="mt-4 max-w-3xl text-muted-foreground md:text-xl">
-          {subheading}
-        </p>
-      )}
+      {subheading && <p className="mt-4 max-w-3xl md:text-xl">{subheading}</p>}
       <div className="mt-6 w-20 h-1 bg-primary"></div>
     </div>
   );

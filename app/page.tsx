@@ -33,6 +33,20 @@ import homeContent from "@/components/content/homeContent";
 import Carousal from "@/components/carousal";
 import SpecialImage from "../images/DSC06050.jpg";
 
+// Color palette constants for consistency
+const COLORS = {
+  leafGreen: "#2FB344",
+  deepLeafGreen: "#1F8A35",
+  earthBlue: "#1F6FDB",
+  oceanBlue: "#0B4FA8",
+  woodBrown: "#7A4A1E",
+  goldenStem: "#E3A008",
+  charcoal: "#1C1C1C",
+  mutedGray: "#6B7280",
+  softWhite: "#F4F7F5",
+  pureWhite: "#FFFFFF",
+};
+
 export default function HomePage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -44,34 +58,49 @@ export default function HomePage() {
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "200%"]);
 
   return (
-    <div ref={containerRef} className="relative overflow-hidden pt-10 md:pt-0">
+    <div ref={containerRef} className="relative overflow-hidden">
       {/* Hero Section with Parallax */}
-      <section className="relative min-h-screen flex items-center justify-center bg-black pt-20">
+      <section
+        className="relative min-h-screen flex items-center justify-center pt-10 sm:pt-0"
+        style={{ backgroundColor: COLORS.charcoal }}
+      >
         <div className="container mx-auto px-4">
-          <div className="flex  flex-col md:flex-row items-center">
+          <div className="flex flex-col md:flex-row items-center">
             {/* LEFT SIDE CONTENT */}
             <div className="flex-1">
-              <h1 className="text-5xl lg:text-7xl font-bold text-white leading-tight mb-6 text-center ">
+              <h1
+                className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4 sm:mb-6 text-center"
+                style={{ color: COLORS.pureWhite }}
+              >
                 {homeContent.hero.title.part1}
                 <br />
-                <span className="bg-gradient-to-r from-primary to-teal-400 bg-clip-text text-transparent text-center">
+                <span className="text-center">
                   {homeContent.hero.title.part2}
                 </span>
               </h1>
 
-              <p className="text-xl text-slate-300 mb-8 max-w-xl mx-auto text-center">
+              <p
+                className="text-lg sm:text-xl mb-6 sm:mb-8 max-w-xl mx-auto text-center"
+                style={{ color: "rgba(255, 255, 255, 0.9)" }}
+              >
                 {homeContent.hero.subtitle}
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-12 justify-center">
-                <Button className="btn-primary text-lg px-8 py-4 group">
+              <div className="flex flex-col sm:flex-row gap-4 mb-8 sm:mb-12 justify-center">
+                <Button
+                  className="text-lg px-6 sm:px-8 py-4 group"
+                  style={{
+                    backgroundColor: COLORS.leafGreen,
+                    color: COLORS.pureWhite,
+                  }}
+                >
                   {homeContent.hero.primaryButton.text}
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
 
                 <Button
                   variant="outline"
-                  className="btn-secondary text-lg px-8 py-4 group"
+                  className="text-lg px-6 sm:px-8 py-4 group"
                   onClick={() =>
                     window.open(
                       "https://www.youtube.com/@vrukshspecialschool",
@@ -79,13 +108,18 @@ export default function HomePage() {
                       "noopener,noreferrer"
                     )
                   }
+                  style={{
+                    borderColor: COLORS.pureWhite,
+                    color: COLORS.pureWhite,
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                  }}
                 >
                   <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />
                   {homeContent.hero.secondaryButton.text}
                 </Button>
               </div>
             </div>
-            <div className="flex-1  w-full  ">
+            <div className="flex-1 w-full mt-8 md:mt-0">
               {/* RIGHT SIDE - 5 IMAGE CAROUSEL */}
               <Carousal />
             </div>
@@ -111,9 +145,6 @@ export default function HomePage() {
       {/* Testimonials Carousel */}
       <TestimonialsSection />
 
-      {/* News & Events Section */}
-      {/* <NewsEventsSection /> */}
-
       {/* CTA Section */}
       <CTASection />
     </div>
@@ -128,19 +159,26 @@ function AboutSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor: COLORS.softWhite }}
     >
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
+            style={{ color: COLORS.deepLeafGreen }}
+          >
             {homeContent.about.title}
           </h2>
-          <p className="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed px-4">
+          <p
+            className="text-lg sm:text-xl max-w-4xl mx-auto leading-relaxed px-4"
+            style={{ color: COLORS.mutedGray }}
+          >
             {homeContent.about.description}
           </p>
         </motion.div>
@@ -153,15 +191,33 @@ function AboutSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.2 }}
             >
-              <Card className="bg-black/90 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
+              <Card
+                className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg group h-full"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                }}
+              >
                 <CardContent className="p-6 sm:p-8 text-center">
-                  <div className="w-12 sm:w-16 h-12 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform">
+                  <div
+                    className="w-12 sm:w-16 h-12 sm:h-16 mx-auto mb-4 sm:mb-6 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform"
+                    style={{
+                      backgroundColor: `${COLORS.leafGreen}20`,
+                      color: COLORS.leafGreen,
+                    }}
+                  >
                     <feature.icon className="w-6 sm:w-8 h-6 sm:h-8" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-3 sm:mb-4">
+                  <h3
+                    className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4"
+                    style={{ color: COLORS.deepLeafGreen }}
+                  >
                     {feature.title}
                   </h3>
-                  <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+                  <p
+                    className="leading-relaxed text-sm sm:text-base"
+                    style={{ color: COLORS.mutedGray }}
+                  >
                     {feature.description}
                   </p>
                 </CardContent>
@@ -182,7 +238,8 @@ function FeaturesSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/30 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor: `${COLORS.charcoal}` }}
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -191,10 +248,16 @@ function FeaturesSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
+            style={{ color: COLORS.pureWhite }}
+          >
             What Makes Us Special
           </h2>
-          <p className="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto px-4">
+          <p
+            className="text-lg sm:text-xl max-w-4xl mx-auto px-4"
+            style={{ color: COLORS.softWhite }}
+          >
             Discover the unique features that set Vruksh apart in special
             education
           </p>
@@ -209,14 +272,26 @@ function FeaturesSection() {
           >
             {homeContent.features.map((feature, index) => (
               <div key={index} className="flex gap-4 sm:gap-6">
-                <div className="w-12 sm:w-16 h-12 sm:h-16 rounded-2xl bg-black/90 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                <div
+                  className="w-12 sm:w-16 h-12 sm:h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    backgroundColor: `${COLORS.pureWhite}`,
+                    color: COLORS.leafGreen,
+                  }}
+                >
                   <feature.icon className="w-6 sm:w-8 h-6 sm:h-8" />
                 </div>
                 <div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
+                  <h3
+                    className="text-lg sm:text-xl font-semibold mb-2"
+                    style={{ color: COLORS.pureWhite }}
+                  >
                     {feature.title}
                   </h3>
-                  <p className="text-slate-300 leading-relaxed text-sm sm:text-base">
+                  <p
+                    className="leading-relaxed text-sm sm:text-base"
+                    style={{ color: COLORS.softWhite }}
+                  >
                     {feature.description}
                   </p>
                 </div>
@@ -230,8 +305,14 @@ function FeaturesSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-blue-500/20 rounded-3xl blur-xl"></div>
-            <div className="relative rounded-3xl overflow-hidden border border-slate-700/50">
+            <div
+              className="absolute inset-0 rounded-3xl blur-xl"
+              style={{ backgroundColor: `${COLORS.leafGreen}20` }}
+            ></div>
+            <div
+              className="relative rounded-3xl overflow-hidden shadow-xl"
+              style={{ border: `1px solid ${COLORS.mutedGray}20` }}
+            >
               <Image
                 src={SpecialImage}
                 alt="Special education features"
@@ -255,7 +336,8 @@ function ProgramsSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor: COLORS.softWhite }}
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -264,10 +346,16 @@ function ProgramsSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
+            style={{ color: COLORS.deepLeafGreen }}
+          >
             {homeContent.programs.title}
           </h2>
-          <p className="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto px-4">
+          <p
+            className="text-lg sm:text-xl max-w-4xl mx-auto px-4"
+            style={{ color: COLORS.mutedGray }}
+          >
             {homeContent.programs.description}
           </p>
         </motion.div>
@@ -312,7 +400,13 @@ function ProgramsSection() {
 // Program Card Component
 function ProgramCard({ program }: { program: any }) {
   return (
-    <Card className="bg-black/80 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
+    <Card
+      className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg group h-full"
+      style={{
+        backgroundColor: COLORS.pureWhite,
+        borderColor: "#E5E7EB",
+      }}
+    >
       <div className="relative overflow-hidden rounded-t-lg">
         <Image
           src={program.image.src || "/placeholder.svg"}
@@ -322,33 +416,53 @@ function ProgramCard({ program }: { program: any }) {
           className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
         />
         <div className="absolute top-4 right-4">
-          <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-gradient-to-br from-emerald-500 to-blue-500 flex items-center justify-center">
+          <div
+            className="w-10 sm:w-12 h-10 sm:h-12 rounded-full flex items-center justify-center"
+            style={{
+              background: `linear-gradient(to right, ${COLORS.leafGreen}, ${COLORS.deepLeafGreen})`,
+            }}
+          >
             <program.icon className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
           </div>
         </div>
       </div>
 
       <CardContent className="p-4 sm:p-6">
-        <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">
+        <h3
+          className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3"
+          style={{ color: COLORS.deepLeafGreen }}
+        >
           {program.title}
         </h3>
-        <p className="text-slate-300 mb-3 sm:mb-4 leading-relaxed text-sm sm:text-base">
+        <p
+          className="mb-3 sm:mb-4 leading-relaxed text-sm sm:text-base"
+          style={{ color: COLORS.mutedGray }}
+        >
           {program.description}
         </p>
         <ul className="space-y-1 sm:space-y-2 mb-4 sm:mb-6">
           {program.features.map((feature: string, idx: number) => (
             <li
               key={idx}
-              className="flex items-center text-slate-400 text-xs sm:text-sm"
+              className="flex items-center text-xs sm:text-sm"
+              style={{ color: COLORS.mutedGray }}
             >
-              <ChevronRight className="w-3 sm:w-4 h-3 sm:h-4 text-emerald-400 mr-2" />
+              <ChevronRight
+                className="w-3 sm:w-4 h-3 sm:h-4 mr-2"
+                style={{ color: COLORS.leafGreen }}
+              />
               {feature}
             </li>
           ))}
         </ul>
         <Button
           variant="outline"
-          className="w-full btn-secondary text-sm sm:text-base"
+          className="w-full text-sm sm:text-base"
+          style={{
+            borderColor: COLORS.deepLeafGreen,
+            color: COLORS.deepLeafGreen,
+            backgroundColor: COLORS.pureWhite,
+          }}
         >
           Learn More
         </Button>
@@ -365,19 +479,26 @@ function ImpactSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-30 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor: `${COLORS.charcoal}` }}
     >
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
+            style={{ color: COLORS.pureWhite }}
+          >
             {homeContent.impact.title}
           </h2>
-          <p className="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto px-4">
+          <p
+            className="text-lg sm:text-xl max-w-4xl mx-auto px-4"
+            style={{ color: COLORS.softWhite }}
+          >
             {homeContent.impact.description}
           </p>
         </motion.div>
@@ -391,13 +512,27 @@ function ImpactSection() {
               transition={{ duration: 0.8, delay: index * 0.1 }}
               className="text-center"
             >
-              <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-blue-500/20">
-                <metric.icon className="w-8 sm:w-10 h-8 sm:h-10 text-emerald-400" />
+              <div
+                className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center"
+                style={{
+                  backgroundColor: `${COLORS.pureWhite}`,
+                }}
+              >
+                <metric.icon
+                  className="w-8 sm:w-10 h-8 sm:h-10"
+                  style={{ color: COLORS.leafGreen }}
+                />
               </div>
-              <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-gradient mb-2">
+              <div
+                className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2"
+                style={{ color: COLORS.pureWhite }}
+              >
                 {metric.value}
               </div>
-              <div className="text-slate-400 text-sm sm:text-base">
+              <div
+                className="text-sm sm:text-base"
+                style={{ color: COLORS.softWhite }}
+              >
                 {metric.label}
               </div>
             </motion.div>
@@ -416,7 +551,8 @@ function AchievementsSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor: COLORS.softWhite }}
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -425,10 +561,16 @@ function AchievementsSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
+            style={{ color: COLORS.deepLeafGreen }}
+          >
             Our Achievements
           </h2>
-          <p className="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto px-4">
+          <p
+            className="text-lg sm:text-xl max-w-4xl mx-auto px-4"
+            style={{ color: COLORS.mutedGray }}
+          >
             Recognition and milestones that reflect our commitment to excellence
           </p>
         </motion.div>
@@ -441,18 +583,41 @@ function AchievementsSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: index * 0.2 }}
             >
-              <Card className="bg-black/80 border-slate-700/50 card-hover group text-center hover:border-emerald-500/50 transition-all duration-300">
+              <Card
+                className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg text-center group h-full"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                }}
+              >
                 <CardContent className="p-6 sm:p-8">
-                  <div className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full  flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-blue-500/20">
-                    <Award className="w-8 sm:w-10 h-8 sm:h-10 text-emerald-400" />
+                  <div
+                    className="w-16 sm:w-20 h-16 sm:h-20 mx-auto mb-4 sm:mb-6 rounded-full flex items-center justify-center"
+                    style={{
+                      backgroundColor: `${COLORS.leafGreen}20`,
+                    }}
+                  >
+                    <Award
+                      className="w-8 sm:w-10 h-8 sm:h-10"
+                      style={{ color: COLORS.leafGreen }}
+                    />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">
+                  <h3
+                    className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3"
+                    style={{ color: COLORS.deepLeafGreen }}
+                  >
                     {achievement.title}
                   </h3>
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  <p
+                    className="text-sm sm:text-base leading-relaxed"
+                    style={{ color: COLORS.mutedGray }}
+                  >
                     {achievement.description}
                   </p>
-                  <div className="text-emerald-400 font-semibold mt-3 sm:mt-4 text-sm sm:text-base">
+                  <div
+                    className="font-semibold mt-3 sm:mt-4 text-sm sm:text-base"
+                    style={{ color: COLORS.leafGreen }}
+                  >
                     {achievement.year}
                   </div>
                 </CardContent>
@@ -473,7 +638,8 @@ function TestimonialsSection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/30 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor: `${COLORS.charcoal}` }}
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -482,10 +648,16 @@ function TestimonialsSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
+            style={{ color: COLORS.pureWhite }}
+          >
             {homeContent.testimonials.title}
           </h2>
-          <p className="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto px-4">
+          <p
+            className="text-lg sm:text-xl max-w-4xl mx-auto px-4"
+            style={{ color: COLORS.softWhite }}
+          >
             {homeContent.testimonials.description}
           </p>
         </motion.div>
@@ -511,24 +683,50 @@ function TestimonialsSection() {
                   key={index}
                   className="pl-1 md:pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="bg-black/90 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
+                  <Card
+                    className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg group h-full"
+                    style={{
+                      backgroundColor: COLORS.pureWhite,
+                      borderColor: "#E5E7EB",
+                    }}
+                  >
                     <CardContent className="p-6 sm:p-8">
-                      <Quote className="w-6 sm:w-8 h-6 sm:h-8 text-emerald-400 mb-4" />
-                      <p className="text-slate-300 mb-4 sm:mb-6 leading-relaxed italic text-sm sm:text-base">
+                      <Quote
+                        className="w-6 sm:w-8 h-6 sm:h-8 mb-4"
+                        style={{ color: COLORS.leafGreen }}
+                      />
+                      <p
+                        className="mb-4 sm:mb-6 leading-relaxed italic text-sm sm:text-base"
+                        style={{ color: COLORS.mutedGray }}
+                      >
                         "{testimonial.quote}"
                       </p>
 
                       <div className="flex items-center gap-3 sm:gap-4">
-                        <div className="w-10 sm:w-12 h-10 sm:h-12 rounded-full bg-gradient-to-br from-emerald-500/20 to-blue-500/20 flex items-center justify-center">
-                          <span className="text-emerald-400 font-semibold text-sm sm:text-base">
+                        <div
+                          className="w-10 sm:w-12 h-10 sm:h-12 rounded-full flex items-center justify-center"
+                          style={{
+                            backgroundColor: `${COLORS.leafGreen}20`,
+                          }}
+                        >
+                          <span
+                            className="font-semibold text-sm sm:text-base"
+                            style={{ color: COLORS.leafGreen }}
+                          >
                             {testimonial.name.charAt(0)}
                           </span>
                         </div>
                         <div>
-                          <div className="font-semibold text-white text-sm sm:text-base">
+                          <div
+                            className="font-semibold text-sm sm:text-base"
+                            style={{ color: COLORS.charcoal }}
+                          >
                             {testimonial.name}
                           </div>
-                          <div className="text-slate-400 text-xs sm:text-sm">
+                          <div
+                            className="text-xs sm:text-sm"
+                            style={{ color: COLORS.mutedGray }}
+                          >
                             {testimonial.role}
                           </div>
                         </div>
@@ -538,7 +736,11 @@ function TestimonialsSection() {
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className="w-3 sm:w-4 h-3 sm:h-4 text-yellow-400 fill-current"
+                            className="w-3 sm:w-4 h-3 sm:h-4"
+                            style={{
+                              color: COLORS.goldenStem,
+                              fill: COLORS.goldenStem,
+                            }}
                           />
                         ))}
                       </div>
@@ -550,95 +752,43 @@ function TestimonialsSection() {
 
             {/* Mobile Navigation Buttons */}
             <div className="sm:hidden flex justify-center gap-4 mt-6">
-              <CarouselPrevious className="relative left-0 transform-none bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
-              <CarouselNext className="relative right-0 transform-none bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
+              <CarouselPrevious
+                className="relative left-0 transform-none"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                  color: COLORS.mutedGray,
+                }}
+              />
+              <CarouselNext
+                className="relative right-0 transform-none"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                  color: COLORS.mutedGray,
+                }}
+              />
             </div>
 
             {/* Desktop Navigation Buttons */}
-            <CarouselPrevious className="hidden sm:flex -left-12 bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
-            <CarouselNext className="hidden sm:flex -right-12 bg-slate-800/80 border-slate-700/50 text-white hover:bg-slate-700/80" />
+            <CarouselPrevious
+              className="hidden sm:flex -left-12"
+              style={{
+                backgroundColor: COLORS.pureWhite,
+                borderColor: "#E5E7EB",
+                color: COLORS.mutedGray,
+              }}
+            />
+            <CarouselNext
+              className="hidden sm:flex -right-12"
+              style={{
+                backgroundColor: COLORS.pureWhite,
+                borderColor: "#E5E7EB",
+                color: COLORS.mutedGray,
+              }}
+            />
           </Carousel>
         </motion.div>
-      </div>
-    </section>
-  );
-}
-
-// New News & Events Section
-function NewsEventsSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <section
-      ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/50 relative overflow-hidden"
-    >
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-12 sm:mb-16"
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
-            Latest News & Events
-          </h2>
-          <p className="text-lg sm:text-xl text-slate-300 max-w-4xl mx-auto px-4">
-            Stay updated with our latest activities and upcoming events
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {homeContent.newsEvents.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: index * 0.2 }}
-            >
-              <Card className="bg-slate-800/80 border-slate-700/50 card-hover group h-full">
-                <div className="relative overflow-hidden rounded-t-lg">
-                  <Image
-                    src={item.image || "/placeholder.svg"}
-                    alt={item.title}
-                    width={400}
-                    height={200}
-                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <div className="bg-emerald-500 text-white px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm font-semibold">
-                      {item.type}
-                    </div>
-                  </div>
-                </div>
-                <CardContent className="p-4 sm:p-6">
-                  <div className="flex items-center gap-4 mb-3 sm:mb-4 text-slate-400 text-xs sm:text-sm">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="w-3 sm:w-4 h-3 sm:h-4" />
-                      {item.date}
-                    </div>
-                    {item.location && (
-                      <div className="flex items-center gap-1">
-                        <MapPin className="w-3 sm:w-4 h-3 sm:h-4" />
-                        {item.location}
-                      </div>
-                    )}
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-4">
-                    {item.description}
-                  </p>
-                  <Button variant="outline" className="btn-secondary text-sm">
-                    Read More
-                  </Button>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </section>
   );
@@ -652,31 +802,49 @@ function CTASection() {
   return (
     <section
       ref={ref}
-      className="py-16 sm:py-20 lg:py-24 bg-slate-800/20 relative overflow-hidden"
+      className="py-16 sm:py-20 lg:py-24"
+      style={{ backgroundColor: COLORS.leafGreen }}
     >
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
           className="text-center max-w-5xl mx-auto"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 sm:mb-6">
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
+            style={{ color: COLORS.pureWhite }}
+          >
             {homeContent.cta.title}
           </h2>
-          <p className="text-lg sm:text-xl text-slate-300 mb-6 sm:mb-8 leading-relaxed px-4">
+          <p
+            className="text-lg sm:text-xl mb-6 sm:mb-8 leading-relaxed px-4"
+            style={{ color: COLORS.softWhite }}
+          >
             {homeContent.cta.description}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center px-4">
-            <Button className="btn-primary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 group w-full sm:w-auto">
+            <Button
+              className="text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 group w-full sm:w-auto"
+              style={{
+                backgroundColor: COLORS.pureWhite,
+                color: COLORS.leafGreen,
+              }}
+            >
               {homeContent.cta.primaryButton.text}
               <ArrowRight className="w-4 sm:w-5 h-4 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
 
             <Button
               variant="outline"
-              className="btn-secondary text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
+              className="text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 w-full sm:w-auto"
+              style={{
+                borderColor: COLORS.earthBlue,
+                color: COLORS.pureWhite,
+                backgroundColor: COLORS.earthBlue,
+              }}
             >
               {homeContent.cta.secondaryButton.text}
             </Button>

@@ -1,4 +1,3 @@
-//new
 "use client";
 
 import * as React from "react";
@@ -32,6 +31,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = React.useState(false);
   const [isAboutHovered, setIsAboutHovered] = React.useState(false);
   const [isDropdownHovered, setIsDropdownHovered] = React.useState(false);
+  const [isMobileAboutOpen, setIsMobileAboutOpen] = React.useState(false);
 
   // Handle scroll effect
   React.useEffect(() => {
@@ -58,11 +58,7 @@ export function SiteHeader() {
   ];
 
   const isActive = (href: string) => pathname === href;
-  const isAboutActive =
-    pathname === "/about" ||
-    pathname === "/vision" ||
-    pathname === "/mission" ||
-    pathname === "/on-job-training";
+  const isAboutActive = aboutDropdownItems.some((item) => isActive(item.href));
 
   const showDropdown = isAboutHovered || isDropdownHovered;
 
@@ -78,8 +74,8 @@ export function SiteHeader() {
           : "bg-white"
       )}
       style={{
-        borderColor: scrolled ? COLORS.lightBorder : "transparent",
-        backgroundColor: scrolled ? `${COLORS.pureWhite}95` : COLORS.pureWhite,
+        borderColor: "transparent",
+        backgroundColor: COLORS.pureWhite,
       }}
     >
       <div className="container mx-auto px-4">
@@ -92,7 +88,7 @@ export function SiteHeader() {
               </div>
               <div
                 className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-20 transition-opacity blur-xl"
-                style={{ backgroundColor: COLORS.leafGreen }}
+                style={{ backgroundColor: COLORS.charcoal }}
               />
             </div>
           </Link>
@@ -109,17 +105,15 @@ export function SiteHeader() {
             >
               <span className="relative z-10">Home</span>
               {isActive("/") && (
-                <motion.div
-                  layoutId="activeTab"
+                <div
                   className="absolute inset-0 rounded-lg"
-                  style={{ backgroundColor: COLORS.deepLeafGreen }}
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  style={{ backgroundColor: COLORS.charcoal }}
                 />
               )}
               {!isActive("/") && (
                 <div
-                  className="absolute inset-0 scale-0 group-hover:scale-100 transition-transform origin-center rounded-lg"
-                  style={{ backgroundColor: COLORS.deepLeafGreen }}
+                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-lg"
+                  style={{ backgroundColor: COLORS.charcoal }}
                 />
               )}
             </Link>
@@ -146,17 +140,15 @@ export function SiteHeader() {
                   )}
                 />
                 {(isAboutActive || showDropdown) && (
-                  <motion.div
-                    layoutId="activeTab"
+                  <div
                     className="absolute inset-0 rounded-lg"
-                    style={{ backgroundColor: COLORS.deepLeafGreen }}
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                    style={{ backgroundColor: COLORS.charcoal }}
                   />
                 )}
                 {!(isAboutActive || showDropdown) && (
                   <div
-                    className="absolute inset-0 scale-0 group-hover:scale-100 transition-transform origin-center rounded-lg"
-                    style={{ backgroundColor: COLORS.deepLeafGreen }}
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-lg"
+                    style={{ backgroundColor: COLORS.charcoal }}
                   />
                 )}
               </button>
@@ -185,8 +177,8 @@ export function SiteHeader() {
                           className={cn(
                             "block px-4 py-3 text-sm font-medium transition-colors duration-200 relative",
                             isActive(item.href)
-                              ? "text-white"
-                              : "text-slate-700 hover:text-white"
+                              ? "text-white font-semibold"
+                              : "text-slate-700 hover:text-gray-900"
                           )}
                           onClick={() => {
                             setIsAboutHovered(false);
@@ -197,7 +189,7 @@ export function SiteHeader() {
                           {isActive(item.href) && (
                             <div
                               className="absolute inset-0"
-                              style={{ backgroundColor: COLORS.deepLeafGreen }}
+                              style={{ backgroundColor: COLORS.charcoal }}
                             />
                           )}
                         </Link>
@@ -224,21 +216,15 @@ export function SiteHeader() {
                 >
                   <span className="relative z-10">{item.label}</span>
                   {isActive(item.href) && (
-                    <motion.div
-                      layoutId="activeTab"
+                    <div
                       className="absolute inset-0 rounded-lg"
-                      style={{ backgroundColor: COLORS.deepLeafGreen }}
-                      transition={{
-                        type: "spring",
-                        bounce: 0.2,
-                        duration: 0.6,
-                      }}
+                      style={{ backgroundColor: COLORS.charcoal }}
                     />
                   )}
                   {!isActive(item.href) && (
                     <div
-                      className="absolute inset-0 scale-0 group-hover:scale-100 transition-transform origin-center rounded-lg"
-                      style={{ backgroundColor: COLORS.deepLeafGreen }}
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-lg"
+                      style={{ backgroundColor: COLORS.charcoal }}
                     />
                   )}
                 </Link>
@@ -252,8 +238,8 @@ export function SiteHeader() {
               variant="outline"
               className="border-2 hover:scale-105 transition-transform"
               style={{
-                borderColor: COLORS.deepLeafGreen,
-                color: COLORS.deepLeafGreen,
+                borderColor: COLORS.charcoal,
+                color: COLORS.charcoal,
                 backgroundColor: COLORS.pureWhite,
               }}
             >
@@ -269,7 +255,7 @@ export function SiteHeader() {
               asChild
               className="hover:scale-105 transition-transform"
               style={{
-                backgroundColor: COLORS.earthBlue,
+                backgroundColor: COLORS.charcoal,
                 color: COLORS.pureWhite,
               }}
             >
@@ -289,14 +275,14 @@ export function SiteHeader() {
             size="icon"
             className="lg:hidden hover:bg-white/10"
             onClick={() => setIsOpen(!isOpen)}
-            style={{ color: COLORS.deepLeafGreen }}
+            style={{ color: COLORS.charcoal }}
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </Button>
         </div>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* Mobile Navigation - UPDATED with white top and charcoal below */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -304,63 +290,81 @@ export function SiteHeader() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden border-t shadow-lg"
-            style={{
-              backgroundColor: COLORS.pureWhite,
-              borderColor: COLORS.lightBorder,
-            }}
+            className="lg:hidden shadow-lg"
           >
-            <div className="container mx-auto px-4 py-6">
-              <nav className="flex flex-col gap-1">
+            {/* Mobile Menu Content */}
+            <div
+              className="container mx-auto px-4 py-4"
+              style={{
+                backgroundColor: COLORS.charcoal,
+              }}
+            >
+              <nav className="flex flex-col space-y-1">
                 {/* Mobile Home Link */}
                 <Link
                   href="/"
                   className={cn(
-                    "block px-4 py-3 text-lg font-medium transition-all duration-300 rounded-lg",
+                    "block px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200",
                     isActive("/")
-                      ? "text-white"
-                      : "text-slate-700 hover:text-white"
+                      ? "text-white bg-white/20"
+                      : "text-white/90 hover:text-white hover:bg-white/10"
                   )}
                   onClick={() => setIsOpen(false)}
                 >
-                  <span className="relative z-10">Home</span>
-                  {isActive("/") && (
-                    <div
-                      className="absolute inset-0 rounded-lg"
-                      style={{ backgroundColor: COLORS.deepLeafGreen }}
-                    />
-                  )}
+                  <span className="relative">Home</span>
                 </Link>
 
-                {/* Mobile About Section */}
+                {/* Mobile About Dropdown */}
                 <div className="space-y-1">
-                  <div
-                    className="text-sm px-4 py-2 font-medium"
-                    style={{ color: COLORS.deepLeafGreen }}
+                  <button
+                    onClick={() => setIsMobileAboutOpen(!isMobileAboutOpen)}
+                    className={cn(
+                      "w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200",
+                      isAboutActive || isMobileAboutOpen
+                        ? "text-white bg-white/20"
+                        : "text-white/90 hover:text-white hover:bg-white/10"
+                    )}
                   >
-                    About
-                  </div>
-                  {aboutDropdownItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
+                    <span>About</span>
+                    <ChevronDown
                       className={cn(
-                        "block px-8 py-3 text-base font-medium transition-all duration-300 rounded-lg relative",
-                        isActive(item.href)
-                          ? "text-white"
-                          : "text-slate-700 hover:text-white"
+                        "h-5 w-5 transition-transform duration-200",
+                        isMobileAboutOpen && "rotate-180"
                       )}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <span className="relative z-10">{item.label}</span>
-                      {isActive(item.href) && (
-                        <div
-                          className="absolute inset-0 rounded-lg"
-                          style={{ backgroundColor: COLORS.deepLeafGreen }}
-                        />
-                      )}
-                    </Link>
-                  ))}
+                    />
+                  </button>
+
+                  {/* About Dropdown Items */}
+                  <AnimatePresence>
+                    {isMobileAboutOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="pl-6 space-y-1 overflow-hidden"
+                      >
+                        {aboutDropdownItems.map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className={cn(
+                              "block px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200",
+                              isActive(item.href)
+                                ? "text-white bg-white/20"
+                                : "text-white/80 hover:text-white hover:bg-white/10"
+                            )}
+                            onClick={() => {
+                              setIsOpen(false);
+                              setIsMobileAboutOpen(false);
+                            }}
+                          >
+                            <span className="relative">{item.label}</span>
+                          </Link>
+                        ))}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Other Mobile Navigation Items */}
@@ -371,35 +375,30 @@ export function SiteHeader() {
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "block px-4 py-3 text-lg font-medium transition-all duration-300 rounded-lg relative",
+                        "block px-4 py-3 text-base font-medium rounded-lg transition-colors duration-200",
                         isActive(item.href)
-                          ? "text-white"
-                          : "text-slate-700 hover:text-white"
+                          ? "text-white bg-white/20"
+                          : "text-white/90 hover:text-white hover:bg-white/10"
                       )}
                       onClick={() => setIsOpen(false)}
                     >
-                      <span className="relative z-10">{item.label}</span>
-                      {isActive(item.href) && (
-                        <div
-                          className="absolute inset-0 rounded-lg"
-                          style={{ backgroundColor: COLORS.deepLeafGreen }}
-                        />
-                      )}
+                      <span className="relative">{item.label}</span>
                     </Link>
                   ))}
 
                 {/* Mobile CTA Buttons */}
                 <div
-                  className="pt-6 space-y-3 border-t mt-3"
-                  style={{ borderColor: COLORS.lightBorder }}
+                  className="pt-4 mt-4 space-y-3 border-t"
+                  style={{ borderColor: "rgba(255, 255, 255, 0.2)" }}
                 >
                   <Button
                     asChild
-                    className="w-full border-2 hover:scale-105 transition-transform"
+                    variant="outline"
+                    className="w-full border-2 hover:bg-white/10"
                     style={{
-                      borderColor: COLORS.deepLeafGreen,
-                      color: COLORS.deepLeafGreen,
-                      backgroundColor: COLORS.pureWhite,
+                      borderColor: COLORS.pureWhite,
+                      color: COLORS.pureWhite,
+                      backgroundColor: "transparent",
                     }}
                     onClick={() => setIsOpen(false)}
                   >
@@ -413,9 +412,9 @@ export function SiteHeader() {
                   </Button>
                   <Button
                     asChild
-                    className="w-full hover:scale-105 transition-transform"
+                    className="w-full hover:opacity-90"
                     style={{
-                      backgroundColor: COLORS.earthBlue,
+                      backgroundColor: COLORS.charcoal,
                       color: COLORS.pureWhite,
                     }}
                     onClick={() => setIsOpen(false)}

@@ -5,6 +5,21 @@ import { Home, User, BookOpen, Phone, Heart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+// Color palette constants - matching SiteHeader
+const COLORS = {
+  leafGreen: "#2FB344",
+  deepLeafGreen: "#1F8A35",
+  earthBlue: "#1F6FDB",
+  oceanBlue: "#0B4FA8",
+  woodBrown: "#7A4A1E",
+  goldenStem: "#E3A008",
+  charcoal: "#1C1C1C",
+  mutedGray: "#6B7280",
+  softWhite: "#F4F7F5",
+  pureWhite: "#FFFFFF",
+  lightBorder: "#E5E7EB",
+};
+
 export function MobileBottomNav() {
   const pathname = usePathname();
 
@@ -23,9 +38,17 @@ export function MobileBottomNav() {
       <motion.div
         initial={{ y: 100 }}
         animate={{ y: 0 }}
+        transition={{ duration: 0.5 }}
         className="fixed bottom-0 left-0 right-0 z-40 lg:hidden"
       >
-        <div className="bg-black/90 border-t border-slate-800/50 px-4 py-2">
+        {/* Main navigation bar with white background */}
+        <div
+          className="px-4 py-3 border-t"
+          style={{
+            backgroundColor: COLORS.pureWhite,
+            borderColor: COLORS.lightBorder,
+          }}
+        >
           <div className="flex items-center justify-around max-w-md mx-auto">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -36,19 +59,42 @@ export function MobileBottomNav() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex flex-col items-center justify-center py-2 px-3 rounded-lg transition-all duration-300 relative",
-                    active
-                      ? "text-emerald-400"
-                      : "text-slate-400 hover:text-emerald-400"
+                    "flex flex-col items-center justify-center py-2 px-3 rounded-lg transition-all duration-200 relative group",
+                    active ? "text-white" : "text-slate-700 hover:text-white"
                   )}
                 >
-                  <div className="relative">
-                    <Icon className={cn("h-5 w-5 mb-1")} />
+                  {/* Background for active/hover state */}
+                  {active && (
+                    <motion.div
+                      layoutId="mobile-nav-active"
+                      className="absolute inset-0 rounded-lg"
+                      style={{ backgroundColor: COLORS.deepLeafGreen }}
+                      transition={{ type: "spring", bounce: 0.2 }}
+                    />
+                  )}
+
+                  {/* Hover background */}
+                  {!active && (
+                    <div
+                      className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                      style={{ backgroundColor: COLORS.deepLeafGreen }}
+                    />
+                  )}
+
+                  <div className="relative z-10">
+                    <Icon
+                      className={cn(
+                        "h-4 w-4 mb-1 transition-transform duration-200",
+                        active && "scale-110"
+                      )}
+                    />
                   </div>
                   <span
                     className={cn(
-                      "text-xs font-medium transition-all duration-300",
-                      active ? "text-emerald-400" : "text-slate-400"
+                      "text-xs font-medium transition-all duration-200 relative z-10",
+                      active
+                        ? "text-white"
+                        : "text-slate-700 group-hover:text-white"
                     )}
                   >
                     {item.label}
@@ -60,12 +106,12 @@ export function MobileBottomNav() {
         </div>
       </motion.div>
 
-      {/* Floating Donate Button */}
+      {/* Floating Donate Button - Updated with theme colors */}
       <motion.div
         initial={{ scale: 0, rotate: -180 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ delay: 0.5, type: "spring", bounce: 0.6 }}
-        className="fixed bottom-20 right-4 z-50 lg:hidden"
+        className="fixed bottom-21 right-4 z-39 lg:hidden"
       >
         <Link href="/donate">
           <motion.div
@@ -73,7 +119,7 @@ export function MobileBottomNav() {
             whileTap={{ scale: 0.95 }}
             className="relative group"
           >
-            {/* Animated Background */}
+            {/* Animated Background - using earthBlue gradient */}
             <motion.div
               animate={{
                 rotate: 360,
@@ -83,25 +129,41 @@ export function MobileBottomNav() {
                 repeat: Number.POSITIVE_INFINITY,
                 ease: "linear",
               }}
-              className="absolute inset-0 bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500 rounded-full blur-sm opacity-75"
+              className="absolute inset-0 rounded-full blur-sm opacity-75"
+              style={{
+                background: `linear-gradient(to right, ${COLORS.earthBlue}, ${COLORS.oceanBlue})`,
+              }}
             />
 
-            {/* Button */}
-            <div className="relative bg-gradient-to-r from-emerald-500 to-teal-500 p-2 rounded-full shadow-lg">
-              <Heart className="h-3 w-3 text-white" />
+            {/* Button with earthBlue color */}
+            <div
+              className="relative p-3 rounded-full shadow-lg"
+              style={{
+                background: `linear-gradient(to right, ${COLORS.earthBlue}, ${COLORS.oceanBlue})`,
+                boxShadow: `0 4px 12px rgba(${parseInt(
+                  COLORS.earthBlue.slice(1, 3),
+                  16
+                )}, ${parseInt(COLORS.earthBlue.slice(3, 5), 16)}, ${parseInt(
+                  COLORS.earthBlue.slice(5, 7),
+                  16
+                )}, 0.3)`,
+              }}
+            >
+              <Heart className="h-5 w-5 text-white" />
 
               {/* Pulse Animation */}
               <motion.div
                 animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.5, 0, 0.5],
+                  scale: [1, 1.4, 1],
+                  opacity: [0.4, 0, 0.4],
                 }}
                 transition={{
                   duration: 2,
                   repeat: Number.POSITIVE_INFINITY,
                   ease: "easeInOut",
                 }}
-                className="absolute inset-0 bg-emerald-400 rounded-full"
+                className="absolute inset-0 rounded-full"
+                style={{ backgroundColor: COLORS.earthBlue }}
               />
             </div>
 
@@ -111,10 +173,17 @@ export function MobileBottomNav() {
                 initial={{ opacity: 0, x: 10 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 10 }}
-                className="absolute right-full top-1/2 -translate-y-1/2 mr-3 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                className="absolute right-full top-1/2 -translate-y-1/2 mr-3 px-3 py-2 text-sm rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                style={{
+                  backgroundColor: COLORS.deepLeafGreen,
+                  color: COLORS.pureWhite,
+                }}
               >
                 Donate Now
-                <div className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent border-l-slate-800" />
+                <div
+                  className="absolute left-full top-1/2 -translate-y-1/2 border-4 border-transparent"
+                  style={{ borderLeftColor: COLORS.deepLeafGreen }}
+                />
               </motion.div>
             </AnimatePresence>
           </motion.div>
@@ -122,7 +191,7 @@ export function MobileBottomNav() {
       </motion.div>
 
       {/* Bottom Padding for Content */}
-      <div className="h-20 lg:hidden" />
+      <div className="h-24 lg:hidden" />
     </>
   );
 }

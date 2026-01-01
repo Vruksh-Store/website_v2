@@ -14,7 +14,6 @@ import {
   Users,
   CheckCircle,
   Star,
-  Sparkles,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -30,6 +29,20 @@ import { Badge } from "@/components/ui/badge";
 import { programContent } from "../../components/content/programContent";
 import { PageHeader } from "@/components/page-header";
 import Image1 from "../../images/SENSORY-WALK.jpg";
+
+// Color palette constants for consistency
+const COLORS = {
+  leafGreen: "#2FB344",
+  deepLeafGreen: "#1F8A35",
+  earthBlue: "#1F6FDB",
+  oceanBlue: "#0B4FA8",
+  woodBrown: "#7A4A1E",
+  goldenStem: "#E3A008",
+  charcoal: "#1C1C1C",
+  mutedGray: "#6B7280",
+  softWhite: "#F4F7F5",
+  pureWhite: "#FFFFFF",
+};
 
 export default function ProgramsPage() {
   const iconComponents = {
@@ -52,32 +65,44 @@ export default function ProgramsPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen overflow-hidden pt-10 md:pt-0">
+    <div className="min-h-screen bg-[#F4F7F5] overflow-hidden">
       {/* Hero Section */}
-      <section className="relative w-full py-20 md:py-32 lg:py-40 overflow-hidden bg-slate-800/10">
-        <div className="container relative px-4 md:px-6">
+      <section
+        className="relative pt-20  pb-16 sm:pb-20 overflow-hidden"
+        style={{ backgroundColor: COLORS.charcoal }}
+      >
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
             className="flex flex-col items-center text-center space-y-8"
           >
-            <div className="container px-4 md:px-6">
-              <PageHeader
-                heading="Empowering Every Child's Journey"
-                subheading={programContent.header.subheading}
-                gradient
-              />
-            </div>
+            <PageHeader
+              heading="Empowering Every Child's Journey"
+              subheading={programContent.header.subheading}
+              gradient={false}
+            />
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button className="btn-primary text-lg px-8 py-6 group">
+              <Button
+                className="text-lg px-8 py-6 group"
+                style={{
+                  backgroundColor: COLORS.leafGreen,
+                  color: COLORS.pureWhite,
+                }}
+              >
                 Explore Programs
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Button>
               <Button
                 variant="outline"
-                className="btn-secondary text-lg px-8 py-6"
+                className="text-lg px-8 py-6"
+                style={{
+                  borderColor: COLORS.pureWhite,
+                  color: COLORS.pureWhite,
+                  backgroundColor: "rgba(255, 255, 255, 0.1)",
+                }}
               >
                 Schedule Visit
               </Button>
@@ -87,25 +112,34 @@ export default function ProgramsPage() {
       </section>
 
       {/* Programs Grid */}
-      <section className="w-full py-20 md:py-24 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.softWhite }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-12 sm:mb-16"
           >
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl text-white mb-6">
+            <h2
+              className="text-3xl font-bold tracking-tight sm:text-4xl mb-4 sm:mb-6"
+              style={{ color: COLORS.deepLeafGreen }}
+            >
               Our Specialized Programs
             </h2>
-            <p className="text-xl text-slate-300 max-w-4xl mx-auto">
+            <p
+              className="text-lg sm:text-xl max-w-4xl mx-auto"
+              style={{ color: COLORS.mutedGray }}
+            >
               Each program is carefully designed to meet the unique needs of
               children at different stages of development
             </p>
           </motion.div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {programContent.programs.map((program, index) => {
               const IconComponent =
                 iconComponents[program.icon as keyof typeof iconComponents];
@@ -128,9 +162,12 @@ export default function ProgramsPage() {
       </section>
 
       {/* Approach Section */}
-      <section className="w-full py-20 md:py-24 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 items-center">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: `${COLORS.earthBlue}10` }}
+      >
+        <div className="container mx-auto px-4">
+          <div className="grid gap-8 lg:grid-cols-2 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -139,12 +176,18 @@ export default function ProgramsPage() {
               className="space-y-8"
             >
               <div className="space-y-6">
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl text-white">
-                  <span className="text-gradient">Holistic Approach</span>
+                <h2
+                  className="text-3xl font-bold tracking-tight sm:text-4xl"
+                  style={{ color: COLORS.deepLeafGreen }}
+                >
+                  Holistic Approach
                   <br />
                   to Special Education
                 </h2>
-                <p className="text-lg text-slate-300 leading-relaxed">
+                <p
+                  className="text-lg leading-relaxed"
+                  style={{ color: COLORS.mutedGray }}
+                >
                   {programContent.approach.description}
                 </p>
               </div>
@@ -157,19 +200,41 @@ export default function ProgramsPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    className="flex items-start gap-3 p-4 rounded-lg bg-slate-800/50 border border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300"
+                    className="flex items-start gap-3 p-4 rounded-lg border"
+                    style={{
+                      backgroundColor: COLORS.pureWhite,
+                      borderColor: "#E5E7EB",
+                    }}
                   >
-                    <div className="p-2 rounded-full bg-emerald-500/20">
-                      <Star className="h-4 w-4 text-emerald-400" />
+                    <div
+                      className="p-2 rounded-full"
+                      style={{
+                        backgroundColor: `${COLORS.leafGreen}20`,
+                      }}
+                    >
+                      <Star
+                        className="h-4 w-4"
+                        style={{ color: COLORS.leafGreen }}
+                      />
                     </div>
-                    <span className="text-sm font-medium text-slate-300 leading-relaxed">
+                    <span
+                      className="text-sm font-medium leading-relaxed"
+                      style={{ color: COLORS.mutedGray }}
+                    >
                       {feature}
                     </span>
                   </motion.div>
                 ))}
               </div>
 
-              <Button asChild className="btn-primary text-lg px-8 py-6">
+              <Button
+                asChild
+                className="text-lg px-8 py-6 group"
+                style={{
+                  backgroundColor: COLORS.leafGreen,
+                  color: COLORS.pureWhite,
+                }}
+              >
                 <Link href={programContent.approach.cta.link}>
                   {programContent.approach.cta.text}
                   <ArrowRight className="ml-2 h-5 w-5" />
@@ -184,7 +249,10 @@ export default function ProgramsPage() {
               viewport={{ once: true }}
               className="relative"
             >
-              <div className="relative rounded-3xl overflow-hidden border border-slate-700/50">
+              <div
+                className="relative rounded-3xl overflow-hidden shadow-xl"
+                style={{ border: `1px solid ${COLORS.mutedGray}20` }}
+              >
                 <Image
                   src={Image1 || "/placeholder.svg"}
                   alt={programContent.approach.image.alt}
@@ -199,19 +267,28 @@ export default function ProgramsPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="w-full py-20 md:py-24 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.charcoal }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="text-center mb-12 sm:mb-16"
           >
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl text-white mb-4">
+            <h2
+              className="text-3xl font-bold tracking-tight sm:text-4xl mb-4"
+              style={{ color: COLORS.pureWhite }}
+            >
               {programContent.faqs.title}
             </h2>
-            <p className="text-lg text-slate-300 max-w-3xl mx-auto">
+            <p
+              className="text-lg max-w-3xl mx-auto"
+              style={{ color: COLORS.softWhite }}
+            >
               Find answers to the most frequently asked questions about our
               programs
             </p>
@@ -226,11 +303,25 @@ export default function ProgramsPage() {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <Card className="p-6 bg-black/70 border-slate-700/50 card-hover group h-full hover:border-emerald-500/50 transition-all duration-300">
-                  <h3 className="text-lg font-semibold mb-3 text-emerald-400">
+                <Card
+                  className="p-6 border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
+                  <h3
+                    className="text-lg font-semibold mb-3"
+                    style={{ color: COLORS.leafGreen }}
+                  >
                     {faq.question}
                   </h3>
-                  <p className="text-slate-300 leading-relaxed">{faq.answer}</p>
+                  <p
+                    className="leading-relaxed"
+                    style={{ color: COLORS.mutedGray }}
+                  >
+                    {faq.answer}
+                  </p>
                 </Card>
               </motion.div>
             ))}
@@ -243,10 +334,17 @@ export default function ProgramsPage() {
             viewport={{ once: true }}
             className="text-center mt-12"
           >
-            <p className="text-lg text-slate-300 mb-6">
+            <p className="text-lg mb-6" style={{ color: COLORS.softWhite }}>
               {programContent.faqs.cta.text}
             </p>
-            <Button asChild className="btn-primary text-lg px-8 py-6">
+            <Button
+              asChild
+              className="text-lg px-8 py-6 group"
+              style={{
+                backgroundColor: COLORS.leafGreen,
+                color: COLORS.pureWhite,
+              }}
+            >
               <Link href={programContent.faqs.cta.link}>
                 {programContent.faqs.cta.buttonText}
                 <ArrowRight className="ml-2 h-5 w-5" />
@@ -281,7 +379,13 @@ function ProgramCard({
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, delay: index * 0.2 }}
     >
-      <Card className="group overflow-hidden bg-black/90 card-hover h-full hover:border-emerald-500/50 transition-all duration-300">
+      <Card
+        className="group overflow-hidden h-full border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
+        style={{
+          backgroundColor: COLORS.pureWhite,
+          borderColor: "#E5E7EB",
+        }}
+      >
         <div className="relative overflow-hidden">
           <Image
             src={program.image || "/placeholder.svg"}
@@ -290,24 +394,45 @@ function ProgramCard({
             height={300}
             className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" />
           <div className="absolute top-4 right-4">
-            <Badge className="bg-emerald-500 hover:bg-emerald-600 text-white border-0">
+            <Badge
+              className="border-0"
+              style={{
+                backgroundColor: COLORS.leafGreen,
+                color: COLORS.pureWhite,
+              }}
+            >
               {program.ageRange}
             </Badge>
           </div>
           <div className="absolute bottom-4 left-4">
-            <div className="p-3 rounded-full bg-slate-800/90 backdrop-blur-sm border border-slate-700/50">
-              <IconComponent className="h-6 w-6 text-emerald-400" />
+            <div
+              className="p-3 rounded-full backdrop-blur-sm border"
+              style={{
+                backgroundColor: "rgba(255, 255, 255, 0.9)",
+                borderColor: `${COLORS.mutedGray}20`,
+              }}
+            >
+              <IconComponent
+                className="h-6 w-6"
+                style={{ color: COLORS.leafGreen }}
+              />
             </div>
           </div>
         </div>
 
         <CardHeader className="pb-4">
-          <CardTitle className="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors duration-300">
+          <CardTitle
+            className="text-xl font-bold group-hover:underline transition-colors duration-300"
+            style={{ color: COLORS.deepLeafGreen }}
+          >
             {program.title}
           </CardTitle>
-          <CardDescription className="text-slate-300 leading-relaxed">
+          <CardDescription
+            className="leading-relaxed"
+            style={{ color: COLORS.mutedGray }}
+          >
             {program.description}
           </CardDescription>
         </CardHeader>
@@ -316,8 +441,14 @@ function ProgramCard({
           <div className="space-y-3">
             {program.features.slice(0, 3).map((feature: string, i: number) => (
               <div key={i} className="flex items-start gap-3">
-                <CheckCircle className="h-5 w-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                <span className="text-sm text-slate-300 leading-relaxed">
+                <CheckCircle
+                  className="h-5 w-5 mt-0.5 flex-shrink-0"
+                  style={{ color: COLORS.leafGreen }}
+                />
+                <span
+                  className="text-sm leading-relaxed"
+                  style={{ color: COLORS.mutedGray }}
+                >
                   {feature}
                 </span>
               </div>
@@ -326,7 +457,14 @@ function ProgramCard({
         </CardContent>
 
         <CardFooter className="pt-6">
-          <Button asChild className="w-full btn-primary group/btn">
+          <Button
+            asChild
+            className="w-full group/btn"
+            style={{
+              backgroundColor: COLORS.leafGreen,
+              color: COLORS.pureWhite,
+            }}
+          >
             <Link href={`/programs/${slug}`}>
               Learn More
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />

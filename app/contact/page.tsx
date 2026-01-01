@@ -162,8 +162,8 @@ export default function ContactPage() {
       {/* HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative pt-20 sm:pt-32 pb-16 sm:pb-20 overflow-hidden"
-        style={{ backgroundColor: COLORS.deepLeafGreen }}
+        className="relative pt-20  pb-16 sm:pb-20 overflow-hidden"
+        style={{ backgroundColor: COLORS.charcoal }}
       >
         <div className="container mx-auto px-4 relative z-10">
           <motion.div

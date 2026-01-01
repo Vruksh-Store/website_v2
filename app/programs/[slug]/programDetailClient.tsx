@@ -34,6 +34,20 @@ import {
 } from "@/components/ui/dialog";
 import { programDetailsContent } from "../../../components/content/otherProgramContent";
 
+// Color palette constants for consistency
+const COLORS = {
+  leafGreen: "#2FB344",
+  deepLeafGreen: "#1F8A35",
+  earthBlue: "#1F6FDB",
+  oceanBlue: "#0B4FA8",
+  woodBrown: "#7A4A1E",
+  goldenStem: "#E3A008",
+  charcoal: "#1C1C1C",
+  mutedGray: "#6B7280",
+  softWhite: "#F4F7F5",
+  pureWhite: "#FFFFFF",
+};
+
 interface ProgramDetailClientProps {
   slug: string;
 }
@@ -44,6 +58,7 @@ interface TherapyModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
+
 const TherapyModal = ({
   title,
   content,
@@ -52,9 +67,18 @@ const TherapyModal = ({
 }: TherapyModalProps) => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="z-[9999] max-w-[95vw] sm:max-w-[525px] w-full mx-2 bg-slate-800 border border-slate-700 rounded-lg sm:rounded-xl shadow-lg">
+      <DialogContent
+        className="z-[9999] max-w-[95vw] sm:max-w-[525px] w-full mx-2 rounded-lg sm:rounded-xl shadow-xl"
+        style={{
+          backgroundColor: COLORS.pureWhite,
+          borderColor: "#E5E7EB",
+        }}
+      >
         <DialogHeader className="relative">
-          <DialogTitle className="text-xl sm:text-2xl text-white pr-10">
+          <DialogTitle
+            className="text-xl sm:text-2xl pr-10"
+            style={{ color: COLORS.deepLeafGreen }}
+          >
             {title}
           </DialogTitle>
         </DialogHeader>
@@ -64,7 +88,8 @@ const TherapyModal = ({
             {content.map((paragraph, index) => (
               <p
                 key={index}
-                className="text-sm sm:text-base text-slate-300 leading-relaxed"
+                className="text-sm sm:text-base leading-relaxed"
+                style={{ color: COLORS.mutedGray }}
               >
                 {paragraph}
               </p>
@@ -72,10 +97,18 @@ const TherapyModal = ({
           </div>
         </div>
 
-        <div className="flex justify-end pt-4 border-t border-slate-700">
+        <div
+          className="flex justify-end pt-4 border-t"
+          style={{ borderColor: `${COLORS.mutedGray}30` }}
+        >
           <Button
             onClick={onClose}
-            className="btn-secondary text-sm sm:text-base"
+            className="text-sm sm:text-base"
+            style={{
+              borderColor: COLORS.deepLeafGreen,
+              color: COLORS.deepLeafGreen,
+              backgroundColor: COLORS.pureWhite,
+            }}
           >
             Close
           </Button>
@@ -132,10 +165,13 @@ export default function ProgramDetailClient({
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-800/10 overflow-hidden pt-10 md:pt-0">
+    <div className="min-h-screen bg-[#F4F7F5] overflow-hidden">
       {/* Hero Section */}
-      <section className="relative w-full py-20 md:py-32 overflow-hidden bg-slate-800/10">
-        <div className="container px-4 md:px-6">
+      <section
+        className="relative pt-20  pb-16 sm:pb-20 overflow-hidden"
+        style={{ backgroundColor: COLORS.charcoal }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
@@ -144,21 +180,35 @@ export default function ProgramDetailClient({
           >
             <Link
               href="/programs"
-              className="flex items-center text-emerald-400 mb-6 hover:text-emerald-300 transition-colors group"
+              className="flex items-center mb-6 hover:underline transition-colors group"
+              style={{ color: COLORS.pureWhite }}
             >
               <ArrowLeft className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1" />
               {programDetailsContent.common.backButton}
             </Link>
 
-            <Badge className="mb-4 bg-emerald-500/20 text-emerald-400 border-emerald-500/30">
+            <Badge
+              className="mb-4"
+              style={{
+                backgroundColor: "transparent",
+                color: COLORS.pureWhite,
+                borderColor: `${COLORS.pureWhite}30`,
+              }}
+            >
               {program.ageRange}
             </Badge>
 
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-white mb-6">
+            <h1
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 sm:mb-6"
+              style={{ color: COLORS.pureWhite }}
+            >
               {program.title}
             </h1>
 
-            <p className="text-xl text-slate-300 max-w-4xl mx-auto leading-relaxed">
+            <p
+              className="text-lg sm:text-xl max-w-4xl mx-auto leading-relaxed"
+              style={{ color: "rgba(255, 255, 255, 0.9)" }}
+            >
               {program.longDescription}
             </p>
           </motion.div>
@@ -167,43 +217,74 @@ export default function ProgramDetailClient({
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative mt-8 rounded-3xl overflow-hidden border border-slate-700/50"
+            className="relative mt-8 rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl"
+            style={{ border: `1px solid ${COLORS.mutedGray}20` }}
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/20 to-blue-500/20"></div>
+            <div
+              className="absolute inset-0"
+              style={{ backgroundColor: `${COLORS.leafGreen}10` }}
+            ></div>
             <Image
               src={program.image || "/placeholder.svg"}
               alt={program.title}
               width={1200}
               height={600}
-              className="w-full h-[300px] md:h-[500px] object-cover"
+              className="w-full h-[250px] sm:h-[300px] md:h-[500px] object-cover"
             />
           </motion.div>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="w-full py-20 md:py-24 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
-          <div className="grid gap-10 lg:grid-cols-3">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.softWhite }}
+      >
+        <div className="container mx-auto px-4">
+          <div className="grid gap-8 lg:grid-cols-3">
             {/* Main Content Area */}
             <div className="lg:col-span-2">
               <Tabs defaultValue="overview" className="w-full">
-                <TabsList className="grid w-full grid-cols-3 bg-black/90 border border-slate-700/50">
+                <TabsList
+                  className="grid w-full grid-cols-3 border"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <TabsTrigger
                     value="overview"
-                    className="data-[state=active]:bg-emerald-500 data-[state=active]:text-white text-slate-300"
+                    style={{
+                      backgroundColor: "transparent",
+                      color: COLORS.mutedGray,
+                    }}
+                    className="data-[state=active]:text-white"
+                    data-state-active-background-color={COLORS.deepLeafGreen}
+                    data-state-active-color={COLORS.pureWhite}
                   >
                     {programDetailsContent.common.tabs.overview}
                   </TabsTrigger>
                   <TabsTrigger
                     value="curriculum"
-                    className="data-[state=active]:bg-emerald-500 data-[state=active]:text-white text-slate-300"
+                    style={{
+                      backgroundColor: "transparent",
+                      color: COLORS.mutedGray,
+                    }}
+                    className="data-[state=active]:text-white"
+                    data-state-active-background-color={COLORS.deepLeafGreen}
+                    data-state-active-color={COLORS.pureWhite}
                   >
                     {programDetailsContent.common.tabs.curriculum}
                   </TabsTrigger>
                   <TabsTrigger
                     value="testimonials"
-                    className="data-[state=active]:bg-emerald-500 data-[state=active]:text-white text-slate-300"
+                    style={{
+                      backgroundColor: "transparent",
+                      color: COLORS.mutedGray,
+                    }}
+                    className="data-[state=active]:text-white"
+                    data-state-active-background-color={COLORS.deepLeafGreen}
+                    data-state-active-color={COLORS.pureWhite}
                   >
                     {programDetailsContent.common.tabs.testimonials}
                   </TabsTrigger>
@@ -217,7 +298,10 @@ export default function ProgramDetailClient({
                     transition={{ duration: 0.6 }}
                     viewport={{ once: true }}
                   >
-                    <h3 className="text-2xl font-bold mb-6 text-white">
+                    <h3
+                      className="text-2xl font-bold mb-6"
+                      style={{ color: COLORS.deepLeafGreen }}
+                    >
                       {programDetailsContent.common.programFeatures}
                     </h3>
                     <div className="grid gap-4 sm:grid-cols-2">
@@ -228,10 +312,20 @@ export default function ProgramDetailClient({
                           whileInView={{ opacity: 1, x: 0 }}
                           transition={{ duration: 0.5, delay: index * 0.1 }}
                           viewport={{ once: true }}
-                          className="flex items-start gap-3 p-4 rounded-lg bg-black/90 border border-slate-700/50 card-hover"
+                          className="flex items-start gap-3 p-4 rounded-lg border"
+                          style={{
+                            backgroundColor: COLORS.pureWhite,
+                            borderColor: "#E5E7EB",
+                          }}
                         >
-                          <CheckCircle className="h-5 w-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                          <span className="text-slate-300 leading-relaxed">
+                          <CheckCircle
+                            className="h-5 w-5 mt-0.5 flex-shrink-0"
+                            style={{ color: COLORS.leafGreen }}
+                          />
+                          <span
+                            className="leading-relaxed"
+                            style={{ color: COLORS.mutedGray }}
+                          >
                             {feature}
                           </span>
                         </motion.div>
@@ -245,37 +339,71 @@ export default function ProgramDetailClient({
                     transition={{ duration: 0.6, delay: 0.2 }}
                     viewport={{ once: true }}
                   >
-                    <h3 className="text-2xl font-bold mb-6 text-white">
+                    <h3
+                      className="text-2xl font-bold mb-6"
+                      style={{ color: COLORS.deepLeafGreen }}
+                    >
                       {programDetailsContent.common.schedule}
                     </h3>
                     <div className="space-y-4">
                       {program.schedule.map((item, index) => (
                         <Card
                           key={index}
-                          className="bg-black/90 border-slate-700/50 card-hover"
+                          className="border shadow-lg"
+                          style={{
+                            backgroundColor: COLORS.pureWhite,
+                            borderColor: "#E5E7EB",
+                          }}
                         >
                           <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center gap-4">
                             <div className="flex items-center gap-3 sm:w-1/3">
-                              <div className="p-2 rounded-full bg-emerald-500/20">
-                                <Calendar className="h-5 w-5 text-emerald-400" />
+                              <div
+                                className="p-2 rounded-full"
+                                style={{
+                                  backgroundColor: `${COLORS.leafGreen}20`,
+                                }}
+                              >
+                                <Calendar
+                                  className="h-5 w-5"
+                                  style={{ color: COLORS.leafGreen }}
+                                />
                               </div>
-                              <span className="font-medium text-white">
+                              <span
+                                className="font-medium"
+                                style={{ color: COLORS.charcoal }}
+                              >
                                 {item.day}
                               </span>
                             </div>
                             <div className="flex items-center gap-3 sm:w-1/3">
-                              <div className="p-2 rounded-full bg-emerald-500/20">
-                                <Clock className="h-5 w-5 text-emerald-400" />
+                              <div
+                                className="p-2 rounded-full"
+                                style={{
+                                  backgroundColor: `${COLORS.leafGreen}20`,
+                                }}
+                              >
+                                <Clock
+                                  className="h-5 w-5"
+                                  style={{ color: COLORS.leafGreen }}
+                                />
                               </div>
-                              <span className="text-slate-300">
+                              <span style={{ color: COLORS.mutedGray }}>
                                 {item.time}
                               </span>
                             </div>
                             <div className="flex items-center gap-3 sm:w-1/3">
-                              <div className="p-2 rounded-full bg-emerald-500/20">
-                                <MapPin className="h-5 w-5 text-emerald-400" />
+                              <div
+                                className="p-2 rounded-full"
+                                style={{
+                                  backgroundColor: `${COLORS.leafGreen}20`,
+                                }}
+                              >
+                                <MapPin
+                                  className="h-5 w-5"
+                                  style={{ color: COLORS.leafGreen }}
+                                />
                               </div>
-                              <span className="text-slate-300">
+                              <span style={{ color: COLORS.mutedGray }}>
                                 {item.location}
                               </span>
                             </div>
@@ -292,7 +420,14 @@ export default function ProgramDetailClient({
                     viewport={{ once: true }}
                     className="pt-4"
                   >
-                    <Button asChild className="text-lg px-8 py-6 group">
+                    <Button
+                      asChild
+                      className="text-lg px-8 py-6 group"
+                      style={{
+                        backgroundColor: COLORS.leafGreen,
+                        color: COLORS.pureWhite,
+                      }}
+                    >
                       <Link href="/contact">
                         {programDetailsContent.common.enrollButton}
                         <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -312,7 +447,13 @@ export default function ProgramDetailClient({
                         transition={{ duration: 0.6, delay: index * 0.1 }}
                         viewport={{ once: true }}
                       >
-                        <Card className="bg-black/90 border-slate-700/50 card-hover group">
+                        <Card
+                          className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
+                          style={{
+                            backgroundColor: COLORS.pureWhite,
+                            borderColor: "#E5E7EB",
+                          }}
+                        >
                           <CardContent
                             className="p-6 cursor-pointer"
                             onClick={() => {
@@ -331,17 +472,34 @@ export default function ProgramDetailClient({
                             }}
                           >
                             <div className="flex items-start gap-4">
-                              <div className="p-3 rounded-full bg-emerald-500/20 group-hover:bg-emerald-500/30 transition-colors">
-                                <Star className="h-6 w-6 text-emerald-400" />
+                              <div
+                                className="p-3 rounded-full"
+                                style={{
+                                  backgroundColor: `${COLORS.leafGreen}20`,
+                                }}
+                              >
+                                <Star
+                                  className="h-6 w-6"
+                                  style={{ color: COLORS.leafGreen }}
+                                />
                               </div>
                               <div className="flex-1">
-                                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-emerald-400 transition-colors">
+                                <h3
+                                  className="text-xl font-bold mb-3 hover:underline transition-colors"
+                                  style={{ color: COLORS.deepLeafGreen }}
+                                >
                                   {item.title}
                                 </h3>
-                                <p className="text-slate-300 leading-relaxed">
+                                <p
+                                  className="leading-relaxed"
+                                  style={{ color: COLORS.mutedGray }}
+                                >
                                   {item.description}
                                 </p>
-                                <button className="mt-3 text-emerald-400 hover:text-emerald-300 text-sm font-medium flex items-center">
+                                <button
+                                  className="mt-3 text-sm font-medium flex items-center"
+                                  style={{ color: COLORS.leafGreen }}
+                                >
                                   Learn more{" "}
                                   <ArrowRight className="ml-1 h-4 w-4" />
                                 </button>
@@ -362,7 +520,11 @@ export default function ProgramDetailClient({
                   >
                     <Button
                       asChild
-                      className="btn-primary text-lg px-8 py-6 group"
+                      className="text-lg px-8 py-6 group"
+                      style={{
+                        backgroundColor: COLORS.leafGreen,
+                        color: COLORS.pureWhite,
+                      }}
                     >
                       <Link href="/contact">
                         {programDetailsContent.common.requestButton}
@@ -383,33 +545,51 @@ export default function ProgramDetailClient({
                         transition={{ duration: 0.6, delay: index * 0.2 }}
                         viewport={{ once: true }}
                       >
-                        <Card className="bg-black/90 border-slate-700/50 card-hover">
-                          <CardContent className="p-8">
+                        <Card
+                          className="border shadow-lg"
+                          style={{
+                            backgroundColor: COLORS.pureWhite,
+                            borderColor: "#E5E7EB",
+                          }}
+                        >
+                          <CardContent className="p-6 sm:p-8">
                             <div className="flex flex-col space-y-6">
                               <div className="flex-1">
                                 <div className="mb-4">
                                   <svg
-                                    className="h-8 w-8 text-emerald-400/60"
+                                    className="h-8 w-8"
                                     xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24"
                                     fill="currentColor"
+                                    style={{ color: `${COLORS.leafGreen}60` }}
                                   >
                                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z" />
                                   </svg>
                                 </div>
-                                <p className="text-lg italic text-slate-300 leading-relaxed mb-6">
+                                <p
+                                  className="text-lg italic leading-relaxed mb-6"
+                                  style={{ color: COLORS.mutedGray }}
+                                >
                                   "{testimonial.quote}"
                                 </p>
                               </div>
                               <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 flex items-center justify-center">
+                                <div
+                                  className="w-12 h-12 rounded-full flex items-center justify-center"
+                                  style={{
+                                    background: `linear-gradient(to right, ${COLORS.leafGreen}, ${COLORS.deepLeafGreen})`,
+                                  }}
+                                >
                                   <Users className="h-6 w-6 text-white" />
                                 </div>
                                 <div>
-                                  <p className="font-semibold text-white">
+                                  <p
+                                    className="font-semibold"
+                                    style={{ color: COLORS.charcoal }}
+                                  >
                                     {testimonial.author}
                                   </p>
-                                  <p className="text-sm text-emerald-400">
+                                  <p style={{ color: COLORS.leafGreen }}>
                                     Parent
                                   </p>
                                 </div>
@@ -433,19 +613,38 @@ export default function ProgramDetailClient({
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card className="bg-black/90 border-emerald-500/30 border-2 card-hover">
+                <Card
+                  className="border-2 shadow-lg"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: COLORS.leafGreen,
+                  }}
+                >
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-4 text-white">
+                    <h3
+                      className="text-xl font-bold mb-4"
+                      style={{ color: COLORS.deepLeafGreen }}
+                    >
                       {programDetailsContent.common.interestCard.title}
                     </h3>
-                    <p className="text-slate-300 mb-6 leading-relaxed">
+                    <p
+                      className="mb-6 leading-relaxed"
+                      style={{ color: COLORS.mutedGray }}
+                    >
                       {programDetailsContent.common.interestCard.description.replace(
                         "{programTitle}",
                         program.title
                       )}
                     </p>
                     <div className="space-y-3">
-                      <Button asChild className="w-full btn-primary">
+                      <Button
+                        asChild
+                        className="w-full"
+                        style={{
+                          backgroundColor: COLORS.leafGreen,
+                          color: COLORS.pureWhite,
+                        }}
+                      >
                         <Link href="/contact">
                           <Calendar className="w-4 h-4 mr-2" />
                           {
@@ -457,7 +656,12 @@ export default function ProgramDetailClient({
                       <Button
                         asChild
                         variant="outline"
-                        className="w-full btn-secondary"
+                        className="w-full"
+                        style={{
+                          borderColor: COLORS.deepLeafGreen,
+                          color: COLORS.deepLeafGreen,
+                          backgroundColor: COLORS.pureWhite,
+                        }}
                       >
                         <Link href="/contact">
                           <Mail className="w-4 h-4 mr-2" />
@@ -476,9 +680,18 @@ export default function ProgramDetailClient({
                 transition={{ duration: 0.6, delay: 0.2 }}
                 viewport={{ once: true }}
               >
-                <Card className="bg-black/90 border-slate-700/50 card-hover">
+                <Card
+                  className="border shadow-lg"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-4 text-white">
+                    <h3
+                      className="text-xl font-bold mb-4"
+                      style={{ color: COLORS.deepLeafGreen }}
+                    >
                       {programDetailsContent.common.relatedPrograms}
                     </h3>
                     <div className="space-y-4">
@@ -489,16 +702,40 @@ export default function ProgramDetailClient({
                           <Link
                             key={programSlug}
                             href={`/programs/${programSlug}`}
-                            className="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700/50 transition-colors group"
+                            className="flex items-center gap-3 p-3 rounded-lg transition-colors group"
+                            style={{
+                              backgroundColor: "transparent",
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.backgroundColor = `${COLORS.leafGreen}10`;
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.backgroundColor =
+                                "transparent";
+                            }}
                           >
-                            <div className="p-2 rounded-full bg-emerald-500/20 group-hover:bg-emerald-500/30 transition-colors">
-                              <ArrowRight className="h-4 w-4 text-emerald-400" />
+                            <div
+                              className="p-2 rounded-full"
+                              style={{
+                                backgroundColor: `${COLORS.leafGreen}20`,
+                              }}
+                            >
+                              <ArrowRight
+                                className="h-4 w-4"
+                                style={{ color: COLORS.leafGreen }}
+                              />
                             </div>
                             <div>
-                              <h4 className="font-medium text-white group-hover:text-emerald-400 transition-colors">
+                              <h4
+                                className="font-medium group-hover:underline transition-colors"
+                                style={{ color: COLORS.deepLeafGreen }}
+                              >
                                 {relatedProgram.title}
                               </h4>
-                              <p className="text-xs text-slate-400">
+                              <p
+                                className="text-xs"
+                                style={{ color: COLORS.mutedGray }}
+                              >
                                 {relatedProgram.ageRange}
                               </p>
                             </div>
@@ -516,9 +753,18 @@ export default function ProgramDetailClient({
                 transition={{ duration: 0.6, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                <Card className="bg-black/90 card-hover">
+                <Card
+                  className="shadow-lg"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <CardContent className="p-6">
-                    <h3 className="text-xl font-bold mb-4 text-white">
+                    <h3
+                      className="text-xl font-bold mb-4"
+                      style={{ color: COLORS.deepLeafGreen }}
+                    >
                       {programDetailsContent.common.resources.title}
                     </h3>
                     <div className="space-y-3">
@@ -527,9 +773,17 @@ export default function ProgramDetailClient({
                           <Button
                             key={index}
                             variant="outline"
-                            className="w-full justify-start btn-secondary group"
+                            className="w-full justify-start group"
+                            style={{
+                              borderColor: "#E5E7EB",
+                              color: COLORS.mutedGray,
+                              backgroundColor: COLORS.pureWhite,
+                            }}
                           >
-                            <Download className="w-4 h-4 mr-2 group-hover:translate-y-0.5 transition-transform" />
+                            <Download
+                              className="w-4 h-4 mr-2 group-hover:translate-y-0.5 transition-transform"
+                              style={{ color: COLORS.leafGreen }}
+                            />
                             {item.name}
                           </Button>
                         )
@@ -544,8 +798,11 @@ export default function ProgramDetailClient({
       </section>
 
       {/* CTA Section */}
-      <section className="w-full py-20 md:py-24 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: `${COLORS.charcoal}` }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -553,14 +810,27 @@ export default function ProgramDetailClient({
             viewport={{ once: true }}
             className="flex flex-col items-center text-center"
           >
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4 text-white">
+            <h2
+              className="text-3xl font-bold tracking-tight sm:text-4xl mb-4"
+              style={{ color: COLORS.pureWhite }}
+            >
               {programDetailsContent.common.ctaSection.title}
             </h2>
-            <p className="text-slate-300 max-w-3xl mb-8 text-lg leading-relaxed">
+            <p
+              className="max-w-3xl mb-8 text-lg leading-relaxed"
+              style={{ color: COLORS.softWhite }}
+            >
               {programDetailsContent.common.ctaSection.description}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button asChild className="btn-primary text-lg px-8 py-6 group">
+              <Button
+                asChild
+                className="text-lg px-8 py-6 group"
+                style={{
+                  backgroundColor: COLORS.leafGreen,
+                  color: COLORS.pureWhite,
+                }}
+              >
                 <Link href="/contact">
                   {programDetailsContent.common.ctaSection.applyButton}
                 </Link>
@@ -568,7 +838,12 @@ export default function ProgramDetailClient({
               <Button
                 asChild
                 variant="outline"
-                className="btn-secondary text-lg px-8 py-6"
+                className="text-lg px-8 py-6"
+                style={{
+                  borderColor: COLORS.deepLeafGreen,
+                  color: COLORS.deepLeafGreen,
+                  backgroundColor: COLORS.pureWhite,
+                }}
               >
                 <Link href="/contact">
                   <Phone className="w-5 h-5 mr-2" />

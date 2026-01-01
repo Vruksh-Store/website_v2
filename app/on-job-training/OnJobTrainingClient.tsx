@@ -11,22 +11,28 @@ import {
   BarChart3,
   DollarSign,
   Users,
-  CheckCircle2,
-  Target,
-  GraduationCap,
-  Search,
-  Calculator,
   MessageSquare,
   Award,
-  TrendingUp,
-  Heart,
-  Building,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 import Image1 from "../../images/DSC06050.jpg";
 import Image2 from "../../images/DSC06051.jpg";
 import Image3 from "../../images/DSC06052.jpg";
+
+// Color palette constants for consistency
+const COLORS = {
+  leafGreen: "#2FB344",
+  deepLeafGreen: "#1F8A35",
+  earthBlue: "#1F6FDB",
+  oceanBlue: "#0B4FA8",
+  woodBrown: "#7A4A1E",
+  goldenStem: "#E3A008",
+  charcoal: "#1C1C1C",
+  mutedGray: "#6B7280",
+  softWhite: "#F4F7F5",
+  pureWhite: "#FFFFFF",
+};
 
 /* --------------------------- FULLSCREEN MODAL --------------------------- */
 function ImageModal({
@@ -103,7 +109,10 @@ function ImageCarousel({
       {/* Left */}
       <button
         onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 px-3 py-2 rounded-full text-white hover:bg-black/60"
+        className="absolute left-4 top-1/2 -translate-y-1/2 px-3 py-2 rounded-full text-white hover:bg-white/20 transition-colors"
+        style={{
+          backgroundColor: "rgba(0, 0, 0, 0.4)",
+        }}
       >
         ‹
       </button>
@@ -111,7 +120,10 @@ function ImageCarousel({
       {/* Right */}
       <button
         onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 px-3 py-2 rounded-full text-white hover:bg-black/60"
+        className="absolute right-4 top-1/2 -translate-y-1/2 px-3 py-2 rounded-full text-white hover:bg-white/20 transition-colors"
+        style={{
+          backgroundColor: "rgba(0, 0, 0, 0.4)",
+        }}
       >
         ›
       </button>
@@ -149,42 +161,36 @@ export default function OnJobTrainingClient() {
       title: "Weighing & Packing",
       description:
         "Pre-vocational students are trained to do weighing and packing of groceries (Example – Rice, Toor dhal, Urad Dhal) in Retail packs (1Kg pack).",
-      color: "emerald",
     },
     {
       icon: <Layers className="h-6 w-6" />,
       title: "Brand Identification",
       description:
         "Students are trained to identify the different brands of products.",
-      color: "blue",
     },
     {
       icon: <ShoppingCart className="h-6 w-6" />,
       title: "Shelf Management",
       description:
         "Students are trained to pick the groceries off the shelf when a list is given.",
-      color: "purple",
     },
     {
       icon: <BarChart3 className="h-6 w-6" />,
       title: "Data Entry & Pricing",
       description:
         "Students are trained to enter the list in Excel along with their MRPs to find the total value.",
-      color: "amber",
     },
     {
       icon: <DollarSign className="h-6 w-6" />,
       title: "Money Skills",
       description:
         "Students are trained to know the value of money to improve their knowledge in money skills.",
-      color: "cyan",
     },
     {
       icon: <MessageSquare className="h-6 w-6" />,
       title: "Communication Skills",
       description:
         "Students are trained to role play to improve their communication ability.",
-      color: "rose",
     },
   ];
 
@@ -194,14 +200,12 @@ export default function OnJobTrainingClient() {
       title: "Students Employed",
       value: "3",
       description: "Students were employed in this project",
-      color: "emerald",
     },
     {
       icon: <Award className="h-6 w-6" />,
       title: "Training Efficiency",
       value: "90%",
       description: "Completed training program with 90% efficiency",
-      color: "blue",
     },
     {
       icon: <DollarSign className="h-6 w-6" />,
@@ -209,15 +213,17 @@ export default function OnJobTrainingClient() {
       value: "100%",
       description:
         "Happy to share that they are receiving monthly remuneration",
-      color: "amber",
     },
   ];
 
   return (
-    <div className="min-h-screen overflow-hidden pt-10 md:pt-0">
+    <div className="min-h-screen bg-[#F4F7F5] overflow-hidden">
       {/* HERO SECTION */}
-      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-black">
-        <div className="container relative px-4 md:px-6">
+      <section
+        className="relative pt-20 sm:pt-20 pb-16 sm:pb-20 overflow-hidden"
+        style={{ backgroundColor: COLORS.charcoal }}
+      >
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -232,10 +238,15 @@ export default function OnJobTrainingClient() {
             >
               <Link
                 href="/about"
-                className="group flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-emerald-400 hover:text-emerald-300 transition-all hover:bg-white/10 hover:scale-[1.03]"
+                className="group flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-medium transition-all duration-300"
+                style={{
+                  backgroundColor: "rgba(255, 255, 255, 0.1)",
+                  borderColor: "rgba(255, 255, 255, 0.2)",
+                  color: COLORS.pureWhite,
+                }}
               >
                 <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-                <span className="font-medium">Back to About</span>
+                <span>Back to About</span>
               </Link>
             </motion.div>
 
@@ -243,7 +254,7 @@ export default function OnJobTrainingClient() {
             <PageHeader
               heading="On-Job Training Program"
               subheading="Transforming dreams into reality through practical vocational training for special needs individuals"
-              gradient
+              gradient={false}
             />
 
             {/* IMAGE SECTION (CAROUSEL + MODAL) */}
@@ -253,7 +264,13 @@ export default function OnJobTrainingClient() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8 }}
               >
-                <Card className="overflow-hidden rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
+                <Card
+                  className="overflow-hidden rounded-3xl shadow-2xl"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <CardContent className="p-0">
                     <ImageCarousel
                       images={[Image1.src, Image2.src, Image3.src]}
@@ -269,81 +286,48 @@ export default function OnJobTrainingClient() {
         </div>
       </section>
 
-      {/* Dream Project Section */}
-      {/* <section ref={dreamProjectRef} className="pb-12 md:py-16 bg-black/90">
-        <div className="container px-4 md:px-6">
-          <div className="max-w-6xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={isDreamProjectInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8 }}
-            >
-              <Card className="bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/30 backdrop-blur-sm">
-                <CardHeader>
-                  <div className="flex items-center justify-center gap-4 mb-4">
-                    <div className="p-3 rounded-full bg-gradient-to-r from-emerald-500/20 to-blue-500/20">
-                      <Target className="h-8 w-8 text-emerald-400" />
-                    </div>
-                    <CardTitle className="text-3xl font-bold text-white text-center">
-                      Our Dream Project
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <p className="text-slate-300 text-lg leading-relaxed text-center">
-                    This is our dream project. We have kept our first step by
-                    inaugurating a small training room. But we still have a long
-                    way to go to achieve our whole dream to come true.
-                  </p> */}
-
-      {/* <div className="p-6 rounded-xl bg-black/30 border border-emerald-500/20">
-                    <div className="flex items-center gap-3 mb-4">
-                      <GraduationCap className="h-6 w-6 text-emerald-400" />
-                      <h3 className="text-xl font-bold text-white">Concept of the Project</h3>
-                    </div>
-                    <p className="text-slate-300">
-                      Empowering pre-vocational students with practical skills for retail operations and financial independence.
-                    </p>
-                  </div> */}
-      {/* </CardContent>
-              </Card>
-            </motion.div>
-          </div>
-        </div>
-      </section> */}
-
       {/* Training Points Section */}
       <section
         ref={trainingPointsRef}
-        className="py-14 md:py-20 bg-slate-800/20"
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.softWhite }}
       >
-        <div className="container px-4 md:px-6">
+        <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             {/* OVERALL CARD */}
-            <Card className="bg-black/90 border border-slate-700/40 backdrop-blur-xl rounded-3xl shadow-2xl">
-              <CardContent className="p-8 md:p-12">
+            <Card
+              className="rounded-3xl shadow-2xl"
+              style={{
+                backgroundColor: COLORS.pureWhite,
+                borderColor: "#E5E7EB",
+              }}
+            >
+              <CardContent className="p-6 sm:p-8 md:p-12">
                 {/* Section Heading */}
                 <motion.div
                   initial={{ opacity: 0, y: 40 }}
                   animate={isTrainingPointsInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.8 }}
-                  className="text-center mb-16 space-y-6"
+                  className="text-center mb-12 sm:mb-16 space-y-6"
                 >
-                  <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
+                  <h1
+                    className="text-3xl md:text-4xl font-bold"
+                    style={{ color: COLORS.deepLeafGreen }}
+                  >
                     Our Dream Project
                   </h1>
-                  <p className="text-slate-300 text-md leading-relaxed text-center">
+                  <p
+                    className="text-md leading-relaxed text-center"
+                    style={{ color: COLORS.mutedGray }}
+                  >
                     This is our dream project. We have kept our first step by
                     inaugurating a small training room. But we still have a long
                     way to go to achieve our whole dream to come true.
                   </p>
-                  {/* <h2 className="text-3xl font-bold ">
-                    Concept of the Project
-                  </h2> */}
                 </motion.div>
 
                 {/* STACK */}
-                <div className="space-y-14">
+                <div className="space-y-12 sm:space-y-14">
                   {trainingPoints.map((point, index) => {
                     const isLeft = index % 2 === 0;
                     const step = String(index + 1).padStart(2, "0");
@@ -369,28 +353,44 @@ export default function OnJobTrainingClient() {
                           }`}
                         >
                           <div
-                            className={`w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center
-                      bg-${point.color}-500/20 border border-${point.color}-500/40
-                      text-${point.color}-400 text-lg md:text-xl font-bold shadow-lg`}
+                            className="w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center shadow-lg"
+                            style={{
+                              backgroundColor: `${COLORS.leafGreen}20`,
+                              border: `1px solid ${COLORS.leafGreen}40`,
+                              color: COLORS.leafGreen,
+                            }}
                           >
-                            {step}
+                            <span className="text-lg md:text-xl font-bold">
+                              {step}
+                            </span>
                           </div>
                         </div>
 
                         {/* INNER CARD */}
                         <Card
-                          className={`w-full md:w-[85%] bg-black/90 border border-${point.color}-500/30 hover:border-${point.color}-500/50 transition-all duration-300 backdrop-blur-md`}
+                          className="w-full md:w-[85%] border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
+                          style={{
+                            backgroundColor: COLORS.pureWhite,
+                            borderColor: "#E5E7EB",
+                          }}
                         >
-                          <CardContent className="p-8 md:p-10 flex items-center gap-8">
+                          <CardContent className="p-6 sm:p-8 md:p-10 flex items-center gap-6 sm:gap-8">
                             {/* ICON */}
                             <div
-                              className={`shrink-0 p-5 rounded-full bg-${point.color}-500/20 text-${point.color}-400`}
+                              className="shrink-0 p-4 sm:p-5 rounded-full"
+                              style={{
+                                backgroundColor: `${COLORS.leafGreen}20`,
+                                color: COLORS.leafGreen,
+                              }}
                             >
                               {point.icon}
                             </div>
 
                             {/* TEXT */}
-                            <p className="text-slate-200 text-md leading-relaxed">
+                            <p
+                              className="text-md leading-relaxed"
+                              style={{ color: COLORS.mutedGray }}
+                            >
                               {point.description}
                             </p>
                           </CardContent>
@@ -406,8 +406,12 @@ export default function OnJobTrainingClient() {
       </section>
 
       {/* Current Success Section */}
-      <section ref={successRef} className="py-12 md:py-16 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
+      <section
+        ref={successRef}
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: `${COLORS.charcoal}` }}
+      >
+        <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 50 }}
@@ -415,10 +419,16 @@ export default function OnJobTrainingClient() {
               transition={{ duration: 0.8 }}
               className="text-center mb-12"
             >
-              <h2 className="text-4xl font-bold mb-4">
+              <h2
+                className="text-3xl md:text-4xl font-bold mb-4"
+                style={{ color: COLORS.pureWhite }}
+              >
                 Current Success Stories
               </h2>
-              <p className="text-slate-400 max-w-3xl mx-auto text-lg">
+              <p
+                className="max-w-3xl mx-auto text-lg"
+                style={{ color: COLORS.softWhite }}
+              >
                 Transforming training into tangible employment opportunities
               </p>
             </motion.div>
@@ -429,9 +439,18 @@ export default function OnJobTrainingClient() {
               transition={{ duration: 0.8 }}
               className="mb-8"
             >
-              <Card className="bg-black/90 border border-slate-700/40 backdrop-blur-xl rounded-3xl shadow-2xl">
-                <CardContent className="p-8">
-                  <p className="text-slate-300 text-lg leading-relaxed text-center mb-8">
+              <Card
+                className="rounded-3xl shadow-2xl"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                }}
+              >
+                <CardContent className="p-6 sm:p-8">
+                  <p
+                    className="text-lg leading-relaxed text-center mb-8"
+                    style={{ color: COLORS.mutedGray }}
+                  >
                     As on date 3 students were employed in this project who have
                     completed their training program with 90% efficiency. Happy
                     to share that they are receiving monthly remuneration.
@@ -441,34 +460,56 @@ export default function OnJobTrainingClient() {
                     {successPoints.map((point, index) => (
                       <Card
                         key={index}
-                        className={`bg-black/50 border-${point.color}-500/30`}
+                        className="border shadow-lg"
+                        style={{
+                          backgroundColor: COLORS.pureWhite,
+                          borderColor: "#E5E7EB",
+                        }}
                       >
                         <CardContent className="p-6 text-center">
                           <div
-                            className={`inline-flex p-4 rounded-full bg-${point.color}-500/20 mb-4`}
+                            className="inline-flex p-4 rounded-full mb-4"
+                            style={{
+                              backgroundColor: `${COLORS.leafGreen}20`,
+                            }}
                           >
-                            <div className={`text-${point.color}-400`}>
+                            <div style={{ color: COLORS.leafGreen }}>
                               {point.icon}
                             </div>
                           </div>
-                          <div className="text-3xl font-bold text-white mb-2">
+                          <div
+                            className="text-3xl font-bold mb-2"
+                            style={{ color: COLORS.deepLeafGreen }}
+                          >
                             {point.value}
                           </div>
-                          <h3 className="text-lg font-semibold text-white mb-2">
+                          <h3
+                            className="text-lg font-semibold mb-2"
+                            style={{ color: COLORS.charcoal }}
+                          >
                             {point.title}
                           </h3>
-                          <p className="text-slate-300 text-sm">
+                          <p
+                            className="text-sm"
+                            style={{ color: COLORS.mutedGray }}
+                          >
                             {point.description}
                           </p>
                         </CardContent>
                       </Card>
                     ))}
                   </div>
-                  <CardTitle className="text-3xl font-bold text-white text-center mt-10">
+                  <CardTitle
+                    className="text-3xl font-bold text-center mt-8 sm:mt-10"
+                    style={{ color: COLORS.deepLeafGreen }}
+                  >
                     Our Vision for Expansion
                   </CardTitle>
                   <CardContent className="mt-3">
-                    <p className="text-slate-300 text-lg leading-relaxed text-center">
+                    <p
+                      className="text-lg leading-relaxed text-center"
+                      style={{ color: COLORS.mutedGray }}
+                    >
                       We desire to employ more students in the same project and
                       have a broad vision to expand it in a big way.
                     </p>
@@ -479,38 +520,6 @@ export default function OnJobTrainingClient() {
           </div>
         </div>
       </section>
-
-      {/* Future Vision Section */}
-      {/* <section ref={visionRef} className="py-12 md:py-16 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
-          <div className="max-w-6xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 50 }}
-              animate={isVisionInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8 }}
-            >
-              <Card className="bg-gradient-to-r from-purple-500/10 to-blue-500/10 border border-purple-500/30 backdrop-blur-sm">
-                <CardHeader>
-                  <div className="flex items-center justify-center gap-4 mb-4">
-                    <div className="p-3 rounded-full bg-gradient-to-r from-purple-500/20 to-blue-500/20">
-                      <TrendingUp className="h-8 w-8 text-purple-400" />
-                    </div>
-                    <CardTitle className="text-3xl font-bold text-white text-center">
-                      Our Vision for Expansion
-                    </CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <p className="text-slate-300 text-lg leading-relaxed text-center">
-                    We desire to employ more students in the same project and
-                    have a broad vision to expand it in a big way.
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </div>
-        </div>
-      </section> */}
     </div>
   );
 }

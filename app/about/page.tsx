@@ -23,6 +23,20 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
 
+// Color palette constants for consistency
+const COLORS = {
+  leafGreen: "#2FB344",
+  deepLeafGreen: "#1F8A35",
+  earthBlue: "#1F6FDB",
+  oceanBlue: "#0B4FA8",
+  woodBrown: "#7A4A1E",
+  goldenStem: "#E3A008",
+  charcoal: "#1C1C1C",
+  mutedGray: "#6B7280",
+  softWhite: "#F4F7F5",
+  pureWhite: "#FFFFFF",
+};
+
 export default function AboutPageClient() {
   const missionRef = useRef(null);
   const visionRef = useRef(null);
@@ -142,79 +156,34 @@ export default function AboutPageClient() {
   ];
 
   return (
-    <div className="min-h-screen overflow-hidden pt-10 md:pt-0">
+    <div className="min-h-screen bg-[#F4F7F5] overflow-hidden">
       {/* Hero Section */}
-      <section className="relative pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10">
-        <div className="container relative px-4 md:px-6">
+      <section
+        className="relative pt-20 pb-16 sm:pb-20 overflow-hidden"
+        style={{ backgroundColor: COLORS.charcoal }}
+      >
+        <div className="container mx-auto px-4 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
+            className="text-center max-w-5xl mx-auto"
           >
             <PageHeader
               heading="About Vruksh Special School"
               subheading="Empowering special children through quality education, compassionate care, and practical skill development for a self-reliant future."
-              gradient
+              gradient={false}
             />
           </motion.div>
         </div>
       </section>
 
-      {/* Mission Section */}
-      {/* <section ref={missionRef} className="py-12 md:py-16 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
-          <div className="grid gap-12 lg:grid-cols-2 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={isMissionInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
-                Our Mission
-              </h2>
-              <p className="text-slate-300 text-lg leading-relaxed mb-6">
-                To provide viable, quality education to special children that
-                makes them self-reliant and ensures they can earn a livelihood,
-                making their lives on par with other children.
-              </p>
-              <p className="text-slate-400 leading-relaxed mb-6">
-                In a world where education is increasingly commercialized and
-                focused on typical children, we stand as advocates for those
-                with special needs who are often left behind.
-              </p>
-              <div className="border-l-4 border-emerald-500 pl-6 italic text-slate-400 mb-8 bg-black/90 py-4 rounded-r-lg">
-                "Education is the most powerful weapon which you can use to
-                change the world - especially for special children."
-              </div>
-              <Button asChild className="group">
-                <a href="/programs">
-                  Explore Our Programs
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </a>
-              </Button>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={isMissionInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="absolute -inset-4 rounded-xl bg-emerald-500/10 animate-pulse -z-10"></div>
-              <Image
-                src="/placeholder.svg?height=500&width=600"
-                alt="Special children learning at our school"
-                width={600}
-                height={500}
-                className="rounded-lg shadow-xl w-full h-auto object-cover"
-              />
-            </motion.div>
-          </div>
-        </div>
-      </section> */}
-
       {/* About Vruksh - Basic Info Section */}
-      <section className="py-12 md:py-16 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.softWhite }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -222,10 +191,16 @@ export default function AboutPageClient() {
             className="space-y-8"
           >
             <div className="text-center mb-10">
-              <h2 className="text-3xl font-bold mb-4 text-gradient">
+              <h2
+                className="text-3xl font-bold mb-4"
+                style={{ color: COLORS.deepLeafGreen }}
+              >
                 About Vruksh Special School
               </h2>
-              <p className="text-slate-400 max-w-3xl mx-auto">
+              <p
+                className="max-w-3xl mx-auto text-lg"
+                style={{ color: COLORS.mutedGray }}
+              >
                 A beacon of hope and support for people with special needs since
                 2011
               </p>
@@ -233,33 +208,60 @@ export default function AboutPageClient() {
 
             <div className="grid gap-8 lg:grid-cols-2">
               {/* Left Column: About and Trust Info */}
-              <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300">
+              <Card
+                className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                }}
+              >
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 rounded-full bg-emerald-500/20">
-                      <BookOpen className="h-5 w-5 text-emerald-400" />
+                    <div
+                      className="p-2 rounded-full"
+                      style={{ backgroundColor: `${COLORS.leafGreen}20` }}
+                    >
+                      <BookOpen
+                        className="h-5 w-5"
+                        style={{ color: COLORS.leafGreen }}
+                      />
                     </div>
-                    <CardTitle className="text-gradient">
+                    <CardTitle style={{ color: COLORS.deepLeafGreen }}>
                       Our Foundation
                     </CardTitle>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <p className="text-slate-300 leading-relaxed">
+                  <p
+                    className="leading-relaxed"
+                    style={{ color: COLORS.mutedGray }}
+                  >
                     VRUKSH A SCHOOL FOR SPECIAL CHILDREN is functioning under
                     Anandha Charitable Trust. Vruksh is a Special School
                     rendering services successfully since 2011 to the people
                     with special needs in various aspects.
                   </p>
 
-                  <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                  <div
+                    className="p-4 rounded-lg border"
+                    style={{
+                      backgroundColor: `${COLORS.leafGreen}10`,
+                      borderColor: `${COLORS.leafGreen}20`,
+                    }}
+                  >
                     <div className="flex items-center gap-2 mb-2">
-                      <Award className="h-5 w-5 text-emerald-400" />
-                      <h4 className="font-medium text-emerald-300">
+                      <Award
+                        className="h-5 w-5"
+                        style={{ color: COLORS.leafGreen }}
+                      />
+                      <h4
+                        className="font-medium"
+                        style={{ color: COLORS.deepLeafGreen }}
+                      >
                         Certifications
                       </h4>
                     </div>
-                    <p className="text-slate-300 text-sm">
+                    <p className="text-sm" style={{ color: COLORS.mutedGray }}>
                       Anandha Charitable Trust is an 80G and CSR certified
                       institution
                     </p>
@@ -268,13 +270,25 @@ export default function AboutPageClient() {
               </Card>
 
               {/* Right Column: Contact Information */}
-              <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/30 transition-all duration-300">
+              <Card
+                className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                }}
+              >
                 <CardHeader>
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 rounded-full bg-emerald-500/20">
-                      <MapPin className="h-5 w-5 text-emerald-400" />
+                    <div
+                      className="p-2 rounded-full"
+                      style={{ backgroundColor: `${COLORS.leafGreen}20` }}
+                    >
+                      <MapPin
+                        className="h-5 w-5"
+                        style={{ color: COLORS.leafGreen }}
+                      />
                     </div>
-                    <CardTitle className="text-gradient">
+                    <CardTitle style={{ color: COLORS.deepLeafGreen }}>
                       Contact & Location
                     </CardTitle>
                   </div>
@@ -282,49 +296,80 @@ export default function AboutPageClient() {
                 <CardContent className="space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-start gap-3">
-                      <MapPin className="h-5 w-5 mt-0.5 text-emerald-400 flex-shrink-0" />
-                      <span className="text-slate-400 text-sm">
+                      <MapPin
+                        className="h-5 w-5 mt-0.5 flex-shrink-0"
+                        style={{ color: COLORS.leafGreen }}
+                      />
+                      <span
+                        className="text-sm"
+                        style={{ color: COLORS.mutedGray }}
+                      >
                         Plot No.12, 3rd Street, Shanthinikethan Colony,
                         <br />
                         Madambakkam, Chennai – 600126
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Phone className="h-5 w-5 text-emerald-400" />
-                      <span className="text-slate-400 text-sm">
+                      <Phone
+                        className="h-5 w-5"
+                        style={{ color: COLORS.leafGreen }}
+                      />
+                      <span
+                        className="text-sm"
+                        style={{ color: COLORS.mutedGray }}
+                      >
                         9444487829 / 9445326187
                       </span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Mail className="h-5 w-5 text-emerald-400" />
-                      <span className="text-slate-400 text-sm">
+                      <Mail
+                        className="h-5 w-5"
+                        style={{ color: COLORS.leafGreen }}
+                      />
+                      <span
+                        className="text-sm"
+                        style={{ color: COLORS.mutedGray }}
+                      >
                         vrukshspecialschool@gmail.com / shannesh@gmail.com
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-800/50 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <Globe className="h-5 w-5 text-emerald-400" />
-                      <a
-                        href="https://vrukshspecialschool.org"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-slate-400 text-sm hover:text-emerald-400 transition-colors"
-                      >
-                        vrukshspecialschool.org
-                      </a>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <Youtube className="h-5 w-5 text-emerald-400" />
-                      <a
-                        href="https://www.youtube.com/@vrukshspecialschool"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-slate-400 text-sm hover:text-emerald-400 transition-colors"
-                      >
-                        youtube.com/@vrukshspecialschool
-                      </a>
+                  <div
+                    className="pt-4 border-t"
+                    style={{ borderColor: `${COLORS.mutedGray}20` }}
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-3">
+                        <Globe
+                          className="h-5 w-5"
+                          style={{ color: COLORS.leafGreen }}
+                        />
+                        <a
+                          href="https://vrukshspecialschool.org"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm hover:underline"
+                          style={{ color: COLORS.mutedGray }}
+                        >
+                          vrukshspecialschool.org
+                        </a>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Youtube
+                          className="h-5 w-5"
+                          style={{ color: COLORS.leafGreen }}
+                        />
+                        <a
+                          href="https://www.youtube.com/@vrukshspecialschool"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm hover:underline"
+                          style={{ color: COLORS.mutedGray }}
+                        >
+                          youtube.com/@vrukshspecialschool
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
@@ -338,69 +383,105 @@ export default function AboutPageClient() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6"
             >
-              <div className="text-center p-4 rounded-lg bg-slate-800/30">
-                <div className="text-2xl font-bold text-emerald-400">2011</div>
-                <div className="text-sm text-slate-400 mt-1">Year Founded</div>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-slate-800/30">
-                <div className="text-2xl font-bold text-emerald-400">80G</div>
-                <div className="text-sm text-slate-400 mt-1">
-                  Certified Trust
+              {[
+                { value: "2011", label: "Year Founded" },
+                { value: "80G", label: "Certified Trust" },
+                { value: "CSR", label: "Approved" },
+                { value: "13+", label: "Years of Service" },
+              ].map((stat, index) => (
+                <div
+                  key={index}
+                  className="text-center p-4 rounded-lg border"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
+                  <div
+                    className="text-2xl font-bold"
+                    style={{ color: COLORS.deepLeafGreen }}
+                  >
+                    {stat.value}
+                  </div>
+                  <div
+                    className="text-sm mt-1"
+                    style={{ color: COLORS.mutedGray }}
+                  >
+                    {stat.label}
+                  </div>
                 </div>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-slate-800/30">
-                <div className="text-2xl font-bold text-emerald-400">CSR</div>
-                <div className="text-sm text-slate-400 mt-1">Approved</div>
-              </div>
-              <div className="text-center p-4 rounded-lg bg-slate-800/30">
-                <div className="text-2xl font-bold text-emerald-400">13+</div>
-                <div className="text-sm text-slate-400 mt-1">
-                  Years of Service
-                </div>
-              </div>
+              ))}
             </motion.div>
           </motion.div>
         </div>
       </section>
+
       {/* Mission Section */}
-      <section ref={missionRef} className="py-12 md:py-16 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
+      <section
+        ref={missionRef}
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: `${COLORS.earthBlue}10` }}
+      >
+        <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={isMissionInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8 }}
             >
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
+              <h2
+                className="text-3xl font-bold mb-6"
+                style={{ color: COLORS.deepLeafGreen }}
+              >
                 Our Mission
               </h2>
 
-              <p className="text-slate-300 text-lg leading-relaxed mb-6">
+              <p
+                className="text-lg leading-relaxed mb-6"
+                style={{ color: COLORS.mutedGray }}
+              >
                 To provide viable, quality education to special children that
                 makes them self-reliant and ensures they can earn a livelihood,
                 making their lives on par with other children.
               </p>
 
-              <p className="text-slate-400 leading-relaxed mb-6">
+              <p
+                className="leading-relaxed mb-6"
+                style={{ color: COLORS.mutedGray }}
+              >
                 In a world where education is increasingly commercialized and
                 focused on typical children, we stand as advocates for those
                 with special needs who are often left behind.
               </p>
 
-              {/* READ MORE → redirects to mission page */}
               <a
                 href="/mission"
-                className="text-emerald-400 hover:text-emerald-300 font-medium underline mb-8 inline-block"
+                className="font-medium underline mb-8 inline-block"
+                style={{ color: COLORS.leafGreen }}
               >
                 Read More
               </a>
 
-              <div className="border-l-4 border-emerald-500 pl-6 italic text-slate-400 mb-8 bg-black/90 py-4 rounded-r-lg">
+              <div
+                className="border-l-4 pl-6 italic mb-8 py-4 rounded-r-lg"
+                style={{
+                  borderColor: COLORS.leafGreen,
+                  backgroundColor: `${COLORS.leafGreen}10`,
+                  color: COLORS.mutedGray,
+                }}
+              >
                 "Education is the most powerful weapon which you can use to
                 change the world - especially for special children."
               </div>
 
-              <Button asChild className="group">
+              <Button
+                asChild
+                className="group"
+                style={{
+                  backgroundColor: COLORS.leafGreen,
+                  color: COLORS.pureWhite,
+                }}
+              >
                 <a href="/programs">
                   Explore Our Programs
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -414,7 +495,10 @@ export default function AboutPageClient() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="relative"
             >
-              <div className="absolute -inset-4 rounded-xl bg-emerald-500/10 animate-pulse -z-10"></div>
+              <div
+                className="absolute -inset-4 rounded-xl -z-10"
+                style={{ backgroundColor: `${COLORS.leafGreen}10` }}
+              ></div>
               <Image
                 src="/placeholder.svg?height=500&width=600"
                 alt="Special children learning at our school"
@@ -428,8 +512,12 @@ export default function AboutPageClient() {
       </section>
 
       {/* Vision Section */}
-      <section ref={visionRef} className="py-12 md:py-16 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
+      <section
+        ref={visionRef}
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.softWhite }}
+      >
+        <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -437,7 +525,10 @@ export default function AboutPageClient() {
               transition={{ duration: 0.8 }}
               className="relative order-2 lg:order-1"
             >
-              <div className="absolute -inset-4 rounded-xl bg-emerald-500/10 animate-pulse -z-10"></div>
+              <div
+                className="absolute -inset-4 rounded-xl -z-10"
+                style={{ backgroundColor: `${COLORS.leafGreen}10` }}
+              ></div>
               <Image
                 src="/placeholder.svg?height=500&width=600"
                 alt="Vision for special children's future"
@@ -453,39 +544,62 @@ export default function AboutPageClient() {
               transition={{ duration: 0.8 }}
               className="order-1 lg:order-2"
             >
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
+              <h2
+                className="text-3xl font-bold mb-6"
+                style={{ color: COLORS.deepLeafGreen }}
+              >
                 Our Vision
               </h2>
 
-              <p className="text-slate-300 text-lg leading-relaxed mb-6">
+              <p
+                className="text-lg leading-relaxed mb-6"
+                style={{ color: COLORS.mutedGray }}
+              >
                 To build a world where every special child receives equal
                 opportunities for education, growth, and self-reliance,
                 empowering them to lead dignified and fulfilling lives as valued
                 members of society.
               </p>
 
-              <p className="text-slate-400 leading-relaxed mb-6">
+              <p
+                className="leading-relaxed mb-6"
+                style={{ color: COLORS.mutedGray }}
+              >
                 We envision a future where special children are not just
                 integrated but celebrated for their unique abilities,
                 contributing meaningfully to their communities through acquired
                 skills and talents.
               </p>
 
-              {/* READ MORE → redirects to vision page */}
               <a
                 href="/vision"
-                className="text-emerald-400 hover:text-emerald-300 font-medium underline mb-8 inline-block"
+                className="font-medium underline mb-8 inline-block"
+                style={{ color: COLORS.leafGreen }}
               >
                 Read More
               </a>
 
-              <div className="border-l-4 border-emerald-500 pl-6 italic text-slate-400 mb-8 bg-black/90 py-4 rounded-r-lg">
+              <div
+                className="border-l-4 pl-6 italic mb-8 py-4 rounded-r-lg"
+                style={{
+                  borderColor: COLORS.leafGreen,
+                  backgroundColor: `${COLORS.leafGreen}10`,
+                  color: COLORS.mutedGray,
+                }}
+              >
                 "The only limit to our realization of tomorrow will be our
                 doubts of today. Let us move forward with strong and active
                 faith in every child's potential."
               </div>
 
-              <Button asChild className="group">
+              <Button
+                asChild
+                className="group"
+                style={{
+                  backgroundColor: COLORS.leafGreen,
+                  color: COLORS.pureWhite,
+                }}
+              >
                 <a href="/programs">
                   Discover Our Approach
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -497,18 +611,28 @@ export default function AboutPageClient() {
       </section>
 
       {/* Impact Stats */}
-      <section ref={impactRef} className="py-12 md:py-16 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
+      <section
+        ref={impactRef}
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: `${COLORS.earthBlue}10` }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={isImpactInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold mb-6 text-gradient">
+            <h2
+              className="text-3xl font-bold mb-6"
+              style={{ color: COLORS.deepLeafGreen }}
+            >
               Our Impact
             </h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+            <p
+              className="max-w-2xl mx-auto text-lg"
+              style={{ color: COLORS.mutedGray }}
+            >
               Making a meaningful difference in the lives of special children
               and their families.
             </p>
@@ -521,15 +645,27 @@ export default function AboutPageClient() {
                 animate={isImpactInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
               >
-                <Card className="text-center bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300">
+                <Card
+                  className="text-center border hover:border-[#1F6FDB] transition-all duration-300"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <CardContent className="p-6">
-                    <div className="mx-auto p-3 rounded-full bg-emerald-500/20 w-fit mb-4">
-                      <div className="text-emerald-400">{stat.icon}</div>
+                    <div
+                      className="mx-auto p-3 rounded-full w-fit mb-4"
+                      style={{ backgroundColor: `${COLORS.leafGreen}20` }}
+                    >
+                      <div style={{ color: COLORS.leafGreen }}>{stat.icon}</div>
                     </div>
-                    <div className="text-3xl font-bold text-gradient mb-2">
+                    <div
+                      className="text-3xl font-bold mb-2"
+                      style={{ color: COLORS.deepLeafGreen }}
+                    >
                       {stat.number}
                     </div>
-                    <div className="text-slate-400">{stat.label}</div>
+                    <div style={{ color: COLORS.mutedGray }}>{stat.label}</div>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -539,18 +675,28 @@ export default function AboutPageClient() {
       </section>
 
       {/* Values Section */}
-      <section ref={valuesRef} className="py-12 md:py-16 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
+      <section
+        ref={valuesRef}
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.softWhite }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={isValuesInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold mb-6 text-gradient">
+            <h2
+              className="text-3xl font-bold mb-6"
+              style={{ color: COLORS.deepLeafGreen }}
+            >
               Our Core Values
             </h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+            <p
+              className="max-w-2xl mx-auto text-lg"
+              style={{ color: COLORS.mutedGray }}
+            >
               These principles guide our every action in serving special
               children and creating a more inclusive society.
             </p>
@@ -563,17 +709,33 @@ export default function AboutPageClient() {
                 animate={isValuesInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
               >
-                <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full group">
+                <Card
+                  className="border hover:border-[#1F6FDB] transition-all duration-300 h-full group shadow-lg"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <CardHeader className="text-center">
-                    <div className="mx-auto p-3 rounded-full bg-emerald-500/20 w-fit group-hover:bg-emerald-500/30 transition-colors">
-                      <div className="text-emerald-400">{value.icon}</div>
+                    <div
+                      className="mx-auto p-3 rounded-full w-fit group-hover:bg-opacity-40 transition-colors"
+                      style={{ backgroundColor: `${COLORS.leafGreen}20` }}
+                    >
+                      <div style={{ color: COLORS.leafGreen }}>
+                        {value.icon}
+                      </div>
                     </div>
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle
+                      className="text-xl"
+                      style={{ color: COLORS.charcoal }}
+                    >
                       {value.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-slate-400">{value.description}</p>
+                    <p style={{ color: COLORS.mutedGray }}>
+                      {value.description}
+                    </p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -583,18 +745,28 @@ export default function AboutPageClient() {
       </section>
 
       {/* Approach Section */}
-      <section ref={approachRef} className="py-12 md:py-16 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
+      <section
+        ref={approachRef}
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: `${COLORS.earthBlue}10` }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={isApproachInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold mb-6 text-gradient">
+            <h2
+              className="text-3xl font-bold mb-6"
+              style={{ color: COLORS.deepLeafGreen }}
+            >
               Our Unique Approach
             </h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+            <p
+              className="max-w-2xl mx-auto text-lg"
+              style={{ color: COLORS.mutedGray }}
+            >
               We employ a practical, results-oriented approach focused on
               developing real-world skills for independent living.
             </p>
@@ -607,24 +779,42 @@ export default function AboutPageClient() {
                 animate={isApproachInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
-                <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 h-full">
+                <Card
+                  className="border hover:border-[#1F6FDB] transition-all duration-300 h-full shadow-lg"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <CardHeader>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 rounded-full bg-emerald-500/20">
-                        <div className="text-emerald-400">{approach.icon}</div>
+                      <div
+                        className="p-2 rounded-full"
+                        style={{ backgroundColor: `${COLORS.leafGreen}20` }}
+                      >
+                        <div style={{ color: COLORS.leafGreen }}>
+                          {approach.icon}
+                        </div>
                       </div>
-                      <CardTitle className="text-gradient">
+                      <CardTitle style={{ color: COLORS.deepLeafGreen }}>
                         {approach.title}
                       </CardTitle>
                     </div>
-                    <p className="text-slate-400">{approach.description}</p>
+                    <p style={{ color: COLORS.mutedGray }}>
+                      {approach.description}
+                    </p>
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2">
                       {approach.features.map((feature, i) => (
                         <li className="flex items-start gap-2" key={i}>
-                          <CheckCircle2 className="h-5 w-5 text-emerald-400 mt-0.5 flex-shrink-0" />
-                          <span className="text-slate-300">{feature}</span>
+                          <CheckCircle2
+                            className="h-5 w-5 mt-0.5 flex-shrink-0"
+                            style={{ color: COLORS.leafGreen }}
+                          />
+                          <span style={{ color: COLORS.mutedGray }}>
+                            {feature}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -637,11 +827,17 @@ export default function AboutPageClient() {
       </section>
 
       {/* Why Special School Section */}
-      <section className="py-12 md:py-16 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.softWhite }}
+      >
+        <div className="container mx-auto px-4">
           <div className="grid gap-12 lg:grid-cols-2 items-center">
             <div className="relative">
-              <div className="absolute -inset-4 rounded-xl bg-emerald-500/10 animate-pulse -z-10"></div>
+              <div
+                className="absolute -inset-4 rounded-xl -z-10"
+                style={{ backgroundColor: `${COLORS.leafGreen}10` }}
+              ></div>
               <Image
                 src="/placeholder.svg?height=500&width=600"
                 alt="Vruksh Special School environment"
@@ -651,31 +847,52 @@ export default function AboutPageClient() {
               />
             </div>
             <div>
-              <h2 className="text-3xl font-bold mb-6 text-gradient">
+              <h2
+                className="text-3xl font-bold mb-6"
+                style={{ color: COLORS.deepLeafGreen }}
+              >
                 Why Vruksh Special School?
               </h2>
               <div className="space-y-4 mb-6">
-                <p className="text-slate-300 leading-relaxed">
+                <p
+                  className="leading-relaxed"
+                  style={{ color: COLORS.mutedGray }}
+                >
                   In a generation where education commercialization has taken
                   enormous proportions, typical children get priority while
                   special children are often left behind.
                 </p>
-                <p className="text-slate-300 leading-relaxed">
+                <p
+                  className="leading-relaxed"
+                  style={{ color: COLORS.mutedGray }}
+                >
                   We exist to ensure special children aren't left behind in the
                   race for success, with uncompromising commitment as our
                   hallmark.
                 </p>
               </div>
-              <Card className="bg-black/90 hover:border-emerald-500/50 transition-all duration-300 border-slate-700/50">
+              <Card
+                className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
+                style={{
+                  backgroundColor: COLORS.pureWhite,
+                  borderColor: "#E5E7EB",
+                }}
+              >
                 <CardHeader className="flex flex-row items-start gap-4">
-                  <div className="p-2 rounded-full bg-emerald-500/20 w-fit">
-                    <Heart className="h-5 w-5 text-emerald-400" />
+                  <div
+                    className="p-2 rounded-full w-fit"
+                    style={{ backgroundColor: `${COLORS.leafGreen}20` }}
+                  >
+                    <Heart
+                      className="h-5 w-5"
+                      style={{ color: COLORS.leafGreen }}
+                    />
                   </div>
                   <div>
-                    <CardTitle className="text-gradient">
+                    <CardTitle style={{ color: COLORS.deepLeafGreen }}>
                       Our Founding Story
                     </CardTitle>
-                    <p className="text-slate-400 mt-2">
+                    <p className="mt-2" style={{ color: COLORS.mutedGray }}>
                       Our school was born from Mrs. Shanthi Ramesh's personal
                       experience as a parent of a special child and her desire
                       to create meaningful change. This gives her unique insight
@@ -690,18 +907,28 @@ export default function AboutPageClient() {
       </section>
 
       {/* Team Section */}
-      <section ref={teamRef} className="py-12 md:py-16 bg-slate-800/30">
-        <div className="container px-4 md:px-6">
+      <section
+        ref={teamRef}
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: `${COLORS.earthBlue}10` }}
+      >
+        <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={isTeamInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
             className="text-center mb-12"
           >
-            <h2 className="text-3xl font-bold mb-6 text-gradient">
+            <h2
+              className="text-3xl font-bold mb-6"
+              style={{ color: COLORS.deepLeafGreen }}
+            >
               Our Dedicated Team
             </h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+            <p
+              className="max-w-2xl mx-auto text-lg"
+              style={{ color: COLORS.mutedGray }}
+            >
               Meet the compassionate individuals committed to making a
               difference in the lives of special children.
             </p>
@@ -714,7 +941,13 @@ export default function AboutPageClient() {
                 animate={isTeamInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
-                <Card className="bg-black/90 border-slate-700/50 hover:border-emerald-500/50 transition-all duration-300 overflow-hidden">
+                <Card
+                  className="border hover:border-[#1F6FDB] transition-all duration-300 overflow-hidden shadow-lg"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                  }}
+                >
                   <div className="relative h-64">
                     <Image
                       src={member.image || "/placeholder.svg"}
@@ -724,15 +957,21 @@ export default function AboutPageClient() {
                     />
                   </div>
                   <CardHeader>
-                    <CardTitle className="text-xl text-white">
+                    <CardTitle
+                      className="text-xl"
+                      style={{ color: COLORS.charcoal }}
+                    >
                       {member.name}
                     </CardTitle>
-                    <p className="text-emerald-400 font-medium">
+                    <p
+                      className="font-medium"
+                      style={{ color: COLORS.leafGreen }}
+                    >
                       {member.role}
                     </p>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-slate-400">{member.bio}</p>
+                    <p style={{ color: COLORS.mutedGray }}>{member.bio}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -742,24 +981,50 @@ export default function AboutPageClient() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 md:py-16 bg-slate-800/20">
-        <div className="container px-4 md:px-6">
+      <section
+        className="py-16 sm:py-20 lg:py-24"
+        style={{ backgroundColor: COLORS.charcoal }}
+      >
+        <div className="container mx-auto px-4">
           <div className="text-center space-y-6">
-            <h2 className="text-3xl font-bold text-gradient">
+            <h2
+              className="text-3xl font-bold"
+              style={{ color: COLORS.pureWhite }}
+            >
               Join Our Mission
             </h2>
-            <p className="text-slate-400 max-w-2xl mx-auto text-lg">
+            <p
+              className="max-w-2xl mx-auto text-lg"
+              style={{ color: COLORS.softWhite }}
+            >
               Together, we can create educational opportunities that transform
               lives and promote an equality-based society.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg" className="btn-primary group">
+              <Button
+                asChild
+                size="lg"
+                className="group"
+                style={{
+                  backgroundColor: COLORS.leafGreen,
+                  color: COLORS.pureWhite,
+                }}
+              >
                 <a href="/donate">
                   Support Our Cause
                   <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
-              <Button asChild size="lg" className="btn-secondary">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                style={{
+                  borderColor: COLORS.deepLeafGreen,
+                  color: COLORS.deepLeafGreen,
+                  backgroundColor: COLORS.pureWhite,
+                }}
+              >
                 <a href="/contact">Get Involved</a>
               </Button>
             </div>

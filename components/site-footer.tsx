@@ -88,7 +88,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="relative">
+    <footer className="relative -mb-5 z-40">
       {/* Main Footer Content - Navbar Theme (White Background) */}
       <div
         className="bg-white border-t"
@@ -381,28 +381,6 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-
-      {/* Floating Contact Button */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1 }}
-        className="fixed bottom-6 right-6 z-50"
-      >
-        <Link href="/contact">
-          <Button
-            size="lg"
-            className="rounded-full shadow-xl group hover:scale-105 transition-transform"
-            style={{
-              backgroundColor: COLORS.earthBlue,
-              color: COLORS.pureWhite,
-            }}
-          >
-            <Mail className="h-5 w-5 mr-2 group-hover:scale-110 transition-transform" />
-            Contact Us
-          </Button>
-        </Link>
-      </motion.div>
     </footer>
   );
 }

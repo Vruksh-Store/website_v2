@@ -12,6 +12,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import galleryContent from "../../components/content/galleryContent";
 import { PageHeader } from "@/components/page-header";
 
+// Color palette constants for consistency
+const COLORS = {
+  leafGreen: "#2FB344",
+  deepLeafGreen: "#1F8A35",
+  earthBlue: "#1F6FDB",
+  oceanBlue: "#0B4FA8",
+  woodBrown: "#7A4A1E",
+  goldenStem: "#E3A008",
+  charcoal: "#1C1C1C",
+  mutedGray: "#6B7280",
+  softWhite: "#F4F7F5",
+  pureWhite: "#FFFFFF",
+};
+
 export default function GalleryPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
@@ -35,25 +49,34 @@ export default function GalleryPage() {
   });
 
   return (
-    <div className="min-h-screen overflow-hidden pt-10 md:pt-0 ">
-      {/* Enhanced Hero Section */}
+    <div className="min-h-screen bg-[#F4F7F5] overflow-hidden">
+      {/* Hero Section */}
       <section
         ref={heroRef}
-        className="w-full pt-20 pb-12 md:py-24 lg:py-32 bg-slate-800/10"
+        className="relative pt-20 pb-16 sm:pb-20 overflow-hidden"
+        style={{ backgroundColor: COLORS.charcoal }}
       >
-        <div className="container px-4 md:px-6">
-          <PageHeader
-            heading="Moments of Growth & Joy"
-            subheading={galleryContent.hero.subtitle}
-            gradient
-          />
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={isHeroInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8 }}
+            className="text-center max-w-5xl mx-auto"
+          >
+            <PageHeader
+              heading="Moments of Growth & Joy"
+              subheading={galleryContent.hero.subtitle}
+              gradient={false}
+            />
+          </motion.div>
         </div>
       </section>
 
       {/* Gallery Section */}
       <section
         ref={galleryRef}
-        className="py-16 sm:py-20 lg:py-24 relative bg-slate-800/20"
+        className="py-16 sm:py-20 lg:py-24 relative"
+        style={{ backgroundColor: COLORS.softWhite }}
       >
         <div className="container mx-auto px-4">
           {/* Search and Filter */}
@@ -66,12 +89,20 @@ export default function GalleryPage() {
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-center justify-center max-w-4xl mx-auto">
               {/* Search */}
               <div className="relative w-full sm:w-80">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+                <Search
+                  className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5"
+                  style={{ color: COLORS.mutedGray }}
+                />
                 <Input
                   placeholder="Search photos..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="pl-10 bg-slate-800/50 border-slate-700/50 text-white placeholder-slate-400 focus:border-emerald-500 h-12"
+                  className="pl-10 h-12"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                    color: COLORS.charcoal,
+                  }}
                 />
               </div>
             </div>
@@ -90,12 +121,29 @@ export default function GalleryPage() {
               className="w-full"
             >
               <div className="flex justify-center mb-8">
-                <TabsList className="bg-slate-800/50 border border-slate-700/50 p-1 rounded-xl">
+                <TabsList
+                  className="p-1 rounded-xl"
+                  style={{
+                    backgroundColor: COLORS.pureWhite,
+                    borderColor: "#E5E7EB",
+                    borderWidth: "1px",
+                  }}
+                >
                   {galleryContent.categories.map((category) => (
                     <TabsTrigger
                       key={category.id}
                       value={category.id}
-                      className="px-4 sm:px-6 py-2 sm:py-3 data-[state=active]:bg-gradient-to-r data-[state=active]:from-emerald-500 data-[state=active]:to-blue-500 data-[state=active]:text-white text-slate-300 rounded-lg transition-all text-sm sm:text-base"
+                      className="px-4 sm:px-6 py-2 sm:py-3 text-sm sm:text-base rounded-lg transition-all"
+                      style={{
+                        color:
+                          activeCategory === category.id
+                            ? COLORS.pureWhite
+                            : COLORS.mutedGray,
+                        backgroundColor:
+                          activeCategory === category.id
+                            ? COLORS.deepLeafGreen
+                            : "transparent",
+                      }}
                     >
                       {category.label}
                     </TabsTrigger>
@@ -123,7 +171,13 @@ export default function GalleryPage() {
                         transition={{ duration: 0.5, delay: index * 0.1 }}
                         className="group cursor-pointer"
                       >
-                        <Card className="bg-slate-800/80 border-slate-700/50 overflow-hidden card-hover group">
+                        <Card
+                          className="overflow-hidden border hover:border-[#1F6FDB] transition-all duration-300"
+                          style={{
+                            backgroundColor: COLORS.pureWhite,
+                            borderColor: "#E5E7EB",
+                          }}
+                        >
                           <div className="relative aspect-square overflow-hidden">
                             <Image
                               src={image.src || "/placeholder.svg"}
@@ -140,14 +194,22 @@ export default function GalleryPage() {
                               <Button
                                 size="sm"
                                 variant="secondary"
-                                className="w-8 h-8 p-0 bg-white/20 backdrop-blur-sm border-white/20 hover:bg-white/30"
+                                className="w-8 h-8 p-0 backdrop-blur-sm hover:bg-white/30"
+                                style={{
+                                  backgroundColor: "rgba(255, 255, 255, 0.2)",
+                                  borderColor: "rgba(255, 255, 255, 0.2)",
+                                }}
                               >
                                 <Heart className="w-4 h-4 text-white" />
                               </Button>
                               <Button
                                 size="sm"
                                 variant="secondary"
-                                className="w-8 h-8 p-0 bg-white/20 backdrop-blur-sm border-white/20 hover:bg-white/30"
+                                className="w-8 h-8 p-0 backdrop-blur-sm hover:bg-white/30"
+                                style={{
+                                  backgroundColor: "rgba(255, 255, 255, 0.2)",
+                                  borderColor: "rgba(255, 255, 255, 0.2)",
+                                }}
                               >
                                 <Share2 className="w-4 h-4 text-white" />
                               </Button>
@@ -155,17 +217,35 @@ export default function GalleryPage() {
 
                             {/* Category badge */}
                             <div className="absolute top-3 left-3">
-                              <span className="bg-emerald-500/90 text-white px-2 py-1 rounded-full text-xs font-medium">
+                              <span
+                                className="px-2 py-1 rounded-full text-xs font-medium"
+                                style={{
+                                  backgroundColor: COLORS.deepLeafGreen,
+                                  color: COLORS.pureWhite,
+                                }}
+                              >
                                 {image.category}
                               </span>
                             </div>
 
                             {/* Title overlay */}
-                            <div className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                              <h3 className="text-white font-semibold text-sm sm:text-base mb-1">
+                            <div
+                              className="absolute bottom-0 left-0 right-0 p-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+                              style={{
+                                background:
+                                  "linear-gradient(to top, rgba(0,0,0,0.8), transparent)",
+                              }}
+                            >
+                              <h3
+                                className="font-semibold text-sm sm:text-base mb-1"
+                                style={{ color: COLORS.pureWhite }}
+                              >
                                 {image.title}
                               </h3>
-                              <p className="text-slate-300 text-xs sm:text-sm line-clamp-2">
+                              <p
+                                className="text-xs sm:text-sm line-clamp-2"
+                                style={{ color: "rgba(255, 255, 255, 0.8)" }}
+                              >
                                 {image.description}
                               </p>
                             </div>

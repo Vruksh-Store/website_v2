@@ -140,7 +140,7 @@ export default function HomePage() {
       <ImpactSection />
 
       {/* Achievements Section */}
-      <AchievementsSection />
+      {/* <AchievementsSection /> */}
 
       {/* Testimonials Carousel */}
       <TestimonialsSection />
@@ -639,7 +639,7 @@ function TestimonialsSection() {
     <section
       ref={ref}
       className="py-16 sm:py-20 lg:py-24"
-      style={{ backgroundColor: `${COLORS.charcoal}` }}
+      style={{ backgroundColor: `${COLORS.softWhite}` }}
     >
       <div className="container mx-auto px-4">
         <motion.div
@@ -650,13 +650,13 @@ function TestimonialsSection() {
         >
           <h2
             className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6"
-            style={{ color: COLORS.pureWhite }}
+            style={{ color: COLORS.leafGreen }}
           >
             {homeContent.testimonials.title}
           </h2>
           <p
             className="text-lg sm:text-xl max-w-4xl mx-auto px-4"
-            style={{ color: COLORS.softWhite }}
+            style={{ color: COLORS.mutedGray }}
           >
             {homeContent.testimonials.description}
           </p>
@@ -803,7 +803,7 @@ function CTASection() {
     <section
       ref={ref}
       className="py-16 sm:py-20 lg:py-24"
-      style={{ backgroundColor: COLORS.leafGreen }}
+      style={{ backgroundColor: COLORS.charcoal }}
     >
       <div className="container mx-auto px-4">
         <motion.div

@@ -13,8 +13,7 @@ export const values = [
   {
     icon: <Users className="h-5 w-5" />,
     title: "Inclusive Environment",
-    description:
-      "We create a welcoming space where every special child feels valued and accepted in our equality-based society.",
+    description:"We create a welcoming space where every special child feels valued and accepted in our equality-based society.",
   },
   {
     icon: <BookOpen className="h-5 w-5" />,
@@ -157,20 +156,17 @@ export const schoolInfo = [
   {
     title: "Strategic Location",
     icon: <Home className="h-5 w-5" />,
-    content:
-      "Located in Shantiniketan Colony, Madambakkam to serve special children in Tambaram, Chitlapakkam and surrounding suburban areas who would otherwise need to travel far to city-based special schools.",
+    content:"Located in Shantiniketan Colony, Madambakkam to serve special children in Tambaram, Chitlapakkam and surrounding suburban areas who would otherwise need to travel far to city-based special schools.",
   },
   {
     title: "Admission Policy",
     icon: <User className="h-5 w-5" />,
-    content:
-      "We admit special students above age 13. Our vision is to accommodate all special children irrespective of age by 2015.",
+    content:"We admit special students above age 13. Our vision is to accommodate all special children irrespective of age by 2015.",
   },
   {
     title: "Affordable Education",
     icon: <School className="h-5 w-5" />,
-    content:
-      "We charge nominal fees based on parents' economic background, sometimes waiving fees entirely for families in need, as our motto is service, not commercial exploitation.",
+    content: "We charge nominal fees based on parents' economic background, sometimes waiving fees entirely for families in need, as our motto is service, not commercial exploitation.",
   },
 ];
 

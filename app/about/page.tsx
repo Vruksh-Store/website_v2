@@ -143,7 +143,7 @@ export default function AboutPageClient() {
       icon: <Users className="h-6 w-6" />,
     },
     {
-      number: "5+",
+      number: "14+",
       label: "Years of Service",
       icon: <Star className="h-6 w-6" />,
     },
@@ -387,7 +387,7 @@ export default function AboutPageClient() {
                 { value: "2011", label: "Year Founded" },
                 { value: "80G", label: "Certified Trust" },
                 { value: "CSR", label: "Approved" },
-                { value: "13+", label: "Years of Service" },
+                { value: "14+", label: "Years of Service" },
               ].map((stat, index) => (
                 <div
                   key={index}

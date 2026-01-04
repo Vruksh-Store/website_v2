@@ -1426,8 +1426,7 @@ function PhilosophicalSection() {
                           >
                             Here is where the Vruksh comes to the rescue of the Intellectual 
                             challenges of the children by trying to identify the inherent 
-                            quality embedded in them and reshaping them to lead a normal 
-                            life in the society.
+                            quality embedded in them and reshaping them to lead, almost a normal life.
                           </p>
                         </div>
                       </div>

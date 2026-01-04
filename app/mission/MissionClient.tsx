@@ -695,33 +695,42 @@ export default function MissionClient() {
                   Fitness Equipment
                 </h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  {[
-                    "Treadmill",
-                    "Static cycle",
-                    "Elliptical trainer",
-                    "Twister",
-                  ].map((equipment, index) => (
-                    <div
-                      key={equipment}
-                      className="flex flex-col items-center justify-center p-4 rounded-xl border hover:border-[#1F6FDB] transition-colors"
-                      style={{
-                        backgroundColor: `${COLORS.leafGreen}5`,
-                        borderColor: `${COLORS.leafGreen}20`,
-                      }}
-                    >
-                      <Activity
-                        className="h-8 w-8 mb-2"
-                        style={{ color: COLORS.leafGreen }}
-                      />
-                      <span
-                        className="text-center text-sm"
-                        style={{ color: COLORS.mutedGray }}
-                      >
-                        {equipment}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+  {[
+    "Treadmill",
+    "Static cycle",
+    "Elliptical trainer",
+    "Twister",
+    "Rowing machine",
+    "Stepper",
+    "Staircase climber",
+  ].map((equipment, index) => (
+    <div
+      key={equipment}
+      className={`
+        flex flex-col items-center justify-center p-4 rounded-xl border 
+        hover:border-[#1F6FDB] transition-colors
+        ${index === 4 ? "md:col-start-1" : ""}  /* centers second row */
+      `}
+      style={{
+        backgroundColor: `${COLORS.leafGreen}5`,
+        borderColor: `${COLORS.leafGreen}20`,
+      }}
+    >
+      <Activity
+        className="h-8 w-8 mb-2"
+        style={{ color: COLORS.leafGreen }}
+      />
+      <span
+        className="text-center text-sm"
+        style={{ color: COLORS.mutedGray }}
+      >
+        {equipment}
+      </span>
+    </div>
+  ))}
+</div>
+
+
               </div>
             </motion.div>
 

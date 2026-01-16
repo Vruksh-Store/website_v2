@@ -889,9 +889,11 @@
 
 "use client";
 
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useScroll, useTransform, useInView, useAnimation } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
+
+
 import {
   ArrowRight,
   Play,
@@ -926,6 +928,8 @@ import homeContent from "@/components/content/homeContent";
 import Carousal from "@/components/carousal";
 import SpecialImage from "../images/DSC06050.jpg";
 
+
+
 // Color palette constants for consistency
 const COLORS = {
   leafGreen: "#2FB344",
@@ -941,6 +945,38 @@ const COLORS = {
 };
 
 export default function HomePage() {
+
+
+  const marqueeRef = useRef<HTMLDivElement>(null);
+const [marqueeWidth, setMarqueeWidth] = useState(0);
+
+ const controls = useAnimation();
+const [isHovered, setIsHovered] = useState(false);
+
+useEffect(() => {
+  if (marqueeRef.current) {
+    setMarqueeWidth(marqueeRef.current.scrollWidth);
+  }
+}, []);
+
+
+useEffect(() => {
+  if (!isHovered && marqueeWidth > 0) {
+    controls.start({
+      x: [0, -marqueeWidth],
+      transition: {
+        duration: marqueeWidth / 60, // smooth natural speed
+        ease: "linear",
+        repeat: Infinity,
+      },
+    });
+  }
+}, [isHovered, marqueeWidth, controls]);
+
+
+
+
+
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -972,15 +1008,54 @@ export default function HomePage() {
                 </span>
               </h1>
 
-              <p
+              {/* <p
                 className="text-lg sm:text-xl mb-6 sm:mb-8 max-w-xl mx-auto text-center"
                 style={{ color: "rgba(255, 255, 255, 0.9)" }}
               >
                 {homeContent.hero.subtitle}
-              </p>
+              </p> */}
+
+             
+{/* HERO SUBTITLE – SIMPLE FULL MARQUEE */}
+{/* HERO SUBTITLE – FINAL CORRECT MARQUEE */}
+{/* HERO SUBTITLE – GREEN BG + WHITE BORDER (NO ROUNDED) */}
+<div
+  className="relative max-w-2xl mx-auto h-[90px] overflow-hidden mb-6 sm:mb-8 border-2 rounded-2xl"
+  style={{
+    backgroundColor: COLORS.leafGreen,
+    borderColor: COLORS.pureWhite,
+  }}
+  onMouseEnter={() => {
+    setIsHovered(true);
+    controls.stop();
+  }}
+  onMouseLeave={() => setIsHovered(false)}
+>
+  <motion.div
+    ref={marqueeRef}
+    animate={controls}
+    className="relative whitespace-nowrap flex items-center h-full px-6"
+  >
+    <span
+      className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wide pr-24"
+      style={{ color: COLORS.pureWhite }}
+    >
+      MAKE THE WORLD A BETTER PLACE FOR THE PERSONS WITH SPECIAL NEEDS
+    </span>
+
+    <span
+      className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wide"
+      style={{ color: COLORS.pureWhite }}
+    >
+      MAKE THE WORLD A BETTER PLACE FOR THE PERSONS WITH SPECIAL NEEDS
+    </span>
+  </motion.div>
+</div>
+
+
 
               <div className="flex flex-col sm:flex-row gap-4 mb-8 sm:mb-12 justify-center">
-                <Button
+                {/* <Button
                   className="text-lg px-6 sm:px-8 py-4 group"
                   style={{
                     backgroundColor: COLORS.leafGreen,
@@ -989,7 +1064,7 @@ export default function HomePage() {
                 >
                   {homeContent.hero.primaryButton.text}
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                </Button> */}
 
                 <Button
                   variant="outline"
@@ -1002,9 +1077,9 @@ export default function HomePage() {
                     )
                   }
                   style={{
-                    borderColor: COLORS.pureWhite,
+                    backgroundColor: COLORS.leafGreen,
                     color: COLORS.pureWhite,
-                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                    // backgroundColor: "rgba(255, 255, 255, 0.1)",
                   }}
                 >
                   <Play className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />

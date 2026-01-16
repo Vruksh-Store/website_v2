@@ -74,9 +74,12 @@ export function SiteFooter() {
     ],
     programs: [
       { href: "/programs", label: "Early Intervention", icon: Users },
-      { href: "/programs", label: "Primary Education", icon: BookOpen },
-      { href: "/programs", label: "Vocational Training", icon: Calendar },
       { href: "/programs", label: "Therapy Services", icon: Users },
+      { href: "/programs", label: "Preprimary & Primary Education", icon: BookOpen },
+      { href: "/programs", label: "NIOS", icon: BookOpen },
+      { href: "/programs", label: "Pre vocational", icon: BookOpen },
+      { href: "/programs", label: "Vocational Training", icon: Calendar },
+      
     ],
   };
 
@@ -112,14 +115,14 @@ export function SiteFooter() {
                 </div>
               </div>
 
-              <p
+              {/* <p
                 className="leading-relaxed"
                 style={{ color: COLORS.mutedGray }}
               >
                 Empowering children with special needs through innovative
                 education, compassionate care, and personalized learning
                 experiences since 2005.
-              </p>
+              </p> */}
 
               {/* Contact Info */}
               <div className="space-y-3">

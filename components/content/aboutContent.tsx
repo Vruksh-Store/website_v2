@@ -54,8 +54,11 @@ export const team = [
 // Mission Section
 export const missionHeading = "Our Mission";
 export const missionParagraphs = [
-  "To provide viable, quality education to special children which makes them self-reliant and ensures they can earn a livelihood, making their lives on par with normal children.",
-  "In a world where education is increasingly commercialized and focused on normal children, we stand as advocates for those with special needs who are often left behind.",
+  // "To provide viable, quality education to special children that makes them self-reliant and ensures they can earn a livelihood, making their lives on par with others in the society.",
+  // "In a world where education is increasingly commercialized and focused on normal children, we stand as advocates for those with special needs who are often left behind.",
+  "Vruksh consists of all type of Students who are different and unique in their degree of physical and intellectual capabilities and neurodiversity. Moreover it is an heterogeneous group with respect to age. Vruksh is right now serving from 3 years old child to 48 years old adult. As their needs are different, we need variety of material to teach them and also to provide therapy. Hence it is a must to incorporate customized program for each student as per their need to bring a visible progress in them.",
+  "Children below 10 need intensive Physiotherapy, Occupational Therapy, Speech Language Therapy, Sensory Integration, Special Education, Play Therapy, Visual Motor Therapy, Music Therapy, etc. But Quantum of specific therapy depends upon their degree of disability and disorders. ",
+  "To provide the above mentioned therapies under one roof in an effective way we need more space. In very short future, we wish to have a better infrastructure with the help of many good hearts. "
 ];
 export const missionQuote =
   "Education is the most powerful weapon which you can use to change the world - especially for special children.";

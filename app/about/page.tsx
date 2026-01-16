@@ -147,10 +147,10 @@ export default function AboutPageClient() {
       label: "Years of Service",
       icon: <Star className="h-6 w-6" />,
     },
-    { number: "20+", label: "Volunteers", icon: <Heart className="h-6 w-6" /> },
+    { number: "20+", label: "Staff Members", icon: <Heart className="h-6 w-6" /> },
     {
       number: "100%",
-      label: "Dedication",
+      label: "Percentage of income generating members in vocational category",
       icon: <Award className="h-6 w-6" />,
     },
   ];
@@ -201,8 +201,7 @@ export default function AboutPageClient() {
                 className="max-w-3xl mx-auto text-lg"
                 style={{ color: COLORS.mutedGray }}
               >
-                A beacon of hope and support for people with special needs since
-                2011
+                VRUKSH is a beacon of hope and support for people with special needs since 2011
               </p>
             </div>
 
@@ -440,19 +439,24 @@ export default function AboutPageClient() {
                 className="text-lg leading-relaxed mb-6"
                 style={{ color: COLORS.mutedGray }}
               >
-                To provide viable, quality education to special children that
+                {/* To provide viable, quality education to special children that
                 makes them self-reliant and ensures they can earn a livelihood,
-                making their lives on par with other children.
+                making their lives on par with other children. */}
+                Vruksh consists of all type of Students who are different and unique in their degree of physical and intellectual capabilities and neurodiversity. Moreover it is an heterogeneous group with respect to age. Vruksh is right now serving from 3 years old child to 48 years old adult. As their needs are different, we need variety of material to teach them and also to provide therapy. Hence it is a must to incorporate customized program for each student as per their need to bring a visible progress in them.
               </p>
 
               <p
                 className="leading-relaxed mb-6"
                 style={{ color: COLORS.mutedGray }}
               >
-                In a world where education is increasingly commercialized and
+                {/* In a world where education is increasingly commercialized and
                 focused on typical children, we stand as advocates for those
-                with special needs who are often left behind.
+                with special needs who are often left behind. */}
+                Children below 10 need intensive Physiotherapy, Occupational Therapy, Speech Language Therapy, Sensory Integration, Special Education, Play Therapy, Visual Motor Therapy, Music Therapy, etc. But Quantum of specific therapy depends upon their degree of disability and disorders. 
               </p>
+
+              <p className="leading-relaxed mb-6" style={{ color: COLORS.mutedGray }}>
+                To provide the above mentioned therapies under one roof in an effective way we need more space. In very short future, we wish to have a better infrastructure with the help of many good hearts.</p>
 
               <a
                 href="/mission"
@@ -555,20 +559,19 @@ export default function AboutPageClient() {
                 className="text-lg leading-relaxed mb-6"
                 style={{ color: COLORS.mutedGray }}
               >
-                To build a world where every special child receives equal
+                {/* To build a world where every special child receives equal
                 opportunities for education, growth, and self-reliance,
                 empowering them to lead dignified and fulfilling lives as valued
-                members of society.
+                members of society. */}
+
+                As the saying “Every child is unique” goes , here at VRUKSH, we have a heterogenous population in terms of their age, physical and intellectual capabilities and neurodiversity.  
               </p>
 
               <p
                 className="leading-relaxed mb-6"
                 style={{ color: COLORS.mutedGray }}
               >
-                We envision a future where special children are not just
-                integrated but celebrated for their unique abilities,
-                contributing meaningfully to their communities through acquired
-                skills and talents.
+                We envision a future where every child with special needs achieves their full potential, finds joy and contributes meaningfully to the society. And we at Vruksh strive to widen our horizons to provide them with the resources and opportunities that they need.
               </p>
 
               <a

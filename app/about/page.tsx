@@ -272,7 +272,8 @@ export default function AboutPageClient() {
               <Card
                 className="border hover:border-[#1F6FDB] transition-all duration-300 shadow-lg"
                 style={{
-                  backgroundColor: COLORS.pureWhite,
+                  // backgroundColor: COLORS.pureWhite,
+                  backgroundColor: COLORS.goldenStem,
                   borderColor: "#E5E7EB",
                 }}
               >
@@ -282,17 +283,17 @@ export default function AboutPageClient() {
                       className="p-2 rounded-full"
                       style={{ backgroundColor: `${COLORS.leafGreen}20` }}
                     >
-                      <MapPin
+                      {/* <MapPin
                         className="h-5 w-5"
                         style={{ color: COLORS.leafGreen }}
-                      />
+                      /> */}
                     </div>
-                    <CardTitle style={{ color: COLORS.deepLeafGreen }}>
+                    {/* <CardTitle style={{ color: COLORS.deepLeafGreen }}>
                       Contact & Location
-                    </CardTitle>
+                    </CardTitle> */}
                   </div>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                {/* <CardContent className="space-y-4">
                   <div className="space-y-3">
                     <div className="flex items-start gap-3">
                       <MapPin
@@ -371,7 +372,7 @@ export default function AboutPageClient() {
                       </div>
                     </div>
                   </div>
-                </CardContent>
+                </CardContent> */}
               </Card>
             </div>
 
@@ -678,7 +679,7 @@ export default function AboutPageClient() {
       </section>
 
       {/* Values Section */}
-      <section
+      {/* <section
         ref={valuesRef}
         className="py-16 sm:py-20 lg:py-24"
         style={{ backgroundColor: COLORS.softWhite }}
@@ -745,10 +746,10 @@ export default function AboutPageClient() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Approach Section */}
-      <section
+      {/* <section
         ref={approachRef}
         className="py-16 sm:py-20 lg:py-24"
         style={{ backgroundColor: `${COLORS.earthBlue}10` }}
@@ -827,10 +828,10 @@ export default function AboutPageClient() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Why Special School Section */}
-      <section
+      {/* <section
         className="py-16 sm:py-20 lg:py-24"
         style={{ backgroundColor: COLORS.softWhite }}
       >
@@ -907,7 +908,7 @@ export default function AboutPageClient() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Team Section */}
       <section

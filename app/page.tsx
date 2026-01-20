@@ -1526,7 +1526,7 @@ function PhilosophicalSection() {
               </div>
 
               {/* Key Points - Responsive Grid */}
-              <motion.div
+              {/* <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.8, delay: 0.4 }}
@@ -1580,7 +1580,7 @@ function PhilosophicalSection() {
                     </p>
                   </div>
                 ))}
-              </motion.div>
+              </motion.div> */}
             </CardContent>
           </Card>
         </motion.div>
